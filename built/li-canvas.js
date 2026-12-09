@@ -12,8 +12,6 @@ const useLivingCanvas = (hostRef, washRef, netRef) => {
       netC = netRef.current;
     if (!host || !washC || !netC) return;
     const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce) return; // CSS static gradient stands in
-
     const DPR = Math.min(window.devicePixelRatio || 1, 2);
     const m = {
       px: -999,
@@ -33,26 +31,44 @@ const useLivingCanvas = (hostRef, washRef, netRef) => {
 
     /* ---- layer 1: slow wash (WebGL, no pointer) ---- */
     let washRender = null,
-      washResize = null;
-    const gl = washC.getContext('webgl', {
-      antialias: false,
-      alpha: false
-    });
-    if (gl) {
+      washResize = null,
+      sc = 1;
+    const FALLBACK = 'linear-gradient(180deg,#0E2419,#1F4D2E 40%,#C8DBC9 88%,#FBFAF3)';
+    /* a canvas that holds a WebGL context paints opaque black over its own CSS background, so the fallback goes on the stage behind it and the canvas steps aside */
+    const fallback = on => {
+      washC.style.display = on ? 'none' : '';
+      if (washC.parentNode) washC.parentNode.style.background = on ? FALLBACK : '';
+    };
+    const initWash = () => {
+      const gl = washC.getContext('webgl', {
+        antialias: false,
+        alpha: false
+      });
+      if (!gl) return false;
       const vs = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
       const fs = 'precision highp float;uniform float u_time;uniform vec2 u_res;' + 'float hash(vec2 p){vec3 p3=fract(vec3(p.xyx)*.1031);p3+=dot(p3,p3.yzx+33.33);return fract((p3.x+p3.y)*p3.z);}' + 'float noise(vec2 p){vec2 i=floor(p),f=fract(p);vec2 u=f*f*f*(f*(f*6.-15.)+10.);' + 'return mix(mix(hash(i),hash(i+vec2(1,0)),u.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),u.x),u.y);}' + 'const mat2 R=mat2(0.8,0.6,-0.6,0.8);' + 'float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*noise(p);p=R*p*2.03+vec2(17.3,9.1);a*=.5;}return v/.96875;}' + 'void main(){vec2 uv=gl_FragCoord.xy/u_res.xy;float ar=u_res.x/u_res.y;vec2 p=vec2(uv.x*ar,uv.y)*1.9;' + 'float t=u_time*0.07;' + /* two rounds of domain warping give the smoke its folds and tendrils */
       'vec2 q=vec2(fbm(p+vec2(0.0,t*1.2)),fbm(p+vec2(5.2,1.3-t)));' + 'vec2 r=vec2(fbm(p+2.2*q+vec2(1.7,9.2)+t),fbm(p+2.2*q+vec2(8.3,2.8)-t*0.8));' + 'float n=fbm(p+2.4*r);' + 'float body=clamp(n*1.25+(uv.y-0.35)*0.55+0.12*sin(uv.x*2.0+t*3.0),0.,1.);' + 'vec3 ink=vec3(0.035,0.095,0.065),forest=vec3(0.095,0.255,0.155),' + 'sage=vec3(0.36,0.60,0.44),mist=vec3(0.70,0.82,0.72);' + 'vec3 col=mix(ink,forest,smoothstep(0.10,0.50,body));' + 'col=mix(col,sage,smoothstep(0.50,0.80,body)*0.85);' + 'col=mix(col,mist,smoothstep(0.82,1.0,body)*0.55);' + /* thin luminous wisps riding the folds, so the smoke has edges and depth instead of one soft haze */
       'float rg=1.0-abs(2.0*fbm(p*1.15+2.0*r+vec2(t*2.0,-t))-1.0);rg=pow(rg,4.0);' + 'col+=vec3(0.22,0.38,0.28)*rg*smoothstep(0.15,0.8,n)*0.7;' + 'vec2 c=uv-0.5;col*=1.0-0.35*dot(c,c)*2.2;' + 'col+=(hash(gl_FragCoord.xy)-0.5)/180.;' + 'gl_FragColor=vec4(col,1.0);}';
+      let ok = true;
       const sh = (type, src) => {
         const o = gl.createShader(type);
         gl.shaderSource(o, src);
         gl.compileShader(o);
+        if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) {
+          ok = false;
+          console.warn('[hero] shader failed:', gl.getShaderInfoLog(o));
+        }
         return o;
       };
       const prog = gl.createProgram();
       gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs));
       gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs));
       gl.linkProgram(prog);
+      if (ok && !gl.getProgramParameter(prog, gl.LINK_STATUS)) {
+        ok = false;
+        console.warn('[hero] shader link failed:', gl.getProgramInfoLog(prog));
+      }
+      if (!ok) return false;
       gl.useProgram(prog);
       const buf = gl.createBuffer();
       gl.bindBuffer(gl.ARRAY_BUFFER, buf);
@@ -62,10 +78,11 @@ const useLivingCanvas = (hostRef, washRef, netRef) => {
       gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
       const uT = gl.getUniformLocation(prog, 'u_time'),
         uR = gl.getUniformLocation(prog, 'u_res');
-      /* the smoke is all low frequency, so it renders at 1x even on retina and the browser scales it up: a quarter of the pixels to shade */
+      /* the smoke is all low frequency, so it renders at 1x even on retina and the browser scales it up.
+         `sc` drops further if the GPU cannot keep up (see the loop), so it slows down gracefully instead of stuttering */
       washResize = () => {
-        washC.width = washC.clientWidth;
-        washC.height = washC.clientHeight;
+        washC.width = Math.max(2, Math.round(washC.clientWidth * sc));
+        washC.height = Math.max(2, Math.round(washC.clientHeight * sc));
         gl.viewport(0, 0, washC.width, washC.height);
       };
       washResize();
@@ -74,8 +91,48 @@ const useLivingCanvas = (hostRef, washRef, netRef) => {
         gl.uniform2f(uR, washC.width, washC.height);
         gl.drawArrays(gl.TRIANGLES, 0, 3);
       };
-    } else {
-      washC.style.background = 'linear-gradient(180deg,#0E2419,#1F4D2E 40%,#C8DBC9 88%,#FBFAF3)';
+      fallback(false);
+      return true;
+    };
+    if (!initWash()) {
+      washRender = null;
+      washResize = null;
+      fallback(true);
+    }
+    /* a GPU reset or a tab starved of memory drops the context: show the gradient meanwhile, rebuild when it returns */
+    const onLost = e => {
+      e.preventDefault();
+      washRender = null;
+      washResize = null;
+      fallback(true);
+    };
+    const onRestored = () => {
+      if (!initWash()) {
+        washRender = null;
+        washResize = null;
+        fallback(true);
+      }
+    };
+    washC.addEventListener('webglcontextlost', onLost);
+    washC.addEventListener('webglcontextrestored', onRestored);
+
+    /* reduced motion: one still frame of the smoke, no animation, no network, instead of a flat gradient */
+    if (reduce) {
+      const still = () => {
+        if (washResize) {
+          washResize();
+          washRender(18);
+        }
+      };
+      still();
+      window.addEventListener('resize', still);
+      return () => {
+        window.removeEventListener('resize', still);
+        host.removeEventListener('pointermove', onMove);
+        host.removeEventListener('pointerleave', onLeave);
+        washC.removeEventListener('webglcontextlost', onLost);
+        washC.removeEventListener('webglcontextrestored', onRestored);
+      };
     }
 
     /* ---- layer 2: Game-of-Life-inspired network (canvas 2D) ---- */
@@ -240,8 +297,27 @@ const useLivingCanvas = (hostRef, washRef, netRef) => {
     let raf = 0,
       running = false;
     const t0 = performance.now();
+    let last = 0,
+      slow = 0,
+      frames = 0;
     const loop = () => {
-      const t = (performance.now() - t0) / 1000;
+      const now = performance.now(),
+        t = (now - t0) / 1000;
+      /* if the wash is averaging under ~30fps over a second, shade fewer pixels (down to 0.4x) */
+      if (washRender && last) {
+        const dt = now - last;
+        frames++;
+        if (dt > 34) slow++;
+        if (frames >= 40) {
+          if (slow > 24 && sc > 0.4) {
+            sc = Math.max(0.4, sc * 0.75);
+            washResize();
+          }
+          frames = 0;
+          slow = 0;
+        }
+      }
+      last = now;
       if (washRender) washRender(t);
       netRender(t);
       raf = requestAnimationFrame(loop);
@@ -255,6 +331,7 @@ const useLivingCanvas = (hostRef, washRef, netRef) => {
     const stop = () => {
       if (running) {
         running = false;
+        last = 0;
         cancelAnimationFrame(raf);
       }
     };
@@ -269,6 +346,8 @@ const useLivingCanvas = (hostRef, washRef, netRef) => {
       stop();
       io.disconnect();
       window.removeEventListener('resize', onResize);
+      washC.removeEventListener('webglcontextlost', onLost);
+      washC.removeEventListener('webglcontextrestored', onRestored);
       host.removeEventListener('pointermove', onMove);
       host.removeEventListener('pointerleave', onLeave);
     };
