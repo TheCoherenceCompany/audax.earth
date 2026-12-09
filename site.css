@@ -3765,3 +3765,4 @@ html:has(.li-page), body:has(.li-page) { overflow-x: clip; }
 
 /* The inquiry band's kicker was set in the mono face, which this page no longer uses for lead-in lines. */
 .li-band-feature .cph-band-kicker { font-family: var(--font-sans); letter-spacing: 0.16em; }
+.li-band-feature .cph-band-label { text-wrap: balance; }

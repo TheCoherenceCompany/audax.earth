@@ -941,7 +941,7 @@ const PageLiving = () => {
       </div>
     </section>
 
-    <LICampBand shot="canopy" featured kicker="An open inquiry" label="Better questions, held together."
+    <LICampBand shot="canopy" featured kicker="From here" label="Holding all three means asking together."
       tearTop={ART.spray} tearGroundTop="var(--surface-parchment)"
       tear={ART.crest} tearGround="var(--li-dark-ground)" rate={0.18} />
 
