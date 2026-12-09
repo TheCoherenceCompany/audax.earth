@@ -7,6 +7,7 @@
 
 const LI_JOIN_URL = 'https://audax.earth/#camp';
 const LI_CTA = 'Meet us at Camp Audax';
+const LI_CONTACT_URL = 'https://t.me/christine_francis'; // Christine's Telegram, for the "message me" button
 
 const LI_SECTIONS = [
   { id: 'triad',        label: 'The triad',          mile: 'MI 0', icon: '◐' },
@@ -718,7 +719,7 @@ const LIHero = ({ children }) => {
 
     const h1 = q('h1');
     cphSplit(h1);
-    [q('.eyebrow'), q('.lede'), q('.hero-ctas')].forEach(cphArm);
+    [q('.eyebrow'), q('.lede'), q('.hero-ctas'), q('.li-hero-events')].forEach(cphArm);
     const meta1 = q('.cph-hero-meta');
     const meta2 = q('.cph-hero-meta-2');
     const restore = [meta1, meta2].filter(Boolean).map(el => [el, el.innerHTML]);
@@ -731,6 +732,7 @@ const LIHero = ({ children }) => {
     cphRise(q('.lede'), after + 80);
     cphType(meta1, after + 320, 900, () => cphType(meta2, 140, 900));
     cphRise(q('.hero-ctas'), after + 1500);
+    cphRise(q('.li-hero-events'), after + 1700);
     const stopRot = cphRotate(q('.cph-rot'), LI_ROTATION, after + 300, () => liveRef.current);
 
     const bail = setTimeout(() => {
@@ -837,8 +839,9 @@ const PageLiving = () => {
           A shared north star for the relationship between the living world, human beings and artificial/augmented intelligence, offered by people passionate about this work - designing &amp; testing in the open.
         </p>
         <p className="cph-hero-meta">
-          A consortium narrative&nbsp; ·&nbsp; <span className="cph-date">Coevolution for a Regenerative Future</span>
+          <span className="cph-date">Coevolution for a Regenerative Future</span>
         </p>
+        <p className="li-hero-events">Upcoming events will be announced in early 2027</p>
       </div>
     </LIHero>
 
@@ -862,8 +865,6 @@ const PageLiving = () => {
       </div>
       <CampTear image={ART.crest} edge="bottom" ground="var(--surface-parchment)" />
     </section>
-
-    <Mycelium seed={11} height={190} />
 
     {/* ─── 02 · THE RELATIONSHIP ────────────────────────────────────────── */}
     <section className="section" id="relationship" style={{ ...anchor, paddingBottom: 0 }}>
@@ -890,9 +891,11 @@ const PageLiving = () => {
             {LI_HYPHEN.map(([f, v]) => (<tr key={f}><th>{f}</th><td>{v}</td></tr>))}
           </tbody>
         </table>
-        <CampQuote>Our relationship with the biosphere is decided in the design. <em>The time to decide it is early.</em></CampQuote>
+        <div className="li-quote-bare"><CampQuote>Our relationship with the biosphere is decided in the design. <em>The time to decide it is early.</em></CampQuote></div>
       </div>
     </section>
+
+    <Mycelium seed={11} height={190} />
 
     {/* ─── 03 · WHY ─────────────────────────────────────────────────────── */}
     <section className="section" id="why" style={{ ...anchor, paddingBottom: 0 }}>
@@ -938,7 +941,7 @@ const PageLiving = () => {
       </div>
     </section>
 
-    <LICampBand shot="canopy" kicker="Starting points" label="Open threads we are exploring"
+    <LICampBand shot="canopy" featured kicker="Broader Horizons" label="Each question grows richer with more perspectives"
       tearTop={ART.spray} tearGroundTop="var(--surface-parchment)"
       tear={ART.crest} tearGround="var(--li-dark-ground)" rate={0.18} />
 
@@ -1051,6 +1054,8 @@ const PageLiving = () => {
     </section>
 
     <LICampJoinBand shot="carpet" pos="center 28%"
+      cta={{ label: 'Try it with your own AI', onClick: () => jump('join') }}
+      secondary={{ label: 'Reach out to us on Telegram', href: LI_CONTACT_URL }}
       tearTop={ART.wave} tearGroundTop="var(--surface-parchment)"
       tear={ART.crest} tearGround="var(--surface-parchment)">
       Every future starts as a conversation. <em>Join ours.</em>
@@ -1068,14 +1073,14 @@ const PageLiving = () => {
         </div>
         <LISteps steps={LI_STEPS} />
 
-        <CampQuote>A Desirable Property earns its place <em>the day someone builds with it.</em></CampQuote>
+        <div className="li-quote-bare"><CampQuote>A Desirable Property earns its place <em>the day someone builds with it.</em></CampQuote></div>
       </div>
     </section>
 
     <Mycelium seed={8} height={180} above={44} below={64} rich />
 
     {/* ─── 09 · WEAVING THE FIELD ───────────────────────────────────────── */}
-    <section className="section" id="field" style={{ ...anchor, paddingBottom: 0, paddingTop: 24 }}>
+    <section className="section" id="field" style={{ ...anchor, paddingBottom: 110, paddingTop: 24 }}>
       <div className="container">
         <LICampInk className="q-h1">
           <span className="num">09 · Weaving the field</span>
@@ -1131,17 +1136,6 @@ const PageLiving = () => {
       </div>
     </section>
 
-    {/* ─── SMALL LOOPS FIRST ────────────────────────────────────────────── */}
-    <section className="section-tight" id="loops" style={{ ...anchor, paddingTop: 72, paddingBottom: 110 }}>
-      <div className="container">
-        <CampKicker top={0} bottom={8}>Small loops first</CampKicker>
-        <div className="q-body" style={{ maxWidth: 760 }}>
-          <p>At the Gathering this October at Camp Navarro, CA, the aim is to execute three or four small OODA loops (observe, orient, decide, act) that carry select properties from idea to working prototype in days. The tooling makes that speed possible and small experiments give partners and grant makers something real to test.</p>
-          <p>The reference itself works like a living book. A community AI turns an idea, a link or an uploaded document into a drafted submission and suggests where in the existing text it belongs. Submissions post as drafts and reach the book through the group&rsquo;s review.</p>
-        </div>
-      </div>
-    </section>
-
     {/* ─── JOIN ─────────────────────────────────────────────────────────── */}
     <LICampJoinBand shot="trail" pos="center 50%"
       cta={{ label: 'Join Us', onClick: () => jump('join') }}
@@ -1157,6 +1151,17 @@ const PageLiving = () => {
           <p>The quickest way in is through questions. Open the project or space in your AI where information about your work already lives, so the assistant already knows your context. Copy the prompt, paste it in there and see which questions come to the surface. Keep the ones that ring true for you and bring them to us. Living Intelligence begins with them.</p>
         </div>
         <LIPrompt />
+        <div className="li-reach">
+          <p className="li-reach-events">Upcoming events will be announced in 2027.</p>
+          <CampKicker top={36} bottom={8}>Bring it to your community</CampKicker>
+          <div className="q-body" style={{ maxWidth: 760, marginBottom: 24 }}>
+            <p>If you would like us to host this workshop with your organization, network or community, we would love to hear from you. Tell us who gathers, what you are working on and what you hope to explore together, and we will take it from there.</p>
+          </div>
+          <a className="btn btn-secondary" href={LI_CONTACT_URL} target="_blank" rel="noopener noreferrer">
+            <span>Reach out to us on Telegram</span>
+            <i data-lucide="arrow-up-right"></i>
+          </a>
+        </div>
       </div>
     </section>
 

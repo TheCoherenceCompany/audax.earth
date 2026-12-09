@@ -24,7 +24,7 @@ const TRI_SETS = {
 const TRI_PAIRS = [
   { id: 'nh', at: [352, 350], lines: ['Kinship', 'Stewardship'], color: '#DDE0A0' },
   { id: 'na', at: [648, 350], lines: ['Known origins', 'Tangible impact'], color: '#D6E4C6' },
-  { id: 'ha', at: [500, 626], lines: ['Consent', 'Answerability'], color: '#EBCDB0' }
+  { id: 'ha', at: [500, 626], lines: ['Answerability', 'Consent'], color: '#EBCDB0' }
 ];
 
 const TRI_ZOOMS = [1, 1.6, 2.3, 3.2];
@@ -116,7 +116,7 @@ const TriadDiagram = () => {
         ))}
         <div className="li-tri-card li-tri-card-core">
           <h4>Where they meet</h4>
-          <p>Kinship · Stewardship · Known origins · Tangible impact · Consent · Answerability</p>
+          <p>Kinship · Stewardship · Known origins · Tangible impact · Answerability · Consent</p>
           <p className="core">Coevolution for a regenerative future</p>
         </div>
       </div>

@@ -2513,9 +2513,11 @@ h2.display { font-size: clamp(40px, 4.5vw, 64px); }
   clip-path: inset(0 0 0 0);
   transition: clip-path 1100ms var(--ease-out), opacity 700ms var(--ease-out);
 }
-.cph-plate-live .cph-plate-win:not(.cph-in) { clip-path: inset(0 100% 0 0); opacity: 0; }
+/* 99%, not 100%: a target clipped away entirely never counts as intersecting in Chromium, so on a
+   phone the plates that wipe in from the left never revealed at all. A 1% sliver at opacity 0 still does. */
+.cph-plate-live .cph-plate-win:not(.cph-in) { clip-path: inset(0 99% 0 0); opacity: 0; }
 .art-aside.flip .cph-plate-live .cph-plate-win:not(.cph-in),
-.cph-plate-live.flip .cph-plate-win:not(.cph-in) { clip-path: inset(0 0 0 100%); }
+.cph-plate-live.flip .cph-plate-win:not(.cph-in) { clip-path: inset(0 0 0 99%); }
 /* the index: a mono plate number at the head of the caption, the same
    register as the section numerals */
 .cph-plate-idx {
@@ -3144,6 +3146,22 @@ h2.display { font-size: clamp(40px, 4.5vw, 64px); }
   .cph-why-chip { padding: 12px 22px 13px; }
 }
 
+/* Living Intelligence only: the big ideas open the page straight under the hero, so the three
+   glosses are set as short modules (title over text, a rule above) rather than small grey notes. */
+.li-page .cph-why-ribbon { margin-bottom: 44px; }
+.li-page .cph-why-glosses { gap: 44px; }
+.li-page .cph-why-gloss { border-top: 2px solid var(--lichen-500); padding-top: 18px; }
+.li-page .cph-why-gloss h3 {
+  margin: 0 0 10px; font-family: var(--font-display); font-style: italic; font-weight: 400;
+  font-size: clamp(22px, 2vw, 28px); line-height: 1.15; letter-spacing: -0.01em; color: var(--ink-900);
+}
+.li-page .cph-why-gloss p {
+  margin: 0; padding: 0; border: 0; font-size: 16px; font-weight: 400; line-height: 1.6; color: var(--ink-700);
+}
+@media (max-width: 760px) {
+  .li-page .cph-why-glosses { gap: 28px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cph-why-ribbon {
     -webkit-mask-image: none; mask-image: none;
@@ -3437,10 +3455,16 @@ html:has(.li-page), body:has(.li-page) { overflow-x: clip; }
 /* ---- triad, revised: fits one screen, class-safe reveal, quick hover ---- */
 .li-triad-sec { padding-bottom: clamp(110px, 15vh, 170px); }
 .li-triad-head .q-h1 { max-width: 20ch; margin-bottom: 0; }
-.li-tri-q { font-size: clamp(17px, 1.7vw, 22px); margin: 16px auto 0; }
+/* the triad's question sits over the brightest part of the green, so it gets an upright,
+   larger face at full cream instead of the thin italic, which blurred into the ground */
+.li-tri-q {
+  font-style: normal; font-weight: 400; color: #F4F3E8;
+  font-size: clamp(22px, 2.5vw, 32px); line-height: 1.28; letter-spacing: -0.012em;
+  max-width: 24em; margin: 20px auto 0; text-wrap: balance;
+}
 .li-tri-read {
-  max-width: 600px; margin: 12px auto 0; font-size: 14px; font-weight: 300; line-height: 1.6;
-  color: rgba(244,243,232,0.62);
+  max-width: 600px; margin: 16px auto 0; font-size: 15px; font-weight: 400; line-height: 1.6;
+  color: rgba(244,243,232,0.8);
 }
 .li-triad-stage { margin-top: 10px; }
 .li-tri-wrap { max-width: 1000px; }
@@ -3682,3 +3706,86 @@ html:has(.li-page), body:has(.li-page) { overflow-x: clip; }
 /* a pull quote kept to one line on wide screens */
 .li-oneline .pull-quote { max-width: none; white-space: nowrap; text-wrap: nowrap; font-size: clamp(18px, 2.7vw, 40px); }
 @media (max-width: 900px) { .li-oneline .pull-quote { white-space: normal; text-wrap: balance; font-size: clamp(24px, 5vw, 34px); } }
+
+/* Living Intelligence hero: the meta line was set in the mono face, which the page uses nowhere else.
+   Scoped to .li-page because the camp page shares .cph-hero-meta and keeps its mono date. */
+.li-page .cph-hero-meta { font-family: var(--font-sans); font-size: 16px; letter-spacing: 0.01em; }
+.li-page .cph-hero-meta .cph-date { font-family: var(--font-sans); font-size: 16px; font-weight: 500; letter-spacing: 0.01em; }
+
+/* A pull quote that sits directly above a vine drops its bottom rule: the line
+   read as a stray edge against the vine's soft fade. The top rule stays. */
+.li-page .li-quote-bare .pull-quote { border-bottom: 0; }
+
+/* Living Intelligence: a person to talk to, and when events return. Sits under the prompt in #join. */
+.li-page .li-reach { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--border-1); max-width: 760px; }
+.li-page .li-reach .btn { text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+
+/* Living Intelligence: the hero fades out to parchment, so the co-creator bar below it
+   takes the same parchment and drops its rules. A tinted band with a hairline read as a
+   hard edge against that fade. The Camp page keeps the paper band. */
+.li-page .cph-logobar { background: var(--surface-parchment); border-top: 0; border-bottom: 0; }
+
+/* Triad graphic: the words in the overlaps and the aim were italic display serif at small
+   sizes, which thins out on the tinted lenses. Upright sans, medium weight and open tracking
+   keep them distinct from the serif set lists and readable; a faint dark halo lifts them off the fills. */
+.li-tri .t-pair, .li-tri .t-core2 {
+  font-family: var(--font-sans); font-style: normal; font-weight: 500;
+  letter-spacing: 0.05em; paint-order: stroke; stroke: rgba(8,22,14,0.42); stroke-width: 2.4px; stroke-linejoin: round;
+}
+.li-tri .t-pair  { font-size: 19px; }
+.li-tri .t-core2 { font-size: 17px; fill: rgba(244,243,232,0.92); }
+
+/* Mid-page join band: a quieter second button under the main one */
+.li-page .cph-join-sec { margin-top: 14px; }
+.li-page .cph-join-ghost {
+  background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.7);
+  text-decoration: none; text-shadow: none;
+}
+.li-page .cph-join-ghost:hover { background: rgba(255,255,255,0.14); border-color: #fff; }
+.li-page .cph-join-ghost:focus-visible { outline: 3px solid rgba(255,255,255,0.8); outline-offset: 3px; }
+
+/* "An open inquiry" band: a plain chapter statement, so it gets room and a stronger veil for the type */
+.li-band-feature .cph-band-veil {
+  background: linear-gradient(180deg, rgba(14,36,25,0.62) 0%, rgba(14,36,25,0.46) 45%, rgba(14,36,25,0.78) 100%);
+}
+
+.li-band-feature { height: 54vh; min-height: 360px; }
+
+/* Upcoming events: said once in the hero as a pill, and again, larger, at the foot of the page */
+.li-page .li-hero-events {
+  display: inline-block; margin: 22px 0 0; padding: 9px 18px;
+  font-family: var(--font-sans); font-size: 15px; font-weight: 500; letter-spacing: 0.01em; line-height: 1.3;
+  color: #fff; background: rgba(255,255,255,0.09);
+  border: 1px solid rgba(255,255,255,0.45); border-radius: 999px;
+  text-shadow: 0 1px 12px rgba(6,14,9,0.85);
+}
+.li-page .li-reach-events {
+  font-family: var(--font-display); font-weight: 400; color: var(--forest-700);
+  font-size: clamp(28px, 3.4vw, 42px); line-height: 1.12; letter-spacing: -0.02em;
+  margin: 0; max-width: 20ch; text-wrap: balance;
+}
+
+/* The inquiry band's kicker was set in the mono face, which this page no longer uses for lead-in lines. */
+.li-band-feature .cph-band-kicker { font-family: var(--font-sans); letter-spacing: 0.16em; }
+.li-band-feature .cph-band-label { text-wrap: balance; }
+
+/* ── Living Intelligence on a phone ─────────────────────────────────────────── */
+@media (max-width: 640px) {
+  /* The two comparison tables scrolled sideways with no hint that they did, so the second column read as cut off.
+     Stack each row instead: the term, then what it says. */
+  .li-page .mini-matrix { display: block; overflow: visible; margin: 28px 0; }
+  .li-page .mini-matrix thead { display: none; }
+  .li-page .mini-matrix tbody { display: block; min-width: 0; width: auto; }
+  .li-page .mini-matrix tr { display: block; padding: 16px 18px; border-bottom: 1px solid var(--border-2); }
+  .li-page .mini-matrix tr:last-child { border-bottom: 0; }
+  .li-page .mini-matrix th, .li-page .mini-matrix td { display: block; width: auto; padding: 0; border: 0; background: transparent; }
+  .li-page .mini-matrix tbody th { margin-bottom: 6px; font-size: 19px; }
+  .li-page .mini-matrix td { font-size: 15px; font-weight: 400; line-height: 1.55; }
+
+  /* Triad: the overlap labels run larger so they stay readable when the diagram is scaled to the screen */
+  .li-tri .t-pair  { font-size: 22px; letter-spacing: 0.02em; }
+  .li-tri .t-core2 { font-size: 19px; letter-spacing: 0.02em; }
+
+  /* the Pause control on the big-ideas strip was 17px tall */
+  .li-page .cph-why-pause { padding: 12px 8px; margin: -12px -8px; }
+}

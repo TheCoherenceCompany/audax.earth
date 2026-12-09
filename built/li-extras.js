@@ -61,7 +61,7 @@ const TRI_PAIRS = [{
 }, {
   id: 'ha',
   at: [500, 626],
-  lines: ['Consent', 'Answerability'],
+  lines: ['Answerability', 'Consent'],
   color: '#EBCDB0'
 }];
 const TRI_ZOOMS = [1, 1.6, 2.3, 3.2];
@@ -220,7 +220,7 @@ const TriadDiagram = () => {
     }
   }, /*#__PURE__*/React.createElement("h4", null, TRI_SETS[k].name), /*#__PURE__*/React.createElement("p", null, TRI_SETS[k].items.join(' · ')))), /*#__PURE__*/React.createElement("div", {
     className: "li-tri-card li-tri-card-core"
-  }, /*#__PURE__*/React.createElement("h4", null, "Where they meet"), /*#__PURE__*/React.createElement("p", null, "Kinship \xB7 Stewardship \xB7 Known origins \xB7 Tangible impact \xB7 Consent \xB7 Answerability"), /*#__PURE__*/React.createElement("p", {
+  }, /*#__PURE__*/React.createElement("h4", null, "Where they meet"), /*#__PURE__*/React.createElement("p", null, "Kinship \xB7 Stewardship \xB7 Known origins \xB7 Tangible impact \xB7 Answerability \xB7 Consent"), /*#__PURE__*/React.createElement("p", {
     className: "core"
   }, "Coevolution for a regenerative future"))));
 };
