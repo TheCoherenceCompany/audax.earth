@@ -1478,7 +1478,9 @@ const PageLiving = () => {
     className: "mini-matrix"
   }, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("th", null, "The framing"), /*#__PURE__*/React.createElement("th", null, "What it brings into view"))), /*#__PURE__*/React.createElement("tbody", null, LI_HYPHEN.map(([f, v]) => /*#__PURE__*/React.createElement("tr", {
     key: f
-  }, /*#__PURE__*/React.createElement("th", null, f), /*#__PURE__*/React.createElement("td", null, v))))), /*#__PURE__*/React.createElement(CampQuote, null, "Our relationship with the biosphere is decided in the design. ", /*#__PURE__*/React.createElement("em", null, "The time to decide it is early.")))), /*#__PURE__*/React.createElement(Mycelium, {
+  }, /*#__PURE__*/React.createElement("th", null, f), /*#__PURE__*/React.createElement("td", null, v))))), /*#__PURE__*/React.createElement("div", {
+    className: "li-quote-bare"
+  }, /*#__PURE__*/React.createElement(CampQuote, null, "Our relationship with the biosphere is decided in the design. ", /*#__PURE__*/React.createElement("em", null, "The time to decide it is early."))))), /*#__PURE__*/React.createElement(Mycelium, {
     seed: 11,
     height: 190
   }), /*#__PURE__*/React.createElement("section", {
@@ -1771,7 +1773,9 @@ const PageLiving = () => {
     }
   }, /*#__PURE__*/React.createElement("p", null, "A list of properties gains force when builders can use it. The method runs in seven steps and every second step belongs to people. AI drafts at speed and people decide what the drafts are worth.")), /*#__PURE__*/React.createElement(LISteps, {
     steps: LI_STEPS
-  }), /*#__PURE__*/React.createElement(CampQuote, null, "A Desirable Property earns its place ", /*#__PURE__*/React.createElement("em", null, "the day someone builds with it.")))), /*#__PURE__*/React.createElement(Mycelium, {
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "li-quote-bare"
+  }, /*#__PURE__*/React.createElement(CampQuote, null, "A Desirable Property earns its place ", /*#__PURE__*/React.createElement("em", null, "the day someone builds with it."))))), /*#__PURE__*/React.createElement(Mycelium, {
     seed: 8,
     height: 180,
     above: 44,

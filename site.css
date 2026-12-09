@@ -3709,3 +3709,7 @@ html:has(.li-page), body:has(.li-page) { overflow-x: clip; }
    Scoped to .li-page because the camp page shares .cph-hero-meta and keeps its mono date. */
 .li-page .cph-hero-meta { font-family: var(--font-sans); font-size: 16px; letter-spacing: 0.01em; }
 .li-page .cph-hero-meta .cph-date { font-family: var(--font-sans); font-size: 16px; font-weight: 500; letter-spacing: 0.01em; }
+
+/* A pull quote that sits directly above a vine drops its bottom rule: the line
+   read as a stray edge against the vine's soft fade. The top rule stays. */
+.li-page .li-quote-bare .pull-quote { border-bottom: 0; }

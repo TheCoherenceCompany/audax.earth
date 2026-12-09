@@ -888,7 +888,7 @@ const PageLiving = () => {
             {LI_HYPHEN.map(([f, v]) => (<tr key={f}><th>{f}</th><td>{v}</td></tr>))}
           </tbody>
         </table>
-        <CampQuote>Our relationship with the biosphere is decided in the design. <em>The time to decide it is early.</em></CampQuote>
+        <div className="li-quote-bare"><CampQuote>Our relationship with the biosphere is decided in the design. <em>The time to decide it is early.</em></CampQuote></div>
       </div>
     </section>
 
@@ -1068,7 +1068,7 @@ const PageLiving = () => {
         </div>
         <LISteps steps={LI_STEPS} />
 
-        <CampQuote>A Desirable Property earns its place <em>the day someone builds with it.</em></CampQuote>
+        <div className="li-quote-bare"><CampQuote>A Desirable Property earns its place <em>the day someone builds with it.</em></CampQuote></div>
       </div>
     </section>
 
