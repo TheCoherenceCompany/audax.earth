@@ -3,7 +3,7 @@
    Imports the global tokens and adds the marketing-site rhythm:
    editorial hero scale, manifesto contrasts, framework cards,
    matrix diagram, nested circles, three-modes triad. */
-@import url('colors_and_type.css?v=293');
+@import url('colors_and_type.css?v=294');
 
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
@@ -3827,3 +3827,11 @@ html:has(.li-page), body:has(.li-page) { overflow-x: clip; }
 /* Triad: the term lists in the three circles ran in the condensed serif at slightly negative tracking, so
    letters crowded. Open tracking and a touch of word spacing, sized so the longest line still clears its circle. */
 .li-tri .t-item { letter-spacing: 0.035em; word-spacing: 0.1em; }
+
+/* Living Intelligence hero foot: the brush-stroke edge (ART.drift bristles) read as busy wavy lines
+   over the moving smoke, so this hero ends in a plain, long, eased fade into the parchment instead */
+.li-hero .cph-tear-ink { display: none; }
+.li-hero .cph-tear-ramp {
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.08) 22%, rgba(0,0,0,0.3) 45%, rgba(0,0,0,0.65) 68%, rgba(0,0,0,0.9) 86%, #000 100%);
+          mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.08) 22%, rgba(0,0,0,0.3) 45%, rgba(0,0,0,0.65) 68%, rgba(0,0,0,0.9) 86%, #000 100%);
+}

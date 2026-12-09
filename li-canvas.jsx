@@ -77,9 +77,9 @@ const useLivingCanvas = (hostRef, washRef, netRef) => {
     /* Without working WebGL the smoke is drawn on the CPU into a second, low-resolution canvas
        (a canvas that has held a WebGL context cannot give a 2D one, and paints opaque black, so it steps aside).
        host[data-wash] records which path is running: "webgl", or "cpu:<why>". */
-    let cpuC = null, pool = null;
+    let cpuC = null, cpuB = null, pool = null;
     const fallback = (on, why) => {
-      if (!on) { washC.style.display = ''; washC.parentNode.style.background = ''; if (cpuC) cpuC.style.display = 'none'; host.dataset.wash = 'webgl'; return; }
+      if (!on) { washC.style.display = ''; washC.parentNode.style.background = ''; if (cpuC) cpuC.style.display = 'none'; if (cpuB) cpuB.style.display = 'none'; host.dataset.wash = 'webgl'; return; }
       host.dataset.wash = 'cpu:' + why;
       washC.style.display = 'none';
       if (!cpuC) { cpuC = document.createElement('canvas'); cpuC.className = 'lh-wash'; cpuC.setAttribute('aria-hidden', 'true'); washC.parentNode.insertBefore(cpuC, washC.nextSibling); }
@@ -97,21 +97,41 @@ const useLivingCanvas = (hostRef, washRef, netRef) => {
         /* frames are computed at 1/div of the hero's size, split by rows across the workers. div adapts:
            sharper while a frame comes back fast, softer if the machine struggles. The canvas is only resized
            in the same task that paints the new frame into it, so it never flashes empty */
-        let div = 3.5, img = null, busy = false, jobId = 0, pending = 0, tSent = 0;
+        let div = 3.5, img = null, busy = false, jobId = 0, pending = 0, tSent = 0, times = [];
+        /* each new frame fades in over the one before it, across roughly the time the next one takes,
+           so the smoke flows instead of stepping. cpuB holds the outgoing frame underneath */
+        if (!cpuB) { cpuB = document.createElement('canvas'); cpuB.className = 'lh-wash'; cpuB.setAttribute('aria-hidden', 'true'); cpuC.parentNode.insertBefore(cpuB, cpuC); }
+        cpuB.style.display = '';
+        const b2 = cpuB.getContext('2d');
+        let fadeAt = 0, fadeDur = 250, alpha = 1;
         const target = () => [Math.max(8, Math.round(cpuC.clientWidth * sc / div)), Math.max(8, Math.round(cpuC.clientHeight * sc / div))];
         const onMsg = (e) => {
           const m = e.data; if (m.id !== jobId || !img) return;
           img.data.set(m.D, m.r0 * img.width * 4);
           if (--pending > 0) return;
-          if (cpuC.width !== img.width || cpuC.height !== img.height) { cpuC.width = img.width; cpuC.height = img.height; }
-          c2.putImageData(img, 0, 0); busy = false;
           const dt = performance.now() - tSent;
-          if (dt > 170 && div < 9) div = Math.min(9, div * 1.25);
-          else if (dt < 60 && div > 2.5) div = Math.max(2.5, div / 1.15);
+          if (cpuC.width !== img.width || cpuC.height !== img.height) {
+            cpuB.width = cpuC.width = img.width; cpuB.height = cpuC.height = img.height;
+            c2.putImageData(img, 0, 0); b2.putImageData(img, 0, 0); alpha = 1; cpuC.style.opacity = '1';
+          } else {
+            /* bake what is on screen now (outgoing frame under the part-faded incoming one) into the back canvas */
+            b2.globalAlpha = alpha; b2.drawImage(cpuC, 0, 0); b2.globalAlpha = 1;
+            c2.putImageData(img, 0, 0);
+            alpha = 0; cpuC.style.opacity = '0'; fadeAt = performance.now(); fadeDur = Math.min(600, Math.max(120, dt));
+          }
+          busy = false;
+          /* resolution follows the average of the last few frames, with a wide dead band so it settles */
+          times.push(dt); if (times.length > 6) times.shift();
+          if (times.length === 6) {
+            const avg = times.reduce((a, b) => a + b, 0) / 6;
+            if (avg > 220 && div < 9) { div = Math.min(9, div * 1.25); times = []; }
+            else if (avg < 70 && div > 2.5) { div = Math.max(2.5, div / 1.15); times = []; }
+          }
         };
         pool.forEach((w) => { w.onmessage = onMsg; });
         washResize = () => { jobId++; busy = false; };
         washRender = (t) => {
+          if (alpha < 1) { alpha = Math.min(1, (performance.now() - fadeAt) / fadeDur); cpuC.style.opacity = alpha.toFixed(3); }
           if (busy) return;
           const [W, H] = target();
           if (!img || img.width !== W || img.height !== H) img = c2.createImageData(W, H);
@@ -208,7 +228,7 @@ const useLivingCanvas = (hostRef, washRef, netRef) => {
       const still = () => { if (washResize) { washResize(); washRender(18); } };
       still(); window.addEventListener('resize', still);
       return () => {
-        if (cpuC) cpuC.remove(); if (pool) pool.forEach((w) => w.terminate());
+        if (cpuC) cpuC.remove(); if (cpuB) cpuB.remove(); if (pool) pool.forEach((w) => w.terminate());
         window.removeEventListener('resize', still);
         host.removeEventListener('pointermove', onMove); host.removeEventListener('pointerleave', onLeave);
         washC.removeEventListener('webglcontextlost', onLost); washC.removeEventListener('webglcontextrestored', onRestored);
@@ -306,7 +326,7 @@ const useLivingCanvas = (hostRef, washRef, netRef) => {
     start();
 
     return () => {
-      stop(); io.disconnect(); if (cpuC) cpuC.remove(); if (pool) pool.forEach((w) => w.terminate());
+      stop(); io.disconnect(); if (cpuC) cpuC.remove(); if (cpuB) cpuB.remove(); if (pool) pool.forEach((w) => w.terminate());
       window.removeEventListener('resize', onResize);
       washC.removeEventListener('webglcontextlost', onLost);
       washC.removeEventListener('webglcontextrestored', onRestored);
