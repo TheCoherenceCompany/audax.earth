@@ -3792,5 +3792,5 @@ html:has(.li-page), body:has(.li-page) { overflow-x: clip; }
 
 /* "New Horizons" band: the large line is a quiet sentence, not a headline, so it runs at the
    size of a section lead rather than the featured-band size. */
-.li-band-feature .cph-band-label { font-size: clamp(20px, 2.1vw, 27px); letter-spacing: -0.01em; line-height: 1.3; }
-.li-band-feature .cph-band-kicker { font-size: clamp(13px, 1.5vw, 17px); }
+.li-band-feature .cph-band-label { font-size: clamp(24px, 2.7vw, 35px); letter-spacing: 0.012em; word-spacing: 0.06em; line-height: 1.32; }
+.li-band-feature .cph-band-kicker { font-size: clamp(14px, 1.65vw, 19px); }
