@@ -719,7 +719,7 @@ const LIHero = ({ children }) => {
 
     const h1 = q('h1');
     cphSplit(h1);
-    [q('.eyebrow'), q('.lede'), q('.hero-ctas')].forEach(cphArm);
+    [q('.eyebrow'), q('.lede'), q('.hero-ctas'), q('.li-hero-events')].forEach(cphArm);
     const meta1 = q('.cph-hero-meta');
     const meta2 = q('.cph-hero-meta-2');
     const restore = [meta1, meta2].filter(Boolean).map(el => [el, el.innerHTML]);
@@ -732,6 +732,7 @@ const LIHero = ({ children }) => {
     cphRise(q('.lede'), after + 80);
     cphType(meta1, after + 320, 900, () => cphType(meta2, 140, 900));
     cphRise(q('.hero-ctas'), after + 1500);
+    cphRise(q('.li-hero-events'), after + 1700);
     const stopRot = cphRotate(q('.cph-rot'), LI_ROTATION, after + 300, () => liveRef.current);
 
     const bail = setTimeout(() => {
@@ -838,8 +839,9 @@ const PageLiving = () => {
           A shared north star for the relationship between the living world, human beings and artificial/augmented intelligence, offered by people passionate about this work - designing &amp; testing in the open.
         </p>
         <p className="cph-hero-meta">
-          A consortium narrative&nbsp; ·&nbsp; <span className="cph-date">Coevolution for a Regenerative Future</span>
+          <span className="cph-date">Coevolution for a Regenerative Future</span>
         </p>
+        <p className="li-hero-events">Upcoming events will be announced in 2027.</p>
       </div>
     </LIHero>
 
@@ -1150,12 +1152,15 @@ const PageLiving = () => {
         </div>
         <LIPrompt />
         <div className="li-reach">
-          <p className="li-reach-line">Prefer to talk with a person?</p>
+          <p className="li-reach-events">Upcoming events will be announced in 2027.</p>
+          <CampKicker top={36} bottom={8}>Bring it to your community</CampKicker>
+          <div className="q-body" style={{ maxWidth: 760, marginBottom: 24 }}>
+            <p>If you would like us to host this workshop with your organization, network or community, we would love to hear from you. Tell us who gathers, what you are working on and what you hope to explore together, and we will take it from there.</p>
+          </div>
           <a className="btn btn-secondary" href={LI_CONTACT_URL} target="_blank" rel="noopener noreferrer">
             <span>Reach out to us on Telegram</span>
             <i data-lucide="arrow-up-right"></i>
           </a>
-          <p className="li-reach-note">Upcoming events will be announced in 2027.</p>
         </div>
       </div>
     </section>

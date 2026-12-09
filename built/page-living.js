@@ -1227,7 +1227,7 @@ const LIHero = ({
     }
     const h1 = q('h1');
     cphSplit(h1);
-    [q('.eyebrow'), q('.lede'), q('.hero-ctas')].forEach(cphArm);
+    [q('.eyebrow'), q('.lede'), q('.hero-ctas'), q('.li-hero-events')].forEach(cphArm);
     const meta1 = q('.cph-hero-meta');
     const meta2 = q('.cph-hero-meta-2');
     const restore = [meta1, meta2].filter(Boolean).map(el => [el, el.innerHTML]);
@@ -1239,6 +1239,7 @@ const LIHero = ({
     cphRise(q('.lede'), after + 80);
     cphType(meta1, after + 320, 900, () => cphType(meta2, 140, 900));
     cphRise(q('.hero-ctas'), after + 1500);
+    cphRise(q('.li-hero-events'), after + 1700);
     const stopRot = cphRotate(q('.cph-rot'), LI_ROTATION, after + 300, () => liveRef.current);
     const bail = setTimeout(() => {
       if (hero) hero.classList.add('cph-lit');
@@ -1413,9 +1414,11 @@ const PageLiving = () => {
     }
   }, "A shared north star for the relationship between the living world, human beings and artificial/augmented intelligence, offered by people passionate about this work - designing & testing in the open."), /*#__PURE__*/React.createElement("p", {
     className: "cph-hero-meta"
-  }, "A consortium narrative\xA0 \xB7\xA0 ", /*#__PURE__*/React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("span", {
     className: "cph-date"
-  }, "Coevolution for a Regenerative Future")))), /*#__PURE__*/React.createElement(LILogoBar, null), /*#__PURE__*/React.createElement(LICampWhyCome, {
+  }, "Coevolution for a Regenerative Future")), /*#__PURE__*/React.createElement("p", {
+    className: "li-hero-events"
+  }, "Upcoming events will be announced in 2027."))), /*#__PURE__*/React.createElement(LILogoBar, null), /*#__PURE__*/React.createElement(LICampWhyCome, {
     items: LI_WHY_COME
   }), /*#__PURE__*/React.createElement("section", {
     className: "section li-dark li-triad-sec",
@@ -1899,17 +1902,24 @@ const PageLiving = () => {
   }, /*#__PURE__*/React.createElement("p", null, "The quickest way in is through questions. Open the project or space in your AI where information about your work already lives, so the assistant already knows your context. Copy the prompt, paste it in there and see which questions come to the surface. Keep the ones that ring true for you and bring them to us. Living Intelligence begins with them.")), /*#__PURE__*/React.createElement(LIPrompt, null), /*#__PURE__*/React.createElement("div", {
     className: "li-reach"
   }, /*#__PURE__*/React.createElement("p", {
-    className: "li-reach-line"
-  }, "Prefer to talk with a person?"), /*#__PURE__*/React.createElement("a", {
+    className: "li-reach-events"
+  }, "Upcoming events will be announced in 2027."), /*#__PURE__*/React.createElement(CampKicker, {
+    top: 36,
+    bottom: 8
+  }, "Bring it to your community"), /*#__PURE__*/React.createElement("div", {
+    className: "q-body",
+    style: {
+      maxWidth: 760,
+      marginBottom: 24
+    }
+  }, /*#__PURE__*/React.createElement("p", null, "If you would like us to host this workshop with your organization, network or community, we would love to hear from you. Tell us who gathers, what you are working on and what you hope to explore together, and we will take it from there.")), /*#__PURE__*/React.createElement("a", {
     className: "btn btn-secondary",
     href: LI_CONTACT_URL,
     target: "_blank",
     rel: "noopener noreferrer"
   }, /*#__PURE__*/React.createElement("span", null, "Reach out to us on Telegram"), /*#__PURE__*/React.createElement("i", {
     "data-lucide": "arrow-up-right"
-  })), /*#__PURE__*/React.createElement("p", {
-    className: "li-reach-note"
-  }, "Upcoming events will be announced in 2027.")))), /*#__PURE__*/React.createElement(LIFooter, {
+  }))))), /*#__PURE__*/React.createElement(LIFooter, {
     onJump: jump
   }));
 };
