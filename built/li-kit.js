@@ -248,13 +248,7 @@ const LICampSignposts = ({
     className: "lab"
   }, s.label), /*#__PURE__*/React.createElement("span", {
     className: "mile"
-  }, s.mile))))), /*#__PURE__*/React.createElement("div", {
-    className: "cph-sp-drawer-foot"
-  }, /*#__PURE__*/React.createElement("button", {
-    className: "cph-sp-drawer-cta",
-    type: "button",
-    onClick: () => window.open(LI_JOIN_URL, '_blank')
-  }, LI_CTA))));
+  }, s.mile)))))));
 };
 const LICampWhyCome = ({
   items

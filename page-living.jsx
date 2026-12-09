@@ -658,9 +658,6 @@ const LINav = () => {
         <LIMark size={34} />
         <span className="nav-brand-text">Living Intelligence</span>
       </button>
-      <div className="nav-links">
-        <button className="nav-cta" type="button" onClick={() => window.open(LI_JOIN_URL, '_blank')}>{LI_CTA}</button>
-      </div>
     </nav>
   );
 };
@@ -1147,33 +1144,13 @@ const PageLiving = () => {
       </div>
     </section>
 
-    <LICampBand shot="tents" kicker="Camp Navarro · 15–18 October 2026" label="Where the work begins" featured
-      cta={{ label: 'Visit the Camp Audax page', href: LI_JOIN_URL }}
-      tearTop={ART.crest} tearGroundTop="var(--surface-parchment)"
-      tear={ART.spray} tearGround="var(--surface-parchment)" rate={0.16} />
-
     {/* ─── SMALL LOOPS FIRST ────────────────────────────────────────────── */}
-    <section className="section-tight" id="loops" style={{ ...anchor, paddingTop: 72, paddingBottom: 0 }}>
+    <section className="section-tight" id="loops" style={{ ...anchor, paddingTop: 72, paddingBottom: 110 }}>
       <div className="container">
         <CampKicker top={0} bottom={8}>Small loops first</CampKicker>
         <div className="q-body" style={{ maxWidth: 760 }}>
           <p>At the Gathering this October at Camp Navarro, CA, the aim is to execute three or four small OODA loops (observe, orient, decide, act) that carry select properties from idea to working prototype in days. The tooling makes that speed possible and small experiments give partners and grant makers something real to test.</p>
           <p>The reference itself works like a living book. A community AI turns an idea, a link or an uploaded document into a drafted submission and suggests where in the existing text it belongs. Submissions post as drafts and reach the book through the group&rsquo;s review.</p>
-        </div>
-      </div>
-    </section>
-
-    {/* ─── MEET US ON A CALL ────────────────────────────────────────────── */}
-    <section className="section-tight" id="calls" style={{ ...anchor, paddingTop: 56, paddingBottom: 110 }}>
-      <div className="container">
-        <div className="li-call">
-          <div className="li-call-text">
-            <CampKicker bottom={8}>Meet us on a call</CampKicker>
-            <div className="q-body">
-              <p>Join the next Camp Audax call to meet the people involved and bring your questions.</p>
-            </div>
-          </div>
-          <LILumaCarousel ids={LI_LUMA_EVENTS} />
         </div>
       </div>
     </section>
@@ -1192,24 +1169,6 @@ const PageLiving = () => {
           <p>The quickest way in is through questions. Open the project or space in your AI where information about your work already lives, so the assistant already knows your context. Copy the prompt, paste it in there and see which questions come to the surface. Keep the ones that ring true for you and bring them to us. Living Intelligence begins with them.</p>
         </div>
         <LIPrompt />
-
-        <div className="cph-apply" style={{ marginTop: 56 }}>
-          <h3>An invitation, with no fixed membership</h3>
-          <p>
-            This list is incomplete on purpose. If a property is missing, a tension is understated, or a stronger example exists, that correction is exactly what this is for. Any organization already doing this work is part of the conversation, wherever its people are.
-          </p>
-          <div className="cph-apply-ctas">
-            <a className="btn btn-join btn-lg" href={LI_LUMA_URL} target="_blank" rel="noreferrer" style={{ textDecoration: 'none' }}>
-              <span>{LI_LUMA_CTA}</span><i data-lucide="calendar-check"></i>
-            </a>
-            <Button size="lg" variant="join" icon="arrow-right" onClick={() => window.open(LI_JOIN_URL, '_blank')}>{LI_CTA}</Button>
-            {LI_TELEGRAM_URL && (
-              <a className="btn btn-primary btn-lg" href={LI_TELEGRAM_URL} target="_blank" rel="noreferrer" style={{ textDecoration: 'none' }}>
-                <span>Join the Telegram group</span><i data-lucide="send"></i>
-              </a>
-            )}
-          </div>
-        </div>
       </div>
     </section>
 

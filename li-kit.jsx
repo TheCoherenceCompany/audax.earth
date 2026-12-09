@@ -199,11 +199,6 @@ const LICampSignposts = ({ active, onJump }) => {
             </button>
           ))}
         </div>
-        <div className="cph-sp-drawer-foot">
-          <button className="cph-sp-drawer-cta" type="button" onClick={() => window.open(LI_JOIN_URL, '_blank')}>
-            {LI_CTA}
-          </button>
-        </div>
       </aside>
     </>
   );
