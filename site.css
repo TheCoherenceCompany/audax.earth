@@ -3704,3 +3704,8 @@ html:has(.li-page), body:has(.li-page) { overflow-x: clip; }
 /* a pull quote kept to one line on wide screens */
 .li-oneline .pull-quote { max-width: none; white-space: nowrap; text-wrap: nowrap; font-size: clamp(18px, 2.7vw, 40px); }
 @media (max-width: 900px) { .li-oneline .pull-quote { white-space: normal; text-wrap: balance; font-size: clamp(24px, 5vw, 34px); } }
+
+/* Living Intelligence hero: the meta line was set in the mono face, which the page uses nowhere else.
+   Scoped to .li-page because the camp page shares .cph-hero-meta and keeps its mono date. */
+.li-page .cph-hero-meta { font-family: var(--font-sans); font-size: 16px; letter-spacing: 0.01em; }
+.li-page .cph-hero-meta .cph-date { font-family: var(--font-sans); font-size: 16px; font-weight: 500; letter-spacing: 0.01em; }
