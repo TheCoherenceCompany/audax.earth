@@ -4,6 +4,52 @@
    it. A slow WebGL wash, and over it a small network of nodes that are born,
    pass signals and die by Game-of-Life rules: close to how a mycelial mat
    behaves, which is why it is here. */
+/* The same smoke, computed on the CPU at low resolution for browsers that give the page no
+   working WebGL (hardware acceleration off, a blocklisted GPU, a shader the driver rejects).
+   A line-for-line port of the fragment shader below; the browser's smoothing scales it up. */
+const smkFract = (x) => x - Math.floor(x);
+const smkHash = (x, y) => {
+  let a = smkFract(x * 0.1031), b = smkFract(y * 0.1031), c = a;
+  const d = a * (b + 33.33) + b * (c + 33.33) + c * (a + 33.33); a += d; b += d; c += d;
+  return smkFract((a + b) * c);
+};
+const smkNoise = (x, y) => {
+  const ix = Math.floor(x), iy = Math.floor(y), fx = x - ix, fy = y - iy;
+  const ux = fx * fx * fx * (fx * (fx * 6 - 15) + 10), uy = fy * fy * fy * (fy * (fy * 6 - 15) + 10);
+  const a = smkHash(ix, iy), b = smkHash(ix + 1, iy), c = smkHash(ix, iy + 1), d = smkHash(ix + 1, iy + 1);
+  const lo = a + (b - a) * ux, hi = c + (d - c) * ux;
+  return lo + (hi - lo) * uy;
+};
+const smkFbm = (x, y) => {
+  let v = 0, a = 0.5;
+  for (let i = 0; i < 5; i++) { v += a * smkNoise(x, y); const nx = (0.8 * x - 0.6 * y) * 2.03 + 17.3; y = (0.6 * x + 0.8 * y) * 2.03 + 9.1; x = nx; a *= 0.5; }
+  return v / 0.96875;
+};
+const smkSs = (e0, e1, x) => { const k = Math.min(1, Math.max(0, (x - e0) / (e1 - e0))); return k * k * (3 - 2 * k); };
+const smkSmokeCPU = (img, t) => {
+  const W = img.width, H = img.height, D = img.data, k = 1.9 / Math.min(W * 0.62, H), tt = t * 0.07;
+  for (let py = 0; py < H; py++) {
+    const fy = py + 0.5, uvy = fy / H, y = fy * k, row = (H - 1 - py) * W * 4;
+    for (let px = 0; px < W; px++) {
+      const fx = px + 0.5, uvx = fx / W, x = fx * k;
+      const qx = smkFbm(x, y + tt * 1.2), qy = smkFbm(x + 5.2, y + 1.3 - tt);
+      const wx = x + 2.2 * qx, wy = y + 2.2 * qy;
+      const rx = smkFbm(wx + 1.7 + tt, wy + 9.2 + tt), ry = smkFbm(wx + 8.3 - tt * 0.8, wy + 2.8 - tt * 0.8);
+      const n = smkFbm(x + 2.4 * rx, y + 2.4 * ry);
+      const body = Math.min(1, Math.max(0, n * 1.25 + (uvy - 0.35) * 0.55 + 0.12 * Math.sin(uvx * 2 + tt * 3)));
+      let m = smkSs(0.10, 0.50, body);
+      let r = 0.035 + (0.095 - 0.035) * m, g = 0.095 + (0.255 - 0.095) * m, b = 0.065 + (0.155 - 0.065) * m;
+      m = smkSs(0.50, 0.80, body) * 0.85; r += (0.36 - r) * m; g += (0.60 - g) * m; b += (0.44 - b) * m;
+      m = smkSs(0.82, 1.0, body) * 0.55; r += (0.70 - r) * m; g += (0.82 - g) * m; b += (0.72 - b) * m;
+      let rg = 1 - Math.abs(2 * smkFbm(x * 1.15 + 2 * rx + tt * 2, y * 1.15 + 2 * ry - tt) - 1); rg = rg * rg * rg * rg;
+      const w = rg * smkSs(0.15, 0.8, n) * 0.7; r += 0.22 * w; g += 0.38 * w; b += 0.28 * w;
+      const cx = uvx - 0.5, cy = uvy - 0.5, v = 1 - 0.35 * (cx * cx + cy * cy) * 2.2;
+      const o = row + px * 4;
+      D[o] = r * v * 255; D[o + 1] = g * v * 255; D[o + 2] = b * v * 255; D[o + 3] = 255;
+    }
+  }
+};
+
 const useLivingCanvas = (hostRef, washRef, netRef) => {
   React.useEffect(() => {
     const host = hostRef.current, washC = washRef.current, netC = netRef.current;
@@ -20,8 +66,32 @@ const useLivingCanvas = (hostRef, washRef, netRef) => {
     /* ---- layer 1: slow wash (WebGL, no pointer) ---- */
     let washRender = null, washResize = null, sc = 1;
     const FALLBACK = 'linear-gradient(180deg,#0E2419,#1F4D2E 40%,#C8DBC9 88%,#FBFAF3)';
-    /* a canvas that holds a WebGL context paints opaque black over its own CSS background, so the fallback goes on the stage behind it and the canvas steps aside */
-    const fallback = (on) => { washC.style.display = on ? 'none' : ''; if (washC.parentNode) washC.parentNode.style.background = on ? FALLBACK : ''; };
+    /* Without working WebGL the smoke is drawn on the CPU into a second, low-resolution canvas
+       (a canvas that has held a WebGL context cannot give a 2D one, and paints opaque black, so it steps aside).
+       host[data-wash] records which path is running: "webgl", or "cpu:<why>". */
+    let cpuC = null;
+    const fallback = (on, why) => {
+      if (!on) { washC.style.display = ''; if (cpuC) cpuC.style.display = 'none'; host.dataset.wash = 'webgl'; return; }
+      host.dataset.wash = 'cpu:' + why;
+      washC.style.display = 'none';
+      if (!cpuC) { cpuC = document.createElement('canvas'); cpuC.className = 'lh-wash'; cpuC.setAttribute('aria-hidden', 'true'); washC.parentNode.insertBefore(cpuC, washC.nextSibling); }
+      cpuC.style.display = '';
+      const c2 = cpuC.getContext('2d');
+      if (!c2) { washRender = null; washResize = null; washC.parentNode.style.background = FALLBACK; return; }
+      let img = null, lastDraw = -1;
+      washResize = () => {
+        cpuC.width = Math.max(8, Math.round(cpuC.clientWidth * sc / 9)); cpuC.height = Math.max(8, Math.round(cpuC.clientHeight * sc / 9));
+        img = c2.createImageData(cpuC.width, cpuC.height); lastDraw = -1;
+      };
+      washResize();
+      /* about 12 updates a second is plenty: the smoke drifts slowly. If a frame costs too much, drop resolution */
+      washRender = (t) => {
+        if (lastDraw >= 0 && t - lastDraw < 0.08) return;
+        lastDraw = t; const t1 = performance.now();
+        smkSmokeCPU(img, t); c2.putImageData(img, 0, 0);
+        if (performance.now() - t1 > 22 && sc > 0.45) { sc = Math.max(0.45, sc * 0.8); washResize(); }
+      };
+    };
     const initWash = () => {
       const gl = washC.getContext('webgl', { antialias: false, alpha: false });
       if (!gl) return false;
@@ -81,10 +151,10 @@ const useLivingCanvas = (hostRef, washRef, netRef) => {
       fallback(false);
       return true;
     };
-    if (!initWash()) { washRender = null; washResize = null; fallback(true); }
-    /* a GPU reset or a tab starved of memory drops the context: show the gradient meanwhile, rebuild when it returns */
-    const onLost = (e) => { e.preventDefault(); washRender = null; washResize = null; fallback(true); };
-    const onRestored = () => { if (!initWash()) { washRender = null; washResize = null; fallback(true); } };
+    if (!initWash()) fallback(true, washC.getContext('webgl') ? 'shader' : 'no-webgl');
+    /* a GPU reset or a tab starved of memory drops the context: draw the smoke on the CPU meanwhile, rebuild when it returns */
+    const onLost = (e) => { e.preventDefault(); fallback(true, 'lost'); };
+    const onRestored = () => { if (!initWash()) fallback(true, 'shader'); };
     washC.addEventListener('webglcontextlost', onLost);
     washC.addEventListener('webglcontextrestored', onRestored);
 
@@ -93,6 +163,7 @@ const useLivingCanvas = (hostRef, washRef, netRef) => {
       const still = () => { if (washResize) { washResize(); washRender(18); } };
       still(); window.addEventListener('resize', still);
       return () => {
+        if (cpuC) cpuC.remove();
         window.removeEventListener('resize', still);
         host.removeEventListener('pointermove', onMove); host.removeEventListener('pointerleave', onLeave);
         washC.removeEventListener('webglcontextlost', onLost); washC.removeEventListener('webglcontextrestored', onRestored);
@@ -190,7 +261,7 @@ const useLivingCanvas = (hostRef, washRef, netRef) => {
     start();
 
     return () => {
-      stop(); io.disconnect();
+      stop(); io.disconnect(); if (cpuC) cpuC.remove();
       window.removeEventListener('resize', onResize);
       washC.removeEventListener('webglcontextlost', onLost);
       washC.removeEventListener('webglcontextrestored', onRestored);

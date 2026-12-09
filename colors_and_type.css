@@ -17,10 +17,9 @@
    Body: Hanken Grotesk (Light 300 preferred) — a warm humanist sans, less
    neutral than Inter or Lexend; pairs well with the painterly imagery.
    Mono: JetBrains Mono — used in code, agent traces, system prompts.
-   No font files were provided, so all three load from Google Fonts.
-   Once you have licensed .woff2 files, drop them in /fonts and swap
-   the @import for local @font-face blocks. */
-@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+   All three are self-hosted (OFL) in assets/fonts/, declared in
+   assets/fonts/fonts.css, which dev.html links (with preloads for the
+   first screen) ahead of site.css. */
 
 :root {
   /* ────────── COLOR — BRAND (FOREST / EMERALD) ────────── */
