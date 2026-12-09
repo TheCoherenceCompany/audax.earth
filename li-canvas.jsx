@@ -32,7 +32,9 @@ const useLivingCanvas = (hostRef, washRef, netRef) => {
         'return mix(mix(hash(i),hash(i+vec2(1,0)),u.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),u.x),u.y);}' +
         'const mat2 R=mat2(0.8,0.6,-0.6,0.8);' +
         'float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*noise(p);p=R*p*2.03+vec2(17.3,9.1);a*=.5;}return v/.96875;}' +
-        'void main(){vec2 uv=gl_FragCoord.xy/u_res.xy;float ar=u_res.x/u_res.y;vec2 p=vec2(uv.x*ar,uv.y)*1.9;' +
+        'void main(){vec2 uv=gl_FragCoord.xy/u_res.xy;' +
+        /* scale the smoke to the narrower side, so a phone in portrait gets as many folds across it as a laptop instead of one zoomed-in, washed-out patch */
+        'vec2 p=gl_FragCoord.xy/min(u_res.x*0.62,u_res.y)*1.9;' +
         'float t=u_time*0.07;' +
         /* two rounds of domain warping give the smoke its folds and tendrils */
         'vec2 q=vec2(fbm(p+vec2(0.0,t*1.2)),fbm(p+vec2(5.2,1.3-t)));' +
