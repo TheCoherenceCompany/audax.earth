@@ -7,6 +7,7 @@
 
 const LI_JOIN_URL = 'https://audax.earth/#camp';
 const LI_CTA = 'Meet us at Camp Audax';
+const LI_CONTACT_URL = 'https://t.me/christine_francis'; // Christine's Telegram, for the "message me" button
 
 const LI_SECTIONS = [
   { id: 'triad',        label: 'The triad',          mile: 'MI 0', icon: '◐' },
@@ -1051,6 +1052,7 @@ const PageLiving = () => {
     </section>
 
     <LICampJoinBand shot="carpet" pos="center 28%"
+      cta={{ label: 'Try it with your own AI', onClick: () => jump('join') }}
       tearTop={ART.wave} tearGroundTop="var(--surface-parchment)"
       tear={ART.crest} tearGround="var(--surface-parchment)">
       Every future starts as a conversation. <em>Join ours.</em>
@@ -1146,6 +1148,14 @@ const PageLiving = () => {
           <p>The quickest way in is through questions. Open the project or space in your AI where information about your work already lives, so the assistant already knows your context. Copy the prompt, paste it in there and see which questions come to the surface. Keep the ones that ring true for you and bring them to us. Living Intelligence begins with them.</p>
         </div>
         <LIPrompt />
+        <div className="li-reach">
+          <p className="li-reach-line">Prefer to talk with a person? Message Christine directly on Telegram.</p>
+          <a className="btn btn-secondary" href={LI_CONTACT_URL} target="_blank" rel="noopener noreferrer">
+            <span>Message Christine on Telegram</span>
+            <i data-lucide="arrow-up-right"></i>
+          </a>
+          <p className="li-reach-note">Upcoming events will be announced in 2027.</p>
+        </div>
       </div>
     </section>
 

@@ -3713,3 +3713,9 @@ html:has(.li-page), body:has(.li-page) { overflow-x: clip; }
 /* A pull quote that sits directly above a vine drops its bottom rule: the line
    read as a stray edge against the vine's soft fade. The top rule stays. */
 .li-page .li-quote-bare .pull-quote { border-bottom: 0; }
+
+/* Living Intelligence: a person to talk to, and when events return. Sits under the prompt in #join. */
+.li-page .li-reach { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--border-1); max-width: 760px; }
+.li-page .li-reach-line { font-size: 17px; line-height: 1.55; color: var(--ink-700); margin: 0 0 18px; }
+.li-page .li-reach .btn { text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+.li-page .li-reach-note { font-size: 15px; color: var(--ink-500, var(--ink-700)); margin: 22px 0 0; }
