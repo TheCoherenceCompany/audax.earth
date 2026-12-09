@@ -1390,7 +1390,7 @@ const PageLiving = () => {
   };
   return /*#__PURE__*/React.createElement("div", {
     className: "li-page"
-  }, /*#__PURE__*/React.createElement(LINav, null), /*#__PURE__*/React.createElement(LICampSignposts, {
+  }, /*#__PURE__*/React.createElement(LICampSignposts, {
     active: active,
     onJump: jump
   }), /*#__PURE__*/React.createElement(LIHero, null, /*#__PURE__*/React.createElement("div", {
@@ -1398,7 +1398,11 @@ const PageLiving = () => {
     style: {
       maxWidth: 880
     }
-  }, /*#__PURE__*/React.createElement("h1", {
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "eyebrow li-hero-brand"
+  }, /*#__PURE__*/React.createElement(LIMark, {
+    size: 30
+  }), /*#__PURE__*/React.createElement("span", null, "Living Intelligence")), /*#__PURE__*/React.createElement("h1", {
     className: "display lg"
   }, /*#__PURE__*/React.createElement("span", {
     className: "li-lead"

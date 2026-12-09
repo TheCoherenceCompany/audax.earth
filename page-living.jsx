@@ -825,11 +825,14 @@ const PageLiving = () => {
 
   return (
     <div className="li-page">
-    <LINav />
     <LICampSignposts active={active} onJump={jump} />
 
     <LIHero>
       <div className="hero-inner" style={{ maxWidth: 880 }}>
+        <div className="eyebrow li-hero-brand">
+          <LIMark size={30} />
+          <span>Living Intelligence</span>
+        </div>
         <h1 className="display lg">
           <span className="li-lead">People, the Biosphere and AI,</span>
           <span className="cph-rot cph-nosplit" aria-hidden="true"></span>

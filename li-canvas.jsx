@@ -29,18 +29,23 @@ const useLivingCanvas = (hostRef, washRef, netRef) => {
         'return mix(mix(hash(i),hash(i+vec2(1,0)),u.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),u.x),u.y);}' +
         'const mat2 R=mat2(0.8,0.6,-0.6,0.8);' +
         'float fbm(vec2 p){float v=0.,a=.5;for(int i=0;i<5;i++){v+=a*noise(p);p=R*p*2.03+vec2(17.3,9.1);a*=.5;}return v/.96875;}' +
-        'void main(){vec2 uv=gl_FragCoord.xy/u_res.xy;vec2 p=uv*vec2(3.2,4.2);' +
-        'float t=u_time*0.14;' +
-        'vec2 q=vec2(fbm(p+vec2(0.0,t)),fbm(p+vec2(3.1,-t*0.7)));' +
-        'float n=fbm(p+1.3*q);' +
-        'float band=smoothstep(0.05,1.05,uv.y+0.14*sin(uv.x*1.6+t*1.3)+0.45*(n-0.5));' +
-        'vec3 ink=vec3(0.040,0.110,0.075),forest=vec3(0.122,0.302,0.180),' +
-        'sage=vec3(0.420,0.643,0.486),mist=vec3(0.784,0.859,0.788),parch=vec3(0.984,0.980,0.953);' +
-        'vec3 col=mix(ink,forest,smoothstep(0.0,0.34,band));' +
-        'col=mix(col,sage,smoothstep(0.3,0.62,band));' +
-        'col=mix(col,mist,smoothstep(0.6,0.86,band));' +
-        'col=mix(col,parch,smoothstep(0.86,1.0,band));' +
-        'col+=(hash(gl_FragCoord.xy)-0.5)/200.;' +
+        'void main(){vec2 uv=gl_FragCoord.xy/u_res.xy;float ar=u_res.x/u_res.y;vec2 p=vec2(uv.x*ar,uv.y)*1.9;' +
+        'float t=u_time*0.07;' +
+        /* two rounds of domain warping give the smoke its folds and tendrils */
+        'vec2 q=vec2(fbm(p+vec2(0.0,t*1.2)),fbm(p+vec2(5.2,1.3-t)));' +
+        'vec2 r=vec2(fbm(p+2.2*q+vec2(1.7,9.2)+t),fbm(p+2.2*q+vec2(8.3,2.8)-t*0.8));' +
+        'float n=fbm(p+2.4*r);' +
+        'float body=clamp(n*1.25+(uv.y-0.35)*0.55+0.12*sin(uv.x*2.0+t*3.0),0.,1.);' +
+        'vec3 ink=vec3(0.035,0.095,0.065),forest=vec3(0.095,0.255,0.155),' +
+        'sage=vec3(0.36,0.60,0.44),mist=vec3(0.70,0.82,0.72);' +
+        'vec3 col=mix(ink,forest,smoothstep(0.10,0.50,body));' +
+        'col=mix(col,sage,smoothstep(0.50,0.80,body)*0.85);' +
+        'col=mix(col,mist,smoothstep(0.82,1.0,body)*0.55);' +
+        /* thin luminous wisps riding the folds, so the smoke has edges and depth instead of one soft haze */
+        'float rg=1.0-abs(2.0*fbm(p*1.15+2.0*r+vec2(t*2.0,-t))-1.0);rg=pow(rg,4.0);' +
+        'col+=vec3(0.22,0.38,0.28)*rg*smoothstep(0.15,0.8,n)*0.7;' +
+        'vec2 c=uv-0.5;col*=1.0-0.35*dot(c,c)*2.2;' +
+        'col+=(hash(gl_FragCoord.xy)-0.5)/180.;' +
         'gl_FragColor=vec4(col,1.0);}';
       const sh = (type, src) => { const o = gl.createShader(type); gl.shaderSource(o, src); gl.compileShader(o); return o; };
       const prog = gl.createProgram();
@@ -52,7 +57,8 @@ const useLivingCanvas = (hostRef, washRef, netRef) => {
       const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc);
       gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
       const uT = gl.getUniformLocation(prog, 'u_time'), uR = gl.getUniformLocation(prog, 'u_res');
-      washResize = () => { washC.width = washC.clientWidth * DPR; washC.height = washC.clientHeight * DPR; gl.viewport(0, 0, washC.width, washC.height); };
+      /* the smoke is all low frequency, so it renders at 1x even on retina and the browser scales it up: a quarter of the pixels to shade */
+      washResize = () => { washC.width = washC.clientWidth; washC.height = washC.clientHeight; gl.viewport(0, 0, washC.width, washC.height); };
       washResize();
       washRender = (t) => { gl.uniform1f(uT, t); gl.uniform2f(uR, washC.width, washC.height); gl.drawArrays(gl.TRIANGLES, 0, 3); };
     } else {
