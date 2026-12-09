@@ -863,8 +863,6 @@ const PageLiving = () => {
       <CampTear image={ART.crest} edge="bottom" ground="var(--surface-parchment)" />
     </section>
 
-    <Mycelium seed={11} height={190} />
-
     {/* ─── 02 · THE RELATIONSHIP ────────────────────────────────────────── */}
     <section className="section" id="relationship" style={{ ...anchor, paddingBottom: 0 }}>
       <div className="container">
@@ -893,6 +891,8 @@ const PageLiving = () => {
         <CampQuote>Our relationship with the biosphere is decided in the design. <em>The time to decide it is early.</em></CampQuote>
       </div>
     </section>
+
+    <Mycelium seed={11} height={190} />
 
     {/* ─── 03 · WHY ─────────────────────────────────────────────────────── */}
     <section className="section" id="why" style={{ ...anchor, paddingBottom: 0 }}>

@@ -1443,10 +1443,7 @@ const PageLiving = () => {
     image: ART.crest,
     edge: "bottom",
     ground: "var(--surface-parchment)"
-  })), /*#__PURE__*/React.createElement(Mycelium, {
-    seed: 11,
-    height: 190
-  }), /*#__PURE__*/React.createElement("section", {
+  })), /*#__PURE__*/React.createElement("section", {
     className: "section",
     id: "relationship",
     style: {
@@ -1481,7 +1478,10 @@ const PageLiving = () => {
     className: "mini-matrix"
   }, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", null, /*#__PURE__*/React.createElement("th", null, "The framing"), /*#__PURE__*/React.createElement("th", null, "What it brings into view"))), /*#__PURE__*/React.createElement("tbody", null, LI_HYPHEN.map(([f, v]) => /*#__PURE__*/React.createElement("tr", {
     key: f
-  }, /*#__PURE__*/React.createElement("th", null, f), /*#__PURE__*/React.createElement("td", null, v))))), /*#__PURE__*/React.createElement(CampQuote, null, "Our relationship with the biosphere is decided in the design. ", /*#__PURE__*/React.createElement("em", null, "The time to decide it is early.")))), /*#__PURE__*/React.createElement("section", {
+  }, /*#__PURE__*/React.createElement("th", null, f), /*#__PURE__*/React.createElement("td", null, v))))), /*#__PURE__*/React.createElement(CampQuote, null, "Our relationship with the biosphere is decided in the design. ", /*#__PURE__*/React.createElement("em", null, "The time to decide it is early.")))), /*#__PURE__*/React.createElement(Mycelium, {
+    seed: 11,
+    height: 190
+  }), /*#__PURE__*/React.createElement("section", {
     className: "section",
     id: "why",
     style: {
