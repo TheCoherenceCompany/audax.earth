@@ -3802,3 +3802,28 @@ html:has(.li-page), body:has(.li-page) { overflow-x: clip; }
   font-family: var(--font-display); font-weight: 400; font-size: clamp(26px, 2.4vw, 32px);
   letter-spacing: -0.012em; color: #fff;
 }
+
+/* ── Living Intelligence: no floating bar; the name sits in the hero ───────── */
+.li-page .li-hero-brand {
+  display: flex; align-items: center; gap: 12px; margin: 0 0 30px;
+  font-family: var(--font-sans); font-size: 12px; font-weight: 500;
+  letter-spacing: 0.24em; text-transform: uppercase; color: #fff;
+  text-shadow: 0 1px 12px rgba(6,14,9,0.7);
+}
+.li-page .li-hero-brand .li-mark { color: #fff; }
+.li-page .cph-hero.li-hero { padding-top: 104px; }
+
+/* ── Type: italic is the accent, not the texture ─────────────────────────────
+   In the first screens the condensed italic serif turned up in the big-ideas chips and titles, three
+   section headings and both pull quotes. Italic now stays on the accent clause of a section heading
+   (and the hero's turning word). Chips, module titles and pull quotes go upright. */
+.li-page .cph-why-chip .t { font-style: normal; }
+.li-page .cph-why-gloss h3 { font-style: normal; }
+.li-page .pull-quote, .li-page .pull-quote em { font-style: normal; }
+
+/* The network's dots were blended with `difference`, which turns white into magenta over green. Screen keeps them light. */
+.li-stage .lh-net { mix-blend-mode: screen; }
+
+/* Triad: the term lists in the three circles ran in the condensed serif at slightly negative tracking, so
+   letters crowded. Open tracking and a touch of word spacing, sized so the longest line still clears its circle. */
+.li-tri .t-item { letter-spacing: 0.035em; word-spacing: 0.1em; }
