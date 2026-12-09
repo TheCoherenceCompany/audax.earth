@@ -1782,7 +1782,7 @@ const PageLiving = () => {
     id: "field",
     style: {
       ...anchor,
-      paddingBottom: 0,
+      paddingBottom: 110,
       paddingTop: 24
     }
   }, /*#__PURE__*/React.createElement("div", {
@@ -1854,25 +1854,7 @@ const PageLiving = () => {
     bottom: 8
   }, "A map that keeps itself current"), /*#__PURE__*/React.createElement("div", {
     className: "q-body"
-  }, /*#__PURE__*/React.createElement("p", null, "Each organization shares what it can publicly: papers, websites, programs. A community AI reads it all into a graph database and answers questions such as which collaborations would serve the most properties and remain untried. A link is enough to add a new program and a notification follows when a member\u2019s site changes. An ecosystem-weaving agent grows out of this map."), /*#__PURE__*/React.createElement("p", null, "Agents take a seat at this table too. Each person may bring their own agent and the field needs norms for how agents relate to their people, to one another and to the living world.")))), /*#__PURE__*/React.createElement(CampQuote, null, "The North Star names the destination. ", /*#__PURE__*/React.createElement("em", null, "The map reveals the travelers.")))), /*#__PURE__*/React.createElement("section", {
-    className: "section-tight",
-    id: "loops",
-    style: {
-      ...anchor,
-      paddingTop: 72,
-      paddingBottom: 110
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "container"
-  }, /*#__PURE__*/React.createElement(CampKicker, {
-    top: 0,
-    bottom: 8
-  }, "Small loops first"), /*#__PURE__*/React.createElement("div", {
-    className: "q-body",
-    style: {
-      maxWidth: 760
-    }
-  }, /*#__PURE__*/React.createElement("p", null, "At the Gathering this October at Camp Navarro, CA, the aim is to execute three or four small OODA loops (observe, orient, decide, act) that carry select properties from idea to working prototype in days. The tooling makes that speed possible and small experiments give partners and grant makers something real to test."), /*#__PURE__*/React.createElement("p", null, "The reference itself works like a living book. A community AI turns an idea, a link or an uploaded document into a drafted submission and suggests where in the existing text it belongs. Submissions post as drafts and reach the book through the group\u2019s review.")))), /*#__PURE__*/React.createElement(LICampJoinBand, {
+  }, /*#__PURE__*/React.createElement("p", null, "Each organization shares what it can publicly: papers, websites, programs. A community AI reads it all into a graph database and answers questions such as which collaborations would serve the most properties and remain untried. A link is enough to add a new program and a notification follows when a member\u2019s site changes. An ecosystem-weaving agent grows out of this map."), /*#__PURE__*/React.createElement("p", null, "Agents take a seat at this table too. Each person may bring their own agent and the field needs norms for how agents relate to their people, to one another and to the living world.")))), /*#__PURE__*/React.createElement(CampQuote, null, "The North Star names the destination. ", /*#__PURE__*/React.createElement("em", null, "The map reveals the travelers.")))), /*#__PURE__*/React.createElement(LICampJoinBand, {
     shot: "trail",
     pos: "center 50%",
     cta: {

@@ -234,7 +234,12 @@ const LICampWhyCome = ({ items }) => {
       </div>
       <div className="container">
         <div className="cph-why-glosses">
-          {glosses.map(([title, gloss]) => <p key={title}>{gloss}</p>)}
+          {glosses.map(([title, gloss]) => (
+            <article className="cph-why-gloss" key={title}>
+              <h3>{title}</h3>
+              <p>{gloss}</p>
+            </article>
+          ))}
         </div>
       </div>
     </section>

@@ -288,9 +288,10 @@ const LICampWhyCome = ({
     className: "container"
   }, /*#__PURE__*/React.createElement("div", {
     className: "cph-why-glosses"
-  }, glosses.map(([title, gloss]) => /*#__PURE__*/React.createElement("p", {
+  }, glosses.map(([title, gloss]) => /*#__PURE__*/React.createElement("article", {
+    className: "cph-why-gloss",
     key: title
-  }, gloss)))));
+  }, /*#__PURE__*/React.createElement("h3", null, title), /*#__PURE__*/React.createElement("p", null, gloss))))));
 };
 const LICampPersonaSlider = ({
   profiles

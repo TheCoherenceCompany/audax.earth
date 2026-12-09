@@ -1075,7 +1075,7 @@ const PageLiving = () => {
     <Mycelium seed={8} height={180} above={44} below={64} rich />
 
     {/* ─── 09 · WEAVING THE FIELD ───────────────────────────────────────── */}
-    <section className="section" id="field" style={{ ...anchor, paddingBottom: 0, paddingTop: 24 }}>
+    <section className="section" id="field" style={{ ...anchor, paddingBottom: 110, paddingTop: 24 }}>
       <div className="container">
         <LICampInk className="q-h1">
           <span className="num">09 · Weaving the field</span>
@@ -1128,17 +1128,6 @@ const PageLiving = () => {
         </CampAside>
 
         <CampQuote>The North Star names the destination. <em>The map reveals the travelers.</em></CampQuote>
-      </div>
-    </section>
-
-    {/* ─── SMALL LOOPS FIRST ────────────────────────────────────────────── */}
-    <section className="section-tight" id="loops" style={{ ...anchor, paddingTop: 72, paddingBottom: 110 }}>
-      <div className="container">
-        <CampKicker top={0} bottom={8}>Small loops first</CampKicker>
-        <div className="q-body" style={{ maxWidth: 760 }}>
-          <p>At the Gathering this October at Camp Navarro, CA, the aim is to execute three or four small OODA loops (observe, orient, decide, act) that carry select properties from idea to working prototype in days. The tooling makes that speed possible and small experiments give partners and grant makers something real to test.</p>
-          <p>The reference itself works like a living book. A community AI turns an idea, a link or an uploaded document into a drafted submission and suggests where in the existing text it belongs. Submissions post as drafts and reach the book through the group&rsquo;s review.</p>
-        </div>
       </div>
     </section>
 
