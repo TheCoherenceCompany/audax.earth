@@ -3724,3 +3724,29 @@ html:has(.li-page), body:has(.li-page) { overflow-x: clip; }
    takes the same parchment and drops its rules. A tinted band with a hairline read as a
    hard edge against that fade. The Camp page keeps the paper band. */
 .li-page .cph-logobar { background: var(--surface-parchment); border-top: 0; border-bottom: 0; }
+
+/* Triad graphic: the words in the overlaps and the aim were italic display serif at small
+   sizes, which thins out on the tinted lenses. Upright sans, medium weight and open tracking
+   keep them distinct from the serif set lists and readable; a faint dark halo lifts them off the fills. */
+.li-tri .t-pair, .li-tri .t-core2 {
+  font-family: var(--font-sans); font-style: normal; font-weight: 500;
+  letter-spacing: 0.05em; paint-order: stroke; stroke: rgba(8,22,14,0.42); stroke-width: 2.4px; stroke-linejoin: round;
+}
+.li-tri .t-pair  { font-size: 19px; }
+.li-tri .t-core2 { font-size: 17px; fill: rgba(244,243,232,0.92); }
+
+/* Mid-page join band: a quieter second button under the main one */
+.li-page .cph-join-sec { margin-top: 14px; }
+.li-page .cph-join-ghost {
+  background: transparent; color: #fff; border: 1.5px solid rgba(255,255,255,0.7);
+  text-decoration: none; text-shadow: none;
+}
+.li-page .cph-join-ghost:hover { background: rgba(255,255,255,0.14); border-color: #fff; }
+.li-page .cph-join-ghost:focus-visible { outline: 3px solid rgba(255,255,255,0.8); outline-offset: 3px; }
+
+/* "An open inquiry" band: a plain chapter statement, so it gets room and a stronger veil for the type */
+.li-band-feature .cph-band-veil {
+  background: linear-gradient(180deg, rgba(14,36,25,0.62) 0%, rgba(14,36,25,0.46) 45%, rgba(14,36,25,0.78) 100%);
+}
+
+.li-band-feature { height: 54vh; min-height: 360px; }

@@ -533,7 +533,8 @@ const LICampJoinBand = ({
   tearGround,
   pos,
   size,
-  cta
+  cta,
+  secondary
 }) => {
   const band = React.useRef(null);
   const art = React.useRef(null);
@@ -602,7 +603,16 @@ const LICampJoinBand = ({
     variant: "join",
     icon: "arrow-right",
     onClick: cta ? cta.onClick : () => window.open(LI_JOIN_URL, '_blank')
-  }, cta ? cta.label : LI_CTA), note && /*#__PURE__*/React.createElement("p", {
+  }, cta ? cta.label : LI_CTA), secondary && /*#__PURE__*/React.createElement("div", {
+    className: "cph-join-sec"
+  }, /*#__PURE__*/React.createElement("a", {
+    className: "btn btn-lg cph-join-ghost",
+    href: secondary.href,
+    target: "_blank",
+    rel: "noopener noreferrer"
+  }, /*#__PURE__*/React.createElement("span", null, secondary.label), /*#__PURE__*/React.createElement("i", {
+    "data-lucide": "arrow-up-right"
+  }))), note && /*#__PURE__*/React.createElement("p", {
     className: "cph-join-note"
   }, note)));
 };

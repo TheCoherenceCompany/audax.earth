@@ -1544,8 +1544,9 @@ const PageLiving = () => {
     className: "li-oneline"
   }, /*#__PURE__*/React.createElement(CampQuote, null, "Each is right about many things. ", /*#__PURE__*/React.createElement("em", null, "Holding the whole takes all three."))))), /*#__PURE__*/React.createElement(LICampBand, {
     shot: "canopy",
-    kicker: "Starting points",
-    label: "Open threads we are exploring",
+    featured: true,
+    kicker: "An open inquiry",
+    label: "Better questions, held together.",
     tearTop: ART.spray,
     tearGroundTop: "var(--surface-parchment)",
     tear: ART.crest,
@@ -1752,6 +1753,10 @@ const PageLiving = () => {
     cta: {
       label: 'Try it with your own AI',
       onClick: () => jump('join')
+    },
+    secondary: {
+      label: 'Reach out to us on Telegram',
+      href: LI_CONTACT_URL
     },
     tearTop: ART.wave,
     tearGroundTop: "var(--surface-parchment)",

@@ -939,7 +939,7 @@ const PageLiving = () => {
       </div>
     </section>
 
-    <LICampBand shot="canopy" kicker="Starting points" label="Open threads we are exploring"
+    <LICampBand shot="canopy" featured kicker="An open inquiry" label="Better questions, held together."
       tearTop={ART.spray} tearGroundTop="var(--surface-parchment)"
       tear={ART.crest} tearGround="var(--li-dark-ground)" rate={0.18} />
 
@@ -1053,6 +1053,7 @@ const PageLiving = () => {
 
     <LICampJoinBand shot="carpet" pos="center 28%"
       cta={{ label: 'Try it with your own AI', onClick: () => jump('join') }}
+      secondary={{ label: 'Reach out to us on Telegram', href: LI_CONTACT_URL }}
       tearTop={ART.wave} tearGroundTop="var(--surface-parchment)"
       tear={ART.crest} tearGround="var(--surface-parchment)">
       Every future starts as a conversation. <em>Join ours.</em>
