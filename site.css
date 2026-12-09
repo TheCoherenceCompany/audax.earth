@@ -2513,9 +2513,11 @@ h2.display { font-size: clamp(40px, 4.5vw, 64px); }
   clip-path: inset(0 0 0 0);
   transition: clip-path 1100ms var(--ease-out), opacity 700ms var(--ease-out);
 }
-.cph-plate-live .cph-plate-win:not(.cph-in) { clip-path: inset(0 100% 0 0); opacity: 0; }
+/* 99%, not 100%: a target clipped away entirely never counts as intersecting in Chromium, so on a
+   phone the plates that wipe in from the left never revealed at all. A 1% sliver at opacity 0 still does. */
+.cph-plate-live .cph-plate-win:not(.cph-in) { clip-path: inset(0 99% 0 0); opacity: 0; }
 .art-aside.flip .cph-plate-live .cph-plate-win:not(.cph-in),
-.cph-plate-live.flip .cph-plate-win:not(.cph-in) { clip-path: inset(0 0 0 100%); }
+.cph-plate-live.flip .cph-plate-win:not(.cph-in) { clip-path: inset(0 0 0 99%); }
 /* the index: a mono plate number at the head of the caption, the same
    register as the section numerals */
 .cph-plate-idx {
@@ -3766,3 +3768,24 @@ html:has(.li-page), body:has(.li-page) { overflow-x: clip; }
 /* The inquiry band's kicker was set in the mono face, which this page no longer uses for lead-in lines. */
 .li-band-feature .cph-band-kicker { font-family: var(--font-sans); letter-spacing: 0.16em; }
 .li-band-feature .cph-band-label { text-wrap: balance; }
+
+/* ── Living Intelligence on a phone ─────────────────────────────────────────── */
+@media (max-width: 640px) {
+  /* The two comparison tables scrolled sideways with no hint that they did, so the second column read as cut off.
+     Stack each row instead: the term, then what it says. */
+  .li-page .mini-matrix { display: block; overflow: visible; margin: 28px 0; }
+  .li-page .mini-matrix thead { display: none; }
+  .li-page .mini-matrix tbody { display: block; min-width: 0; width: auto; }
+  .li-page .mini-matrix tr { display: block; padding: 16px 18px; border-bottom: 1px solid var(--border-2); }
+  .li-page .mini-matrix tr:last-child { border-bottom: 0; }
+  .li-page .mini-matrix th, .li-page .mini-matrix td { display: block; width: auto; padding: 0; border: 0; background: transparent; }
+  .li-page .mini-matrix tbody th { margin-bottom: 6px; font-size: 19px; }
+  .li-page .mini-matrix td { font-size: 15px; font-weight: 400; line-height: 1.55; }
+
+  /* Triad: the overlap labels run larger so they stay readable when the diagram is scaled to the screen */
+  .li-tri .t-pair  { font-size: 22px; letter-spacing: 0.02em; }
+  .li-tri .t-core2 { font-size: 19px; letter-spacing: 0.02em; }
+
+  /* the Pause control on the big-ideas strip was 17px tall */
+  .li-page .cph-why-pause { padding: 12px 8px; margin: -12px -8px; }
+}

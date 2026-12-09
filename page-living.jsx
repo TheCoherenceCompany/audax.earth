@@ -841,7 +841,7 @@ const PageLiving = () => {
         <p className="cph-hero-meta">
           <span className="cph-date">Coevolution for a Regenerative Future</span>
         </p>
-        <p className="li-hero-events">Upcoming events will be announced in 2027</p>
+        <p className="li-hero-events">Upcoming events will be announced in early 2027</p>
       </div>
     </LIHero>
 

@@ -1418,7 +1418,7 @@ const PageLiving = () => {
     className: "cph-date"
   }, "Coevolution for a Regenerative Future")), /*#__PURE__*/React.createElement("p", {
     className: "li-hero-events"
-  }, "Upcoming events will be announced in 2027"))), /*#__PURE__*/React.createElement(LILogoBar, null), /*#__PURE__*/React.createElement(LICampWhyCome, {
+  }, "Upcoming events will be announced in early 2027"))), /*#__PURE__*/React.createElement(LILogoBar, null), /*#__PURE__*/React.createElement(LICampWhyCome, {
     items: LI_WHY_COME
   }), /*#__PURE__*/React.createElement("section", {
     className: "section li-dark li-triad-sec",
