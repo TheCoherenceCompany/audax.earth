@@ -1149,9 +1149,9 @@ const PageLiving = () => {
         </div>
         <LIPrompt />
         <div className="li-reach">
-          <p className="li-reach-line">Prefer to talk with a person? Message Christine directly on Telegram.</p>
+          <p className="li-reach-line">Prefer to talk with a person?</p>
           <a className="btn btn-secondary" href={LI_CONTACT_URL} target="_blank" rel="noopener noreferrer">
-            <span>Message Christine on Telegram</span>
+            <span>Reach out to us on Telegram</span>
             <i data-lucide="arrow-up-right"></i>
           </a>
           <p className="li-reach-note">Upcoming events will be announced in 2027.</p>

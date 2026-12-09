@@ -1895,12 +1895,12 @@ const PageLiving = () => {
     className: "li-reach"
   }, /*#__PURE__*/React.createElement("p", {
     className: "li-reach-line"
-  }, "Prefer to talk with a person? Message Christine directly on Telegram."), /*#__PURE__*/React.createElement("a", {
+  }, "Prefer to talk with a person?"), /*#__PURE__*/React.createElement("a", {
     className: "btn btn-secondary",
     href: LI_CONTACT_URL,
     target: "_blank",
     rel: "noopener noreferrer"
-  }, /*#__PURE__*/React.createElement("span", null, "Message Christine on Telegram"), /*#__PURE__*/React.createElement("i", {
+  }, /*#__PURE__*/React.createElement("span", null, "Reach out to us on Telegram"), /*#__PURE__*/React.createElement("i", {
     "data-lucide": "arrow-up-right"
   })), /*#__PURE__*/React.createElement("p", {
     className: "li-reach-note"
