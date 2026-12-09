@@ -3719,3 +3719,8 @@ html:has(.li-page), body:has(.li-page) { overflow-x: clip; }
 .li-page .li-reach-line { font-size: 17px; line-height: 1.55; color: var(--ink-700); margin: 0 0 18px; }
 .li-page .li-reach .btn { text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
 .li-page .li-reach-note { font-size: 15px; color: var(--ink-500, var(--ink-700)); margin: 22px 0 0; }
+
+/* Living Intelligence: the hero fades out to parchment, so the co-creator bar below it
+   takes the same parchment and drops its rules. A tinted band with a hairline read as a
+   hard edge against that fade. The Camp page keeps the paper band. */
+.li-page .cph-logobar { background: var(--surface-parchment); border-top: 0; border-bottom: 0; }
