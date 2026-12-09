@@ -10,20 +10,20 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
 const LI_JOIN_URL = 'https://audax.earth/#camp';
 const LI_CTA = 'Meet us at Camp Audax';
 const LI_SECTIONS = [{
+  id: 'triad',
+  label: 'The triad',
+  mile: 'MI 0',
+  icon: '◐'
+}, {
   id: 'relationship',
   label: 'The relationship',
-  mile: 'MI 0',
+  mile: 'MI 1',
   icon: '◈'
 }, {
   id: 'why',
   label: 'Why',
-  mile: 'MI 1',
-  icon: '◎'
-}, {
-  id: 'triad',
-  label: 'The triad',
   mile: 'MI 2',
-  icon: '◐'
+  icon: '◎'
 }, {
   id: 'questions',
   label: 'The questions',
@@ -1453,7 +1453,35 @@ const PageLiving = () => {
     "data-lucide": "calendar-check"
   }))))), /*#__PURE__*/React.createElement(LILogoBar, null), /*#__PURE__*/React.createElement(LICampWhyCome, {
     items: LI_WHY_COME
-  }), /*#__PURE__*/React.createElement(Mycelium, {
+  }), /*#__PURE__*/React.createElement("section", {
+    className: "section li-dark li-triad-sec",
+    id: "triad",
+    style: {
+      ...anchor,
+      paddingTop: 118
+    }
+  }, /*#__PURE__*/React.createElement(CampTear, {
+    image: ART.spray,
+    edge: "top",
+    ground: "var(--surface-parchment)",
+    flip: true
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "container li-triad-head"
+  }, /*#__PURE__*/React.createElement(LICampInk, {
+    className: "q-h1"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "num"
+  }, "01 \xB7 The triad"), "Where the three meet, ", /*#__PURE__*/React.createElement("em", null, "a regenerative future grows.")), /*#__PURE__*/React.createElement("p", {
+    className: "li-tri-q"
+  }, "What should be true of the relationship between the biosphere, human beings and AI?"), /*#__PURE__*/React.createElement("p", {
+    className: "li-tri-read"
+  }, "How to read it: five qualities orient each circle, each overlap names what two intelligences share and the center holds the aim they serve together.")), /*#__PURE__*/React.createElement("div", {
+    className: "container li-triad-stage"
+  }, /*#__PURE__*/React.createElement(TriadDiagram, null)), /*#__PURE__*/React.createElement(CampTear, {
+    image: ART.crest,
+    edge: "bottom",
+    ground: "var(--surface-parchment)"
+  })), /*#__PURE__*/React.createElement(Mycelium, {
     seed: 11,
     height: 190
   }), /*#__PURE__*/React.createElement("section", {
@@ -1469,7 +1497,7 @@ const PageLiving = () => {
     className: "q-h1"
   }, /*#__PURE__*/React.createElement("span", {
     className: "num"
-  }, "01 \xB7 The relationship"), "How the biosphere, people and AI relate ", /*#__PURE__*/React.createElement("em", null, "is a design choice.")), /*#__PURE__*/React.createElement(CampAside, {
+  }, "02 \xB7 The relationship"), "How the biosphere, people and AI relate ", /*#__PURE__*/React.createElement("em", null, "is a design choice.")), /*#__PURE__*/React.createElement(CampAside, {
     shot: "owl",
     alt: "An owl perched on a tree in a forest",
     ratio: "4 / 5",
@@ -1504,7 +1532,7 @@ const PageLiving = () => {
     className: "q-h1"
   }, /*#__PURE__*/React.createElement("span", {
     className: "num"
-  }, "02 \xB7 Why"), "The tools we build become the society we ", /*#__PURE__*/React.createElement("span", {
+  }, "03 \xB7 Why"), "The tools we build become the society we ", /*#__PURE__*/React.createElement("span", {
     className: "cph-keep"
   }, "live in."), " ", /*#__PURE__*/React.createElement("em", null, "So does the way we tend the living world.")), /*#__PURE__*/React.createElement("div", {
     className: "q-body",
@@ -1525,34 +1553,6 @@ const PageLiving = () => {
   }, /*#__PURE__*/React.createElement("div", {
     className: "q-body"
   }, /*#__PURE__*/React.createElement("p", null, "Before the architecture hardens, we would like to ask what should be true of the whole ecosystem that emerges as products, models and policies come together."), /*#__PURE__*/React.createElement("p", null, "So we start with the destination. We describe the properties we would consciously choose, in language specific enough to build toward and invite builders, stewards, funders and policy makers to test their work against the same shared reference."), /*#__PURE__*/React.createElement("p", null, "We call these the Desirable Properties. Together they form a north star, offered lightly and open to challenge."))))), /*#__PURE__*/React.createElement("section", {
-    className: "section li-dark li-triad-sec",
-    id: "triad",
-    style: {
-      ...anchor,
-      paddingTop: 118
-    }
-  }, /*#__PURE__*/React.createElement(CampTear, {
-    image: ART.spray,
-    edge: "top",
-    ground: "var(--surface-parchment)",
-    flip: true
-  }), /*#__PURE__*/React.createElement("div", {
-    className: "container li-triad-head"
-  }, /*#__PURE__*/React.createElement(LICampInk, {
-    className: "q-h1"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "num"
-  }, "03 \xB7 The triad"), "Where the three meet, ", /*#__PURE__*/React.createElement("em", null, "a regenerative future grows.")), /*#__PURE__*/React.createElement("p", {
-    className: "li-tri-q"
-  }, "What should be true of the relationship between the biosphere, human beings and AI?"), /*#__PURE__*/React.createElement("p", {
-    className: "li-tri-read"
-  }, "How to read it: five qualities orient each circle, each overlap names what two intelligences share and the center holds the aim they serve together.")), /*#__PURE__*/React.createElement("div", {
-    className: "container li-triad-stage"
-  }, /*#__PURE__*/React.createElement(TriadDiagram, null)), /*#__PURE__*/React.createElement(CampTear, {
-    image: ART.crest,
-    edge: "bottom",
-    ground: "var(--surface-parchment)"
-  })), /*#__PURE__*/React.createElement("section", {
     className: "section",
     id: "intelligences",
     style: {

@@ -9,9 +9,9 @@ const LI_JOIN_URL = 'https://audax.earth/#camp';
 const LI_CTA = 'Meet us at Camp Audax';
 
 const LI_SECTIONS = [
-  { id: 'relationship', label: 'The relationship',   mile: 'MI 0', icon: '◈' },
-  { id: 'why',          label: 'Why',                mile: 'MI 1', icon: '◎' },
-  { id: 'triad',        label: 'The triad',          mile: 'MI 2', icon: '◐' },
+  { id: 'triad',        label: 'The triad',          mile: 'MI 0', icon: '◐' },
+  { id: 'relationship', label: 'The relationship',   mile: 'MI 1', icon: '◈' },
+  { id: 'why',          label: 'Why',                mile: 'MI 2', icon: '◎' },
   { id: 'questions',    label: 'The questions',      mile: 'MI 3', icon: '▲' },
   { id: 'properties',   label: 'Desirable Properties', mile: 'MI 4', icon: '◇' },
   { id: 'field',        label: 'Weaving the field',  mile: 'MI 5', icon: '▣' },
@@ -862,13 +862,30 @@ const PageLiving = () => {
 
     <LICampWhyCome items={LI_WHY_COME} />
 
+    {/* ─── 01 · THE TRIAD, DRAWN ────────────────────────────────────────── */}
+    <section className="section li-dark li-triad-sec" id="triad" style={{ ...anchor, paddingTop: 118 }}>
+      <CampTear image={ART.spray} edge="top" ground="var(--surface-parchment)" flip />
+      <div className="container li-triad-head">
+        <LICampInk className="q-h1">
+          <span className="num">01 · The triad</span>
+          Where the three meet, <em>a regenerative future grows.</em>
+        </LICampInk>
+        <p className="li-tri-q">What should be true of the relationship between the biosphere, human beings and AI?</p>
+        <p className="li-tri-read">How to read it: five qualities orient each circle, each overlap names what two intelligences share and the center holds the aim they serve together.</p>
+      </div>
+      <div className="container li-triad-stage">
+        <TriadDiagram />
+      </div>
+      <CampTear image={ART.crest} edge="bottom" ground="var(--surface-parchment)" />
+    </section>
+
     <Mycelium seed={11} height={190} />
 
-    {/* ─── 01 · THE RELATIONSHIP ────────────────────────────────────────── */}
+    {/* ─── 02 · THE RELATIONSHIP ────────────────────────────────────────── */}
     <section className="section" id="relationship" style={{ ...anchor, paddingBottom: 0 }}>
       <div className="container">
         <LICampInk className="q-h1">
-          <span className="num">01 · The relationship</span>
+          <span className="num">02 · The relationship</span>
           How the biosphere, people and AI relate <em>is a design choice.</em>
         </LICampInk>
         <CampAside shot="owl" alt="An owl perched on a tree in a forest" ratio="4 / 5" style={{ marginTop: 12 }}>
@@ -893,11 +910,11 @@ const PageLiving = () => {
       </div>
     </section>
 
-    {/* ─── 02 · WHY ─────────────────────────────────────────────────────── */}
+    {/* ─── 03 · WHY ─────────────────────────────────────────────────────── */}
     <section className="section" id="why" style={{ ...anchor, paddingBottom: 0 }}>
       <div className="container">
         <LICampInk className="q-h1">
-          <span className="num">02 · Why</span>
+          <span className="num">03 · Why</span>
           The tools we build become the society we <span className="cph-keep">live in.</span> <em>So does the way we tend the living world.</em>
         </LICampInk>
         <div className="q-body" style={{ maxWidth: 760 }}>
@@ -920,23 +937,6 @@ const PageLiving = () => {
           </div>
         </CampAside>
       </div>
-    </section>
-
-    {/* ─── 03 · THE TRIAD, DRAWN ────────────────────────────────────────── */}
-    <section className="section li-dark li-triad-sec" id="triad" style={{ ...anchor, paddingTop: 118 }}>
-      <CampTear image={ART.spray} edge="top" ground="var(--surface-parchment)" flip />
-      <div className="container li-triad-head">
-        <LICampInk className="q-h1">
-          <span className="num">03 · The triad</span>
-          Where the three meet, <em>a regenerative future grows.</em>
-        </LICampInk>
-        <p className="li-tri-q">What should be true of the relationship between the biosphere, human beings and AI?</p>
-        <p className="li-tri-read">How to read it: five qualities orient each circle, each overlap names what two intelligences share and the center holds the aim they serve together.</p>
-      </div>
-      <div className="container li-triad-stage">
-        <TriadDiagram />
-      </div>
-      <CampTear image={ART.crest} edge="bottom" ground="var(--surface-parchment)" />
     </section>
 
     {/* ─── 04 · THREE INTELLIGENCES ─────────────────────────────────────── */}
