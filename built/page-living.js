@@ -1548,7 +1548,7 @@ const PageLiving = () => {
   }, /*#__PURE__*/React.createElement(CampQuote, null, "Each is right about many things. ", /*#__PURE__*/React.createElement("em", null, "Holding the whole takes all three."))))), /*#__PURE__*/React.createElement(LICampBand, {
     shot: "canopy",
     featured: true,
-    kicker: "Broadening Horizons",
+    kicker: "Broader Horizons",
     label: "Each question grows richer with more perspectives",
     tearTop: ART.spray,
     tearGroundTop: "var(--surface-parchment)",

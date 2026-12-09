@@ -941,7 +941,7 @@ const PageLiving = () => {
       </div>
     </section>
 
-    <LICampBand shot="canopy" featured kicker="Broadening Horizons" label="Each question grows richer with more perspectives"
+    <LICampBand shot="canopy" featured kicker="Broader Horizons" label="Each question grows richer with more perspectives"
       tearTop={ART.spray} tearGroundTop="var(--surface-parchment)"
       tear={ART.crest} tearGround="var(--li-dark-ground)" rate={0.18} />
 
