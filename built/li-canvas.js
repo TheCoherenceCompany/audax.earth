@@ -50,17 +50,16 @@ const smkSs = (e0, e1, x) => {
   const k = Math.min(1, Math.max(0, (x - e0) / (e1 - e0)));
   return k * k * (3 - 2 * k);
 };
-const smkSmokeCPU = (img, t) => {
-  const W = img.width,
-    H = img.height,
-    D = img.data,
-    k = 1.9 / Math.min(W * 0.62, H),
+/* image rows r0..r1 (top down) of a W x H frame into D, which holds just those rows */
+const smkSmokeRows = (D, W, H, r0, r1, t) => {
+  const k = 1.9 / Math.min(W * 0.62, H),
     tt = t * 0.07;
-  for (let py = 0; py < H; py++) {
-    const fy = py + 0.5,
+  for (let ir = r0; ir < r1; ir++) {
+    const py = H - 1 - ir,
+      fy = py + 0.5,
       uvy = fy / H,
       y = fy * k,
-      row = (H - 1 - py) * W * 4;
+      row = (ir - r0) * W * 4;
     for (let px = 0; px < W; px++) {
       const fx = px + 0.5,
         uvx = fx / W,
@@ -102,6 +101,13 @@ const smkSmokeCPU = (img, t) => {
     }
   }
 };
+/* the same code, run in background threads so it can afford a sharp frame without stalling the page */
+const smkWorkerURL = () => {
+  const src = 'const smkFract=' + smkFract + ';const smkHash=' + smkHash + ';const smkNoise=' + smkNoise + ';const smkFbm=' + smkFbm + ';const smkSs=' + smkSs + ';const smkSmokeRows=' + smkSmokeRows + ';' + 'onmessage=function(e){var m=e.data,D=new Uint8ClampedArray(m.W*(m.r1-m.r0)*4);smkSmokeRows(D,m.W,m.H,m.r0,m.r1,m.t);postMessage({id:m.id,r0:m.r0,D:D},[D.buffer]);};';
+  return URL.createObjectURL(new Blob([src], {
+    type: 'text/javascript'
+  }));
+};
 const useLivingCanvas = (hostRef, washRef, netRef) => {
   React.useEffect(() => {
     const host = hostRef.current,
@@ -134,10 +140,12 @@ const useLivingCanvas = (hostRef, washRef, netRef) => {
     /* Without working WebGL the smoke is drawn on the CPU into a second, low-resolution canvas
        (a canvas that has held a WebGL context cannot give a 2D one, and paints opaque black, so it steps aside).
        host[data-wash] records which path is running: "webgl", or "cpu:<why>". */
-    let cpuC = null;
+    let cpuC = null,
+      pool = null;
     const fallback = (on, why) => {
       if (!on) {
         washC.style.display = '';
+        washC.parentNode.style.background = '';
         if (cpuC) cpuC.style.display = 'none';
         host.dataset.wash = 'webgl';
         return;
@@ -158,6 +166,77 @@ const useLivingCanvas = (hostRef, washRef, netRef) => {
         washC.parentNode.style.background = FALLBACK;
         return;
       }
+      washC.parentNode.style.background = FALLBACK; // under the canvas until the first frame lands
+      if (!pool) {
+        try {
+          const url = smkWorkerURL(),
+            n = Math.max(1, Math.min(4, (navigator.hardwareConcurrency || 2) - 1));
+          pool = [];
+          for (let i = 0; i < n; i++) pool.push(new Worker(url));
+        } catch (e) {
+          pool = null;
+        }
+      }
+      if (pool) {
+        /* frames are computed at 1/div of the hero's size, split by rows across the workers. div adapts:
+           sharper while a frame comes back fast, softer if the machine struggles. The canvas is only resized
+           in the same task that paints the new frame into it, so it never flashes empty */
+        let div = 3.5,
+          img = null,
+          busy = false,
+          jobId = 0,
+          pending = 0,
+          tSent = 0;
+        const target = () => [Math.max(8, Math.round(cpuC.clientWidth * sc / div)), Math.max(8, Math.round(cpuC.clientHeight * sc / div))];
+        const onMsg = e => {
+          const m = e.data;
+          if (m.id !== jobId || !img) return;
+          img.data.set(m.D, m.r0 * img.width * 4);
+          if (--pending > 0) return;
+          if (cpuC.width !== img.width || cpuC.height !== img.height) {
+            cpuC.width = img.width;
+            cpuC.height = img.height;
+          }
+          c2.putImageData(img, 0, 0);
+          busy = false;
+          const dt = performance.now() - tSent;
+          if (dt > 170 && div < 9) div = Math.min(9, div * 1.25);else if (dt < 60 && div > 2.5) div = Math.max(2.5, div / 1.15);
+        };
+        pool.forEach(w => {
+          w.onmessage = onMsg;
+        });
+        washResize = () => {
+          jobId++;
+          busy = false;
+        };
+        washRender = t => {
+          if (busy) return;
+          const [W, H] = target();
+          if (!img || img.width !== W || img.height !== H) img = c2.createImageData(W, H);
+          busy = true;
+          jobId++;
+          pending = 0;
+          tSent = performance.now();
+          const step = Math.ceil(H / pool.length);
+          pool.forEach((w, i) => {
+            const r0 = i * step,
+              r1 = Math.min(H, r0 + step);
+            if (r0 < r1) {
+              pending++;
+              w.postMessage({
+                id: jobId,
+                W,
+                H,
+                r0,
+                r1,
+                t
+              });
+            }
+          });
+        };
+        return;
+      }
+      /* no workers: a small frame on the main thread, about 12 a second */
       let img = null,
         lastDraw = -1;
       washResize = () => {
@@ -167,12 +246,11 @@ const useLivingCanvas = (hostRef, washRef, netRef) => {
         lastDraw = -1;
       };
       washResize();
-      /* about 12 updates a second is plenty: the smoke drifts slowly. If a frame costs too much, drop resolution */
       washRender = t => {
         if (lastDraw >= 0 && t - lastDraw < 0.08) return;
         lastDraw = t;
         const t1 = performance.now();
-        smkSmokeCPU(img, t);
+        smkSmokeRows(img.data, img.width, img.height, 0, img.height, t);
         c2.putImageData(img, 0, 0);
         if (performance.now() - t1 > 22 && sc > 0.45) {
           sc = Math.max(0.45, sc * 0.8);
@@ -222,6 +300,8 @@ const useLivingCanvas = (hostRef, washRef, netRef) => {
         uR = gl.getUniformLocation(prog, 'u_res');
       /* the smoke is all low frequency, so it renders at 1x even on retina and the browser scales it up.
          `sc` drops further if the GPU cannot keep up (see the loop), so it slows down gracefully instead of stuttering */
+      /* cap the shaded area near 1.3 megapixels: a big monitor gains nothing visible above that, and a laptop GPU is spared the load */
+      sc = Math.min(sc, Math.sqrt(1.3e6 / Math.max(1, washC.clientWidth * washC.clientHeight)));
       washResize = () => {
         washC.width = Math.max(2, Math.round(washC.clientWidth * sc));
         washC.height = Math.max(2, Math.round(washC.clientHeight * sc));
@@ -260,6 +340,7 @@ const useLivingCanvas = (hostRef, washRef, netRef) => {
       window.addEventListener('resize', still);
       return () => {
         if (cpuC) cpuC.remove();
+        if (pool) pool.forEach(w => w.terminate());
         window.removeEventListener('resize', still);
         host.removeEventListener('pointermove', onMove);
         host.removeEventListener('pointerleave', onLeave);
@@ -479,6 +560,7 @@ const useLivingCanvas = (hostRef, washRef, netRef) => {
       stop();
       io.disconnect();
       if (cpuC) cpuC.remove();
+      if (pool) pool.forEach(w => w.terminate());
       window.removeEventListener('resize', onResize);
       washC.removeEventListener('webglcontextlost', onLost);
       washC.removeEventListener('webglcontextrestored', onRestored);
