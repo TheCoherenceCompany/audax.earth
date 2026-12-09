@@ -3789,3 +3789,16 @@ html:has(.li-page), body:has(.li-page) { overflow-x: clip; }
   /* the Pause control on the big-ideas strip was 17px tall */
   .li-page .cph-why-pause { padding: 12px 8px; margin: -12px -8px; }
 }
+
+/* "New Horizons" band: the large line is a quiet sentence, not a headline, so it runs at the
+   size of a section lead rather than the featured-band size. */
+.li-band-feature .cph-band-label { font-size: clamp(24px, 2.7vw, 35px); letter-spacing: 0.005em; word-spacing: 0.06em; line-height: 1.32; }
+.li-band-feature .cph-band-kicker { font-size: clamp(14px, 1.65vw, 19px); }
+
+/* Hero tagline: it was 16px medium sans under a 22px light lede, smaller yet heavier, so it read as a stray label.
+   Set it as the closing line of the hero in the display serif, a step above the lede. */
+.li-page .cph-hero-meta { margin-top: 30px; line-height: 1.2; }
+.li-page .cph-hero-meta .cph-date {
+  font-family: var(--font-display); font-weight: 400; font-size: clamp(26px, 2.4vw, 32px);
+  letter-spacing: -0.012em; color: #fff;
+}
