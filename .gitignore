@@ -6,3 +6,4 @@ dist/
 node_modules/
 research/regentribe/genesis-zero-bot/
 scripts/__pycache__/
+tools/__pycache__/
