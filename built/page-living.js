@@ -1176,12 +1176,7 @@ const LIFooter = ({
   className: "footer-brand-text"
 }, "Living Intelligence"), /*#__PURE__*/React.createElement("div", {
   className: "footer-tagline"
-}, "Coevolution for a Regenerative Future"), /*#__PURE__*/React.createElement("a", {
-  href: LI_JOIN_URL,
-  target: "_blank",
-  rel: "noreferrer",
-  className: "footer-join-btn"
-}, LI_CTA)), /*#__PURE__*/React.createElement("div", {
+}, "Coevolution for a Regenerative Future")), /*#__PURE__*/React.createElement("div", {
   className: "footer-col"
 }, /*#__PURE__*/React.createElement("h6", null, "On this page"), LI_SECTIONS.map(s => /*#__PURE__*/React.createElement("a", {
   key: s.id,
@@ -1190,13 +1185,7 @@ const LIFooter = ({
     e.preventDefault();
     onJump(s.id);
   }
-}, s.label))), /*#__PURE__*/React.createElement("div", {
-  className: "footer-col"
-}, /*#__PURE__*/React.createElement("h6", null, "Where this comes from"), /*#__PURE__*/React.createElement("a", {
-  href: "https://audax.earth/#camp",
-  target: "_blank",
-  rel: "noreferrer"
-}, "Camp Audax"))), /*#__PURE__*/React.createElement("div", {
+}, s.label)))), /*#__PURE__*/React.createElement("div", {
   className: "footer-bottom"
 }, /*#__PURE__*/React.createElement("span", null, "\xA9 2026 \xB7 A narrative grown from Camp Audax, open to any organization building toward it."), /*#__PURE__*/React.createElement("span", null, "For the biosphere, for people and for the machines we are learning to live with.")));
 
@@ -1424,28 +1413,7 @@ const PageLiving = () => {
     className: "cph-hero-meta"
   }, "A consortium narrative\xA0 \xB7\xA0 ", /*#__PURE__*/React.createElement("span", {
     className: "cph-date"
-  }, "Coevolution for a Regenerative Future")), /*#__PURE__*/React.createElement("p", {
-    className: "cph-hero-meta cph-hero-meta-2"
-  }, "Emerging from ", /*#__PURE__*/React.createElement("a", {
-    href: LI_JOIN_URL,
-    target: "_blank",
-    rel: "noreferrer"
-  }, "Camp Audax"), " \xB7 open to all organizations building this vision"), /*#__PURE__*/React.createElement("div", {
-    className: "hero-ctas",
-    style: {
-      marginTop: 36
-    }
-  }, /*#__PURE__*/React.createElement("a", {
-    className: "btn btn-join btn-lg",
-    href: LI_LUMA_URL,
-    target: "_blank",
-    rel: "noreferrer",
-    style: {
-      textDecoration: 'none'
-    }
-  }, /*#__PURE__*/React.createElement("span", null, LI_LUMA_CTA), /*#__PURE__*/React.createElement("i", {
-    "data-lucide": "calendar-check"
-  }))))), /*#__PURE__*/React.createElement(LILogoBar, null), /*#__PURE__*/React.createElement(LICampWhyCome, {
+  }, "Coevolution for a Regenerative Future")))), /*#__PURE__*/React.createElement(LILogoBar, null), /*#__PURE__*/React.createElement(LICampWhyCome, {
     items: LI_WHY_COME
   }), /*#__PURE__*/React.createElement("section", {
     className: "section li-dark li-triad-sec",
@@ -1904,9 +1872,13 @@ const PageLiving = () => {
     style: {
       maxWidth: 760
     }
-  }, /*#__PURE__*/React.createElement("p", null, "At the Gathering this October at Camp Navarro, CA, the aim is to execute three or four small OODA loops (observe, orient, decide, act) that carry select properties from idea to working prototype in days. The tooling makes that speed possible and small experiments give partners and grant makers something real to test."), /*#__PURE__*/React.createElement("p", null, "The reference itself works like a living book. A community AI turns an idea, a link or an uploaded document into a drafted submission and suggests where in the existing text it belongs. Submissions post as drafts and reach the book through the group\u2019s review.")))), /*#__PURE__*/React.createElement(CampJoinBand, {
+  }, /*#__PURE__*/React.createElement("p", null, "At the Gathering this October at Camp Navarro, CA, the aim is to execute three or four small OODA loops (observe, orient, decide, act) that carry select properties from idea to working prototype in days. The tooling makes that speed possible and small experiments give partners and grant makers something real to test."), /*#__PURE__*/React.createElement("p", null, "The reference itself works like a living book. A community AI turns an idea, a link or an uploaded document into a drafted submission and suggests where in the existing text it belongs. Submissions post as drafts and reach the book through the group\u2019s review.")))), /*#__PURE__*/React.createElement(LICampJoinBand, {
     shot: "trail",
     pos: "center 50%",
+    cta: {
+      label: 'Join Us',
+      onClick: () => jump('join')
+    },
     tearTop: ART.wave,
     tearGroundTop: "var(--surface-parchment)",
     tear: ART.crest,

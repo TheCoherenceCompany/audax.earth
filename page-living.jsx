@@ -669,17 +669,12 @@ const LIFooter = ({ onJump }) => (
         <span className="li-mark-foot"><LIMark size={38} /></span>
         <div className="footer-brand-text">Living Intelligence</div>
         <div className="footer-tagline">Coevolution for a Regenerative Future</div>
-        <a href={LI_JOIN_URL} target="_blank" rel="noreferrer" className="footer-join-btn">{LI_CTA}</a>
       </div>
       <div className="footer-col">
         <h6>On this page</h6>
         {LI_SECTIONS.map(s => (
           <a key={s.id} href={`#${s.id}`} onClick={(e) => { e.preventDefault(); onJump(s.id); }}>{s.label}</a>
         ))}
-      </div>
-      <div className="footer-col">
-        <h6>Where this comes from</h6>
-        <a href="https://audax.earth/#camp" target="_blank" rel="noreferrer">Camp Audax</a>
       </div>
     </div>
     <div className="footer-bottom">
@@ -844,14 +839,6 @@ const PageLiving = () => {
         <p className="cph-hero-meta">
           A consortium narrative&nbsp; ·&nbsp; <span className="cph-date">Coevolution for a Regenerative Future</span>
         </p>
-        <p className="cph-hero-meta cph-hero-meta-2">
-          Emerging from <a href={LI_JOIN_URL} target="_blank" rel="noreferrer">Camp Audax</a> · open to all organizations building this vision
-        </p>
-        <div className="hero-ctas" style={{ marginTop: 36 }}>
-          <a className="btn btn-join btn-lg" href={LI_LUMA_URL} target="_blank" rel="noreferrer" style={{ textDecoration: 'none' }}>
-            <span>{LI_LUMA_CTA}</span><i data-lucide="calendar-check"></i>
-          </a>
-        </div>
       </div>
     </LIHero>
 
@@ -1156,11 +1143,12 @@ const PageLiving = () => {
     </section>
 
     {/* ─── JOIN ─────────────────────────────────────────────────────────── */}
-    <CampJoinBand shot="trail" pos="center 50%"
+    <LICampJoinBand shot="trail" pos="center 50%"
+      cta={{ label: 'Join Us', onClick: () => jump('join') }}
       tearTop={ART.wave} tearGroundTop="var(--surface-parchment)"
       tear={ART.crest} tearGround="var(--surface-parchment)">
       Coevolve <em>with us.</em>
-    </CampJoinBand>
+    </LICampJoinBand>
 
     <section className="section-tight" id="join" style={{ ...anchor }}>
       <div className="container">

@@ -361,8 +361,9 @@ const LICampPersonaSlider = ({ profiles }) => {
   );
 };
 
-/* The closing-style band with a photograph that is optional: with no `shot` it stays plain forest green. */
-const LICampJoinBand = ({ shot, children, note, tearTop, tearGroundTop, tear, tearGround, pos, size }) => {
+/* The closing-style band with a photograph that is optional: with no `shot` it stays plain forest green.
+   `cta` ({ label, onClick }) replaces the default Camp Audax button. */
+const LICampJoinBand = ({ shot, children, note, tearTop, tearGroundTop, tear, tearGround, pos, size, cta }) => {
   const band = React.useRef(null);
   const art = React.useRef(null);
 
@@ -397,8 +398,8 @@ const LICampJoinBand = ({ shot, children, note, tearTop, tearGroundTop, tear, te
       {tear && <CampTear image={tear} edge="bottom" ground={tearGround} />}
       <div className="container cph-join-inner">
         <h2 className="cph-join-line">{children}</h2>
-        <Button size="lg" variant="join" icon="arrow-right" onClick={() => window.open(LI_JOIN_URL, '_blank')}>
-          {LI_CTA}
+        <Button size="lg" variant="join" icon="arrow-right" onClick={cta ? cta.onClick : () => window.open(LI_JOIN_URL, '_blank')}>
+          {cta ? cta.label : LI_CTA}
         </Button>
         {note && <p className="cph-join-note">{note}</p>}
       </div>

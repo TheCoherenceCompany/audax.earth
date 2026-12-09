@@ -520,7 +520,8 @@ const LICampPersonaSlider = ({
   }, p.blind))));
 };
 
-/* The closing-style band with a photograph that is optional: with no `shot` it stays plain forest green. */
+/* The closing-style band with a photograph that is optional: with no `shot` it stays plain forest green.
+   `cta` ({ label, onClick }) replaces the default Camp Audax button. */
 const LICampJoinBand = ({
   shot,
   children,
@@ -530,7 +531,8 @@ const LICampJoinBand = ({
   tear,
   tearGround,
   pos,
-  size
+  size,
+  cta
 }) => {
   const band = React.useRef(null);
   const art = React.useRef(null);
@@ -598,8 +600,8 @@ const LICampJoinBand = ({
     size: "lg",
     variant: "join",
     icon: "arrow-right",
-    onClick: () => window.open(LI_JOIN_URL, '_blank')
-  }, LI_CTA), note && /*#__PURE__*/React.createElement("p", {
+    onClick: cta ? cta.onClick : () => window.open(LI_JOIN_URL, '_blank')
+  }, cta ? cta.label : LI_CTA), note && /*#__PURE__*/React.createElement("p", {
     className: "cph-join-note"
   }, note)));
 };
