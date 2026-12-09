@@ -10,20 +10,20 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
 const LI_JOIN_URL = 'https://audax.earth/#camp';
 const LI_CTA = 'Meet us at Camp Audax';
 const LI_SECTIONS = [{
+  id: 'triad',
+  label: 'The triad',
+  mile: 'MI 0',
+  icon: '◐'
+}, {
   id: 'relationship',
   label: 'The relationship',
-  mile: 'MI 0',
+  mile: 'MI 1',
   icon: '◈'
 }, {
   id: 'why',
   label: 'Why',
-  mile: 'MI 1',
-  icon: '◎'
-}, {
-  id: 'triad',
-  label: 'The triad',
   mile: 'MI 2',
-  icon: '◐'
+  icon: '◎'
 }, {
   id: 'questions',
   label: 'The questions',
@@ -1158,13 +1158,7 @@ const LINav = () => {
     size: 34
   }), /*#__PURE__*/React.createElement("span", {
     className: "nav-brand-text"
-  }, "Living Intelligence")), /*#__PURE__*/React.createElement("div", {
-    className: "nav-links"
-  }, /*#__PURE__*/React.createElement("button", {
-    className: "nav-cta",
-    type: "button",
-    onClick: () => window.open(LI_JOIN_URL, '_blank')
-  }, LI_CTA)));
+  }, "Living Intelligence")));
 };
 const LIFooter = ({
   onJump
@@ -1182,12 +1176,7 @@ const LIFooter = ({
   className: "footer-brand-text"
 }, "Living Intelligence"), /*#__PURE__*/React.createElement("div", {
   className: "footer-tagline"
-}, "Coevolution for a Regenerative Future"), /*#__PURE__*/React.createElement("a", {
-  href: LI_JOIN_URL,
-  target: "_blank",
-  rel: "noreferrer",
-  className: "footer-join-btn"
-}, LI_CTA)), /*#__PURE__*/React.createElement("div", {
+}, "Coevolution for a Regenerative Future")), /*#__PURE__*/React.createElement("div", {
   className: "footer-col"
 }, /*#__PURE__*/React.createElement("h6", null, "On this page"), LI_SECTIONS.map(s => /*#__PURE__*/React.createElement("a", {
   key: s.id,
@@ -1196,13 +1185,7 @@ const LIFooter = ({
     e.preventDefault();
     onJump(s.id);
   }
-}, s.label))), /*#__PURE__*/React.createElement("div", {
-  className: "footer-col"
-}, /*#__PURE__*/React.createElement("h6", null, "Where this comes from"), /*#__PURE__*/React.createElement("a", {
-  href: "https://audax.earth/#camp",
-  target: "_blank",
-  rel: "noreferrer"
-}, "Camp Audax"))), /*#__PURE__*/React.createElement("div", {
+}, s.label)))), /*#__PURE__*/React.createElement("div", {
   className: "footer-bottom"
 }, /*#__PURE__*/React.createElement("span", null, "\xA9 2026 \xB7 A narrative grown from Camp Audax, open to any organization building toward it."), /*#__PURE__*/React.createElement("span", null, "For the biosphere, for people and for the machines we are learning to live with.")));
 
@@ -1430,25 +1413,37 @@ const PageLiving = () => {
     className: "cph-hero-meta"
   }, "A consortium narrative\xA0 \xB7\xA0 ", /*#__PURE__*/React.createElement("span", {
     className: "cph-date"
-  }, "Coevolution for a Regenerative Future")), /*#__PURE__*/React.createElement("p", {
-    className: "cph-hero-meta cph-hero-meta-2"
-  }, "Emerging from ", /*#__PURE__*/React.createElement("a", {
-    href: LI_JOIN_URL,
-    target: "_blank",
-    rel: "noreferrer"
-  }, "Camp Audax"), " \xB7 open to all organizations building this vision"), /*#__PURE__*/React.createElement("div", {
-    className: "hero-ctas",
-    style: {
-      marginTop: 36
-    }
-  }, /*#__PURE__*/React.createElement(Button, {
-    size: "lg",
-    variant: "join",
-    icon: "arrow-down",
-    onClick: () => jump('relationship')
-  }, "Read the north star")))), /*#__PURE__*/React.createElement(LILogoBar, null), /*#__PURE__*/React.createElement(LICampWhyCome, {
+  }, "Coevolution for a Regenerative Future")))), /*#__PURE__*/React.createElement(LILogoBar, null), /*#__PURE__*/React.createElement(LICampWhyCome, {
     items: LI_WHY_COME
-  }), /*#__PURE__*/React.createElement(Mycelium, {
+  }), /*#__PURE__*/React.createElement("section", {
+    className: "section li-dark li-triad-sec",
+    id: "triad",
+    style: {
+      ...anchor,
+      paddingTop: 118
+    }
+  }, /*#__PURE__*/React.createElement(CampTear, {
+    image: ART.spray,
+    edge: "top",
+    ground: "var(--surface-parchment)",
+    flip: true
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "container li-triad-head"
+  }, /*#__PURE__*/React.createElement(LICampInk, {
+    className: "q-h1"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "num"
+  }, "01 \xB7 The triad"), "Where the three meet, ", /*#__PURE__*/React.createElement("em", null, "a regenerative future grows.")), /*#__PURE__*/React.createElement("p", {
+    className: "li-tri-q"
+  }, "What should be true of the relationship between the biosphere, human beings and AI?"), /*#__PURE__*/React.createElement("p", {
+    className: "li-tri-read"
+  }, "How to read it: five qualities orient each circle, each overlap names what two intelligences share and the center holds the aim they serve together.")), /*#__PURE__*/React.createElement("div", {
+    className: "container li-triad-stage"
+  }, /*#__PURE__*/React.createElement(TriadDiagram, null)), /*#__PURE__*/React.createElement(CampTear, {
+    image: ART.crest,
+    edge: "bottom",
+    ground: "var(--surface-parchment)"
+  })), /*#__PURE__*/React.createElement(Mycelium, {
     seed: 11,
     height: 190
   }), /*#__PURE__*/React.createElement("section", {
@@ -1464,7 +1459,7 @@ const PageLiving = () => {
     className: "q-h1"
   }, /*#__PURE__*/React.createElement("span", {
     className: "num"
-  }, "01 \xB7 The relationship"), "How the biosphere, people and AI relate ", /*#__PURE__*/React.createElement("em", null, "is a design choice.")), /*#__PURE__*/React.createElement(CampAside, {
+  }, "02 \xB7 The relationship"), "How the biosphere, people and AI relate ", /*#__PURE__*/React.createElement("em", null, "is a design choice.")), /*#__PURE__*/React.createElement(CampAside, {
     shot: "owl",
     alt: "An owl perched on a tree in a forest",
     ratio: "4 / 5",
@@ -1499,7 +1494,7 @@ const PageLiving = () => {
     className: "q-h1"
   }, /*#__PURE__*/React.createElement("span", {
     className: "num"
-  }, "02 \xB7 Why"), "The tools we build become the society we ", /*#__PURE__*/React.createElement("span", {
+  }, "03 \xB7 Why"), "The tools we build become the society we ", /*#__PURE__*/React.createElement("span", {
     className: "cph-keep"
   }, "live in."), " ", /*#__PURE__*/React.createElement("em", null, "So does the way we tend the living world.")), /*#__PURE__*/React.createElement("div", {
     className: "q-body",
@@ -1520,34 +1515,6 @@ const PageLiving = () => {
   }, /*#__PURE__*/React.createElement("div", {
     className: "q-body"
   }, /*#__PURE__*/React.createElement("p", null, "Before the architecture hardens, we would like to ask what should be true of the whole ecosystem that emerges as products, models and policies come together."), /*#__PURE__*/React.createElement("p", null, "So we start with the destination. We describe the properties we would consciously choose, in language specific enough to build toward and invite builders, stewards, funders and policy makers to test their work against the same shared reference."), /*#__PURE__*/React.createElement("p", null, "We call these the Desirable Properties. Together they form a north star, offered lightly and open to challenge."))))), /*#__PURE__*/React.createElement("section", {
-    className: "section li-dark li-triad-sec",
-    id: "triad",
-    style: {
-      ...anchor,
-      paddingTop: 118
-    }
-  }, /*#__PURE__*/React.createElement(CampTear, {
-    image: ART.spray,
-    edge: "top",
-    ground: "var(--surface-parchment)",
-    flip: true
-  }), /*#__PURE__*/React.createElement("div", {
-    className: "container li-triad-head"
-  }, /*#__PURE__*/React.createElement(LICampInk, {
-    className: "q-h1"
-  }, /*#__PURE__*/React.createElement("span", {
-    className: "num"
-  }, "03 \xB7 The triad"), "Where the three meet, ", /*#__PURE__*/React.createElement("em", null, "a regenerative future grows.")), /*#__PURE__*/React.createElement("p", {
-    className: "li-tri-q"
-  }, "What should be true of the relationship between the biosphere, human beings and AI?"), /*#__PURE__*/React.createElement("p", {
-    className: "li-tri-read"
-  }, "How to read it: five qualities orient each circle, each overlap names what two intelligences share and the center holds the aim they serve together.")), /*#__PURE__*/React.createElement("div", {
-    className: "container li-triad-stage"
-  }, /*#__PURE__*/React.createElement(TriadDiagram, null)), /*#__PURE__*/React.createElement(CampTear, {
-    image: ART.crest,
-    edge: "bottom",
-    ground: "var(--surface-parchment)"
-  })), /*#__PURE__*/React.createElement("section", {
     className: "section",
     id: "intelligences",
     style: {
@@ -1887,27 +1854,13 @@ const PageLiving = () => {
     bottom: 8
   }, "A map that keeps itself current"), /*#__PURE__*/React.createElement("div", {
     className: "q-body"
-  }, /*#__PURE__*/React.createElement("p", null, "Each organization shares what it can publicly: papers, websites, programs. A community AI reads it all into a graph database and answers questions such as which collaborations would serve the most properties and remain untried. A link is enough to add a new program and a notification follows when a member\u2019s site changes. An ecosystem-weaving agent grows out of this map."), /*#__PURE__*/React.createElement("p", null, "Agents take a seat at this table too. Each person may bring their own agent and the field needs norms for how agents relate to their people, to one another and to the living world.")))), /*#__PURE__*/React.createElement(CampQuote, null, "The North Star names the destination. ", /*#__PURE__*/React.createElement("em", null, "The map reveals the travelers.")))), /*#__PURE__*/React.createElement(LICampBand, {
-    shot: "tents",
-    kicker: "Camp Navarro \xB7 15\u201318 October 2026",
-    label: "Where the work begins",
-    featured: true,
-    cta: {
-      label: 'Visit the Camp Audax page',
-      href: LI_JOIN_URL
-    },
-    tearTop: ART.crest,
-    tearGroundTop: "var(--surface-parchment)",
-    tear: ART.spray,
-    tearGround: "var(--surface-parchment)",
-    rate: 0.16
-  }), /*#__PURE__*/React.createElement("section", {
+  }, /*#__PURE__*/React.createElement("p", null, "Each organization shares what it can publicly: papers, websites, programs. A community AI reads it all into a graph database and answers questions such as which collaborations would serve the most properties and remain untried. A link is enough to add a new program and a notification follows when a member\u2019s site changes. An ecosystem-weaving agent grows out of this map."), /*#__PURE__*/React.createElement("p", null, "Agents take a seat at this table too. Each person may bring their own agent and the field needs norms for how agents relate to their people, to one another and to the living world.")))), /*#__PURE__*/React.createElement(CampQuote, null, "The North Star names the destination. ", /*#__PURE__*/React.createElement("em", null, "The map reveals the travelers.")))), /*#__PURE__*/React.createElement("section", {
     className: "section-tight",
     id: "loops",
     style: {
       ...anchor,
       paddingTop: 72,
-      paddingBottom: 0
+      paddingBottom: 110
     }
   }, /*#__PURE__*/React.createElement("div", {
     className: "container"
@@ -1919,29 +1872,13 @@ const PageLiving = () => {
     style: {
       maxWidth: 760
     }
-  }, /*#__PURE__*/React.createElement("p", null, "At the Gathering this October at Camp Navarro, CA, the aim is to execute three or four small OODA loops (observe, orient, decide, act) that carry select properties from idea to working prototype in days. The tooling makes that speed possible and small experiments give partners and grant makers something real to test."), /*#__PURE__*/React.createElement("p", null, "The reference itself works like a living book. A community AI turns an idea, a link or an uploaded document into a drafted submission and suggests where in the existing text it belongs. Submissions post as drafts and reach the book through the group\u2019s review.")))), /*#__PURE__*/React.createElement("section", {
-    className: "section-tight",
-    id: "calls",
-    style: {
-      ...anchor,
-      paddingTop: 56,
-      paddingBottom: 110
-    }
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "container"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "li-call"
-  }, /*#__PURE__*/React.createElement("div", {
-    className: "li-call-text"
-  }, /*#__PURE__*/React.createElement(CampKicker, {
-    bottom: 8
-  }, "Meet us on a call"), /*#__PURE__*/React.createElement("div", {
-    className: "q-body"
-  }, /*#__PURE__*/React.createElement("p", null, "Join the next Camp Audax call to meet the people involved and bring your questions."))), /*#__PURE__*/React.createElement(LILumaCarousel, {
-    ids: LI_LUMA_EVENTS
-  })))), /*#__PURE__*/React.createElement(CampJoinBand, {
+  }, /*#__PURE__*/React.createElement("p", null, "At the Gathering this October at Camp Navarro, CA, the aim is to execute three or four small OODA loops (observe, orient, decide, act) that carry select properties from idea to working prototype in days. The tooling makes that speed possible and small experiments give partners and grant makers something real to test."), /*#__PURE__*/React.createElement("p", null, "The reference itself works like a living book. A community AI turns an idea, a link or an uploaded document into a drafted submission and suggests where in the existing text it belongs. Submissions post as drafts and reach the book through the group\u2019s review.")))), /*#__PURE__*/React.createElement(LICampJoinBand, {
     shot: "trail",
     pos: "center 50%",
+    cta: {
+      label: 'Join Us',
+      onClick: () => jump('join')
+    },
     tearTop: ART.wave,
     tearGroundTop: "var(--surface-parchment)",
     tear: ART.crest,
@@ -1962,29 +1899,7 @@ const PageLiving = () => {
       maxWidth: 760,
       marginBottom: 24
     }
-  }, /*#__PURE__*/React.createElement("p", null, "The quickest way in is through questions. Open the project or space in your AI where information about your work already lives, so the assistant already knows your context. Copy the prompt, paste it in there and see which questions come to the surface. Keep the ones that ring true for you and bring them to us. Living Intelligence begins with them.")), /*#__PURE__*/React.createElement(LIPrompt, null), /*#__PURE__*/React.createElement("div", {
-    className: "cph-apply",
-    style: {
-      marginTop: 56
-    }
-  }, /*#__PURE__*/React.createElement("h3", null, "An invitation, with no fixed membership"), /*#__PURE__*/React.createElement("p", null, "This list is incomplete on purpose. If a property is missing, a tension is understated, or a stronger example exists, that correction is exactly what this is for. Any organization already doing this work is part of the conversation, wherever its people are."), /*#__PURE__*/React.createElement("div", {
-    className: "cph-apply-ctas"
-  }, /*#__PURE__*/React.createElement(Button, {
-    size: "lg",
-    variant: "join",
-    icon: "arrow-right",
-    onClick: () => window.open(LI_JOIN_URL, '_blank')
-  }, LI_CTA), LI_TELEGRAM_URL && /*#__PURE__*/React.createElement("a", {
-    className: "btn btn-primary btn-lg",
-    href: LI_TELEGRAM_URL,
-    target: "_blank",
-    rel: "noreferrer",
-    style: {
-      textDecoration: 'none'
-    }
-  }, /*#__PURE__*/React.createElement("span", null, "Join the Telegram group"), /*#__PURE__*/React.createElement("i", {
-    "data-lucide": "send"
-  })))))), /*#__PURE__*/React.createElement(LIFooter, {
+  }, /*#__PURE__*/React.createElement("p", null, "The quickest way in is through questions. Open the project or space in your AI where information about your work already lives, so the assistant already knows your context. Copy the prompt, paste it in there and see which questions come to the surface. Keep the ones that ring true for you and bring them to us. Living Intelligence begins with them.")), /*#__PURE__*/React.createElement(LIPrompt, null))), /*#__PURE__*/React.createElement(LIFooter, {
     onJump: jump
   }));
 };

@@ -9,9 +9,9 @@ const LI_JOIN_URL = 'https://audax.earth/#camp';
 const LI_CTA = 'Meet us at Camp Audax';
 
 const LI_SECTIONS = [
-  { id: 'relationship', label: 'The relationship',   mile: 'MI 0', icon: '◈' },
-  { id: 'why',          label: 'Why',                mile: 'MI 1', icon: '◎' },
-  { id: 'triad',        label: 'The triad',          mile: 'MI 2', icon: '◐' },
+  { id: 'triad',        label: 'The triad',          mile: 'MI 0', icon: '◐' },
+  { id: 'relationship', label: 'The relationship',   mile: 'MI 1', icon: '◈' },
+  { id: 'why',          label: 'Why',                mile: 'MI 2', icon: '◎' },
   { id: 'questions',    label: 'The questions',      mile: 'MI 3', icon: '▲' },
   { id: 'properties',   label: 'Desirable Properties', mile: 'MI 4', icon: '◇' },
   { id: 'field',        label: 'Weaving the field',  mile: 'MI 5', icon: '▣' },
@@ -658,9 +658,6 @@ const LINav = () => {
         <LIMark size={34} />
         <span className="nav-brand-text">Living Intelligence</span>
       </button>
-      <div className="nav-links">
-        <button className="nav-cta" type="button" onClick={() => window.open(LI_JOIN_URL, '_blank')}>{LI_CTA}</button>
-      </div>
     </nav>
   );
 };
@@ -672,17 +669,12 @@ const LIFooter = ({ onJump }) => (
         <span className="li-mark-foot"><LIMark size={38} /></span>
         <div className="footer-brand-text">Living Intelligence</div>
         <div className="footer-tagline">Coevolution for a Regenerative Future</div>
-        <a href={LI_JOIN_URL} target="_blank" rel="noreferrer" className="footer-join-btn">{LI_CTA}</a>
       </div>
       <div className="footer-col">
         <h6>On this page</h6>
         {LI_SECTIONS.map(s => (
           <a key={s.id} href={`#${s.id}`} onClick={(e) => { e.preventDefault(); onJump(s.id); }}>{s.label}</a>
         ))}
-      </div>
-      <div className="footer-col">
-        <h6>Where this comes from</h6>
-        <a href="https://audax.earth/#camp" target="_blank" rel="noreferrer">Camp Audax</a>
       </div>
     </div>
     <div className="footer-bottom">
@@ -847,12 +839,6 @@ const PageLiving = () => {
         <p className="cph-hero-meta">
           A consortium narrative&nbsp; ·&nbsp; <span className="cph-date">Coevolution for a Regenerative Future</span>
         </p>
-        <p className="cph-hero-meta cph-hero-meta-2">
-          Emerging from <a href={LI_JOIN_URL} target="_blank" rel="noreferrer">Camp Audax</a> · open to all organizations building this vision
-        </p>
-        <div className="hero-ctas" style={{ marginTop: 36 }}>
-          <Button size="lg" variant="join" icon="arrow-down" onClick={() => jump('relationship')}>Read the north star</Button>
-        </div>
       </div>
     </LIHero>
 
@@ -860,13 +846,30 @@ const PageLiving = () => {
 
     <LICampWhyCome items={LI_WHY_COME} />
 
+    {/* ─── 01 · THE TRIAD, DRAWN ────────────────────────────────────────── */}
+    <section className="section li-dark li-triad-sec" id="triad" style={{ ...anchor, paddingTop: 118 }}>
+      <CampTear image={ART.spray} edge="top" ground="var(--surface-parchment)" flip />
+      <div className="container li-triad-head">
+        <LICampInk className="q-h1">
+          <span className="num">01 · The triad</span>
+          Where the three meet, <em>a regenerative future grows.</em>
+        </LICampInk>
+        <p className="li-tri-q">What should be true of the relationship between the biosphere, human beings and AI?</p>
+        <p className="li-tri-read">How to read it: five qualities orient each circle, each overlap names what two intelligences share and the center holds the aim they serve together.</p>
+      </div>
+      <div className="container li-triad-stage">
+        <TriadDiagram />
+      </div>
+      <CampTear image={ART.crest} edge="bottom" ground="var(--surface-parchment)" />
+    </section>
+
     <Mycelium seed={11} height={190} />
 
-    {/* ─── 01 · THE RELATIONSHIP ────────────────────────────────────────── */}
+    {/* ─── 02 · THE RELATIONSHIP ────────────────────────────────────────── */}
     <section className="section" id="relationship" style={{ ...anchor, paddingBottom: 0 }}>
       <div className="container">
         <LICampInk className="q-h1">
-          <span className="num">01 · The relationship</span>
+          <span className="num">02 · The relationship</span>
           How the biosphere, people and AI relate <em>is a design choice.</em>
         </LICampInk>
         <CampAside shot="owl" alt="An owl perched on a tree in a forest" ratio="4 / 5" style={{ marginTop: 12 }}>
@@ -891,11 +894,11 @@ const PageLiving = () => {
       </div>
     </section>
 
-    {/* ─── 02 · WHY ─────────────────────────────────────────────────────── */}
+    {/* ─── 03 · WHY ─────────────────────────────────────────────────────── */}
     <section className="section" id="why" style={{ ...anchor, paddingBottom: 0 }}>
       <div className="container">
         <LICampInk className="q-h1">
-          <span className="num">02 · Why</span>
+          <span className="num">03 · Why</span>
           The tools we build become the society we <span className="cph-keep">live in.</span> <em>So does the way we tend the living world.</em>
         </LICampInk>
         <div className="q-body" style={{ maxWidth: 760 }}>
@@ -918,23 +921,6 @@ const PageLiving = () => {
           </div>
         </CampAside>
       </div>
-    </section>
-
-    {/* ─── 03 · THE TRIAD, DRAWN ────────────────────────────────────────── */}
-    <section className="section li-dark li-triad-sec" id="triad" style={{ ...anchor, paddingTop: 118 }}>
-      <CampTear image={ART.spray} edge="top" ground="var(--surface-parchment)" flip />
-      <div className="container li-triad-head">
-        <LICampInk className="q-h1">
-          <span className="num">03 · The triad</span>
-          Where the three meet, <em>a regenerative future grows.</em>
-        </LICampInk>
-        <p className="li-tri-q">What should be true of the relationship between the biosphere, human beings and AI?</p>
-        <p className="li-tri-read">How to read it: five qualities orient each circle, each overlap names what two intelligences share and the center holds the aim they serve together.</p>
-      </div>
-      <div className="container li-triad-stage">
-        <TriadDiagram />
-      </div>
-      <CampTear image={ART.crest} edge="bottom" ground="var(--surface-parchment)" />
     </section>
 
     {/* ─── 04 · THREE INTELLIGENCES ─────────────────────────────────────── */}
@@ -1145,13 +1131,8 @@ const PageLiving = () => {
       </div>
     </section>
 
-    <LICampBand shot="tents" kicker="Camp Navarro · 15–18 October 2026" label="Where the work begins" featured
-      cta={{ label: 'Visit the Camp Audax page', href: LI_JOIN_URL }}
-      tearTop={ART.crest} tearGroundTop="var(--surface-parchment)"
-      tear={ART.spray} tearGround="var(--surface-parchment)" rate={0.16} />
-
     {/* ─── SMALL LOOPS FIRST ────────────────────────────────────────────── */}
-    <section className="section-tight" id="loops" style={{ ...anchor, paddingTop: 72, paddingBottom: 0 }}>
+    <section className="section-tight" id="loops" style={{ ...anchor, paddingTop: 72, paddingBottom: 110 }}>
       <div className="container">
         <CampKicker top={0} bottom={8}>Small loops first</CampKicker>
         <div className="q-body" style={{ maxWidth: 760 }}>
@@ -1161,27 +1142,13 @@ const PageLiving = () => {
       </div>
     </section>
 
-    {/* ─── MEET US ON A CALL ────────────────────────────────────────────── */}
-    <section className="section-tight" id="calls" style={{ ...anchor, paddingTop: 56, paddingBottom: 110 }}>
-      <div className="container">
-        <div className="li-call">
-          <div className="li-call-text">
-            <CampKicker bottom={8}>Meet us on a call</CampKicker>
-            <div className="q-body">
-              <p>Join the next Camp Audax call to meet the people involved and bring your questions.</p>
-            </div>
-          </div>
-          <LILumaCarousel ids={LI_LUMA_EVENTS} />
-        </div>
-      </div>
-    </section>
-
     {/* ─── JOIN ─────────────────────────────────────────────────────────── */}
-    <CampJoinBand shot="trail" pos="center 50%"
+    <LICampJoinBand shot="trail" pos="center 50%"
+      cta={{ label: 'Join Us', onClick: () => jump('join') }}
       tearTop={ART.wave} tearGroundTop="var(--surface-parchment)"
       tear={ART.crest} tearGround="var(--surface-parchment)">
       Coevolve <em>with us.</em>
-    </CampJoinBand>
+    </LICampJoinBand>
 
     <section className="section-tight" id="join" style={{ ...anchor }}>
       <div className="container">
@@ -1190,21 +1157,6 @@ const PageLiving = () => {
           <p>The quickest way in is through questions. Open the project or space in your AI where information about your work already lives, so the assistant already knows your context. Copy the prompt, paste it in there and see which questions come to the surface. Keep the ones that ring true for you and bring them to us. Living Intelligence begins with them.</p>
         </div>
         <LIPrompt />
-
-        <div className="cph-apply" style={{ marginTop: 56 }}>
-          <h3>An invitation, with no fixed membership</h3>
-          <p>
-            This list is incomplete on purpose. If a property is missing, a tension is understated, or a stronger example exists, that correction is exactly what this is for. Any organization already doing this work is part of the conversation, wherever its people are.
-          </p>
-          <div className="cph-apply-ctas">
-            <Button size="lg" variant="join" icon="arrow-right" onClick={() => window.open(LI_JOIN_URL, '_blank')}>{LI_CTA}</Button>
-            {LI_TELEGRAM_URL && (
-              <a className="btn btn-primary btn-lg" href={LI_TELEGRAM_URL} target="_blank" rel="noreferrer" style={{ textDecoration: 'none' }}>
-                <span>Join the Telegram group</span><i data-lucide="send"></i>
-              </a>
-            )}
-          </div>
-        </div>
       </div>
     </section>
 
