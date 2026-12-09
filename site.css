@@ -3823,3 +3823,7 @@ html:has(.li-page), body:has(.li-page) { overflow-x: clip; }
 
 /* The network's dots were blended with `difference`, which turns white into magenta over green. Screen keeps them light. */
 .li-stage .lh-net { mix-blend-mode: screen; }
+
+/* Triad: the term lists in the three circles ran in the condensed serif at slightly negative tracking, so
+   letters crowded. Open tracking and a touch of word spacing, sized so the longest line still clears its circle. */
+.li-tri .t-item { letter-spacing: 0.035em; word-spacing: 0.1em; }
