@@ -24,7 +24,7 @@ const TRI_SETS = {
 const TRI_PAIRS = [
   { id: 'nh', at: [352, 350], lines: ['Kinship', 'Stewardship'], color: '#DDE0A0' },
   { id: 'na', at: [648, 350], lines: ['Lineage', 'Footprint'], color: '#D6E4C6' },
-  { id: 'ha', at: [500, 626], lines: ['Answerability', 'Consent'], color: '#EBCDB0' }
+  { id: 'ha', at: [500, 612], lines: ['Answerability', 'Consent'], color: '#EBCDB0' }
 ];
 
 const TRI_ZOOMS = [1, 1.6, 2.3, 3.2];

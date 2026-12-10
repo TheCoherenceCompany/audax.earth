@@ -60,7 +60,7 @@ const TRI_PAIRS = [{
   color: '#D6E4C6'
 }, {
   id: 'ha',
-  at: [500, 626],
+  at: [500, 612],
   lines: ['Answerability', 'Consent'],
   color: '#EBCDB0'
 }];
