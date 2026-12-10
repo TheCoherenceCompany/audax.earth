@@ -1702,51 +1702,7 @@ const PageLiving = () => {
     style: {
       color: 'var(--forest-700)'
     }
-  }, "Meta-Layer Initiative"), " maintains a canonical set of twenty-three properties for digital and social coordination systems, among them agency, privacy, trust and interoperability. The Biosphere\u2013Human\u2013AI process forms a second layer beside it, a parallel exercise with the same method and the biosphere at its center of gravity. A third set covering federation and governance may follow. Expect roughly five to fifteen properties in each new set.")))), /*#__PURE__*/React.createElement("div", {
-    style: {
-      ...campNote,
-      marginTop: 24
-    }
-  }, /*#__PURE__*/React.createElement("h6", {
-    style: campNoteH6
-  }, "Read the method in full"), /*#__PURE__*/React.createElement("p", {
-    style: {
-      fontSize: 15,
-      fontWeight: 300,
-      lineHeight: 1.6,
-      color: 'var(--forest-900)',
-      margin: '0 0 14px'
-    }
-  }, "The Desirable Properties approach comes from Daveed Benjamin\u2019s work through a Meta-Layer lens. His two recommendations set out the method we are extending: a North Star Analysis over four to six weeks and an exploration of the words we start from."), /*#__PURE__*/React.createElement("p", {
-    style: {
-      fontSize: 15,
-      fontWeight: 300,
-      lineHeight: 1.6,
-      color: 'var(--forest-900)',
-      margin: 0
-    }
-  }, /*#__PURE__*/React.createElement("a", {
-    href: "https://prohumannatureai.com/r/north-star",
-    target: "_blank",
-    rel: "noreferrer",
-    style: {
-      color: 'var(--forest-700)'
-    }
-  }, "The North Star Analysis"), ' · ', /*#__PURE__*/React.createElement("a", {
-    href: "https://prohumannatureai.com/r/semantic",
-    target: "_blank",
-    rel: "noreferrer",
-    style: {
-      color: 'var(--forest-700)'
-    }
-  }, "Exploring the words"), ' · ', /*#__PURE__*/React.createElement("a", {
-    href: "https://prohumannatureai.com/deepi",
-    target: "_blank",
-    rel: "noreferrer",
-    style: {
-      color: 'var(--forest-700)'
-    }
-  }, "Talk with Deepi, the North Star guide"))), /*#__PURE__*/React.createElement(CampQuote, null, "A shared vision becomes a north star ", /*#__PURE__*/React.createElement("em", null, "when people steer by it.")))), /*#__PURE__*/React.createElement(LICampJoinBand, {
+  }, "Meta-Layer Initiative"), " maintains a canonical set of twenty-three properties for digital and social coordination systems, among them agency, privacy, trust and interoperability. The Biosphere\u2013Human\u2013AI process forms a second layer beside it, a parallel exercise with the same method and the biosphere at its center of gravity. A third set covering federation and governance may follow. Expect roughly five to fifteen properties in each new set.")))), /*#__PURE__*/React.createElement(CampQuote, null, "A shared vision becomes a north star ", /*#__PURE__*/React.createElement("em", null, "when people steer by it.")))), /*#__PURE__*/React.createElement(LICampJoinBand, {
     shot: "carpet",
     pos: "center 28%",
     cta: {
