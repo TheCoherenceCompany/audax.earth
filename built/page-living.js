@@ -1801,9 +1801,6 @@ const PageLiving = () => {
       label: 'Host this in your community',
       href: '#living-intelligence/host',
       onClick: () => jump('host')
-    }, {
-      label: 'Reach out to us on Telegram',
-      href: LI_CONTACT_URL
     }],
     tearTop: ART.wave,
     tearGroundTop: "var(--surface-parchment)",

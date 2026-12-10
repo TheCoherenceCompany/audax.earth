@@ -1077,7 +1077,6 @@ const PageLiving = () => {
       cta={{ label: 'Try it with your own AI', onClick: () => jump('try') }}
       secondary={[
         { label: 'Host this in your community', href: '#living-intelligence/host', onClick: () => jump('host') },
-        { label: 'Reach out to us on Telegram', href: LI_CONTACT_URL },
       ]}
       tearTop={ART.wave} tearGroundTop="var(--surface-parchment)"
       tear={ART.crest} tearGround="var(--surface-parchment)">

@@ -3,7 +3,7 @@
    Imports the global tokens and adds the marketing-site rhythm:
    editorial hero scale, manifesto contrasts, framework cards,
    matrix diagram, nested circles, three-modes triad. */
-@import url('colors_and_type.css?v=304');
+@import url('colors_and_type.css?v=305');
 
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
@@ -3422,7 +3422,6 @@ html:has(.li-page), body:has(.li-page) { overflow-x: clip; }
 }
 .li-step.people { border-color: var(--forest-200); }
 /* the steps take the triad's tones: people steps the Human peach, AI steps the AI sage */
-.li-page .li-step.people { background: #FBF1E7; border-color: #EFD6C1; }
 .li-page .li-step.ai { background: #EEF4EE; border-color: #D3E3D5; }
 .li-step.people .who { background: var(--forest-700); border-color: var(--forest-700); color: #fff; }
 @media (max-width: 720px) {
@@ -3669,10 +3668,10 @@ html:has(.li-page), body:has(.li-page) { overflow-x: clip; }
   font-size: clamp(21px, 2.1vw, 30px); line-height: 1.28; letter-spacing: -0.016em; text-wrap: balance; position: relative; }
 .li-quote-pair figcaption { font-family: var(--font-sans); font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; position: relative; }
 /* the modern version: deep forest, the stronger card */
-.li-quote-now { background: linear-gradient(160deg, var(--forest-800) 0%, var(--forest-900) 100%); color: #F2F5E4; box-shadow: 0 18px 40px -22px rgba(14, 36, 25, 0.55); }
-.li-quote-now blockquote { color: #F4F7E8; }
-.li-quote-now figcaption { color: var(--lichen-400); }
-.li-quote-now::before { color: var(--lichen-400); }
+.li-quote-now { background: #EAF1EA; border: 1px solid #CFE0D1; color: var(--forest-800); }
+.li-quote-now blockquote { color: var(--forest-800); }
+.li-quote-now figcaption { color: var(--forest-700); }
+.li-quote-now::before { color: #B9D0BC; }
 /* the familiar line: lichen, lighter and quieter */
 .li-quote-then { background: var(--lichen-100); border: 1px solid var(--lichen-300); color: var(--forest-800); }
 .li-quote-then blockquote { color: var(--forest-800); }
