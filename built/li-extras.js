@@ -56,7 +56,7 @@ const TRI_PAIRS = [{
 }, {
   id: 'na',
   at: [648, 350],
-  lines: ['Known origins', 'Tangible impact'],
+  lines: ['Lineage', 'Footprint'],
   color: '#D6E4C6'
 }, {
   id: 'ha',
@@ -245,7 +245,7 @@ const TriadDiagram = () => {
     }
   }, /*#__PURE__*/React.createElement("h4", null, TRI_SETS[k].name), /*#__PURE__*/React.createElement("p", null, TRI_SETS[k].items.join(' · ')))), /*#__PURE__*/React.createElement("div", {
     className: "li-tri-card li-tri-card-core"
-  }, /*#__PURE__*/React.createElement("h4", null, "Where they meet"), /*#__PURE__*/React.createElement("p", null, "Kinship \xB7 Stewardship \xB7 Known origins \xB7 Tangible impact \xB7 Answerability \xB7 Consent"), /*#__PURE__*/React.createElement("p", {
+  }, /*#__PURE__*/React.createElement("h4", null, "Where they meet"), /*#__PURE__*/React.createElement("p", null, "Kinship \xB7 Stewardship \xB7 Lineage \xB7 Footprint \xB7 Answerability \xB7 Consent"), /*#__PURE__*/React.createElement("p", {
     className: "core"
   }, "Coevolution for a regenerative future"))));
 };
