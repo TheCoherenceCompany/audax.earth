@@ -427,9 +427,15 @@ const LICampJoinBand = ({ shot, children, note, tearTop, tearGroundTop, tear, te
         </Button>
         {secondary && (
           <div className="cph-join-sec">
-            <a className="btn btn-lg cph-join-ghost" href={secondary.href} target="_blank" rel="noopener noreferrer">
-              <span>{secondary.label}</span><i data-lucide="arrow-up-right"></i>
-            </a>
+            {secondary.onClick ? (
+              <a className="btn btn-lg cph-join-ghost" href={secondary.href || '#'} onClick={(e) => { e.preventDefault(); secondary.onClick(); }}>
+                <span>{secondary.label}</span><i data-lucide="arrow-down"></i>
+              </a>
+            ) : (
+              <a className="btn btn-lg cph-join-ghost" href={secondary.href} target="_blank" rel="noopener noreferrer">
+                <span>{secondary.label}</span><i data-lucide="arrow-up-right"></i>
+              </a>
+            )}
           </div>
         )}
         {note && <p className="cph-join-note">{note}</p>}

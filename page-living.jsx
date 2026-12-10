@@ -690,9 +690,9 @@ const LIFooter = ({ onJump }) => {
         ))}
       </div>
     </div>
-    <div className="footer-bottom">
-      <span>© 2026 · A narrative grown from The Coherence Company, open to any organization building toward it.</span>
-      <span>For the biosphere, for people and for the machines we are learning to live with.</span>
+    <div className="footer-bottom li-foot-bottom">
+      <p className="li-foot-line">For the biosphere, for people and for the machines we are learning to live with.</p>
+      <p className="li-foot-legal">© 2026 · A narrative grown from The Coherence Company, open to any organization building toward it.</p>
     </div>
   </footer>
   );
@@ -1157,7 +1157,8 @@ const PageLiving = () => {
 
     {/* ─── JOIN ─────────────────────────────────────────────────────────── */}
     <LICampJoinBand shot="trail" pos="center 50%"
-      cta={{ label: 'Join Us', onClick: () => jump('join') }}
+      cta={{ label: 'Try it with your own AI', onClick: () => jump('join') }}
+      secondary={{ label: 'Host this in your community', href: '#living-intelligence/host', onClick: () => jump('host') }}
       tearTop={ART.wave} tearGroundTop="var(--surface-parchment)"
       tear={ART.crest} tearGround="var(--surface-parchment)">
       Coevolve <em>with us.</em>
@@ -1170,7 +1171,7 @@ const PageLiving = () => {
           <p>The quickest way in is through questions. Open the project or space in your AI where information about your work already lives, so the assistant already knows your context. Copy the prompt, paste it in there and see which questions come to the surface. Keep the ones that ring true for you and bring them to us. Living Intelligence begins with them.</p>
         </div>
         <LIPrompt />
-        <div className="li-reach">
+        <div className="li-reach" id="host" style={{ scrollMarginTop: 96 }}>
           <p className="li-reach-events">Upcoming events will be announced in 2027.</p>
           <CampKicker top={36} bottom={8}>Bring it to your community</CampKicker>
           <div className="q-body" style={{ maxWidth: 760, marginBottom: 24 }}>

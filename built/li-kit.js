@@ -637,7 +637,16 @@ const LICampJoinBand = ({
     onClick: cta ? cta.onClick : () => window.open(LI_JOIN_URL, '_blank')
   }, cta ? cta.label : LI_CTA), secondary && /*#__PURE__*/React.createElement("div", {
     className: "cph-join-sec"
-  }, /*#__PURE__*/React.createElement("a", {
+  }, secondary.onClick ? /*#__PURE__*/React.createElement("a", {
+    className: "btn btn-lg cph-join-ghost",
+    href: secondary.href || '#',
+    onClick: e => {
+      e.preventDefault();
+      secondary.onClick();
+    }
+  }, /*#__PURE__*/React.createElement("span", null, secondary.label), /*#__PURE__*/React.createElement("i", {
+    "data-lucide": "arrow-down"
+  })) : /*#__PURE__*/React.createElement("a", {
     className: "btn btn-lg cph-join-ghost",
     href: secondary.href,
     target: "_blank",

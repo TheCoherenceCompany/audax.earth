@@ -1209,8 +1209,12 @@ const LIFooter = ({
       onJump(s.id);
     }
   }, s.label)))), /*#__PURE__*/React.createElement("div", {
-    className: "footer-bottom"
-  }, /*#__PURE__*/React.createElement("span", null, "\xA9 2026 \xB7 A narrative grown from The Coherence Company, open to any organization building toward it."), /*#__PURE__*/React.createElement("span", null, "For the biosphere, for people and for the machines we are learning to live with.")));
+    className: "footer-bottom li-foot-bottom"
+  }, /*#__PURE__*/React.createElement("p", {
+    className: "li-foot-line"
+  }, "For the biosphere, for people and for the machines we are learning to live with."), /*#__PURE__*/React.createElement("p", {
+    className: "li-foot-legal"
+  }, "\xA9 2026 \xB7 A narrative grown from The Coherence Company, open to any organization building toward it.")));
 };
 
 /* Nodes and ink instead of a photograph. Same orchestration as the Camp hero
@@ -1907,8 +1911,13 @@ const PageLiving = () => {
     shot: "trail",
     pos: "center 50%",
     cta: {
-      label: 'Join Us',
+      label: 'Try it with your own AI',
       onClick: () => jump('join')
+    },
+    secondary: {
+      label: 'Host this in your community',
+      href: '#living-intelligence/host',
+      onClick: () => jump('host')
     },
     tearTop: ART.wave,
     tearGroundTop: "var(--surface-parchment)",
@@ -1931,7 +1940,11 @@ const PageLiving = () => {
       marginBottom: 24
     }
   }, /*#__PURE__*/React.createElement("p", null, "The quickest way in is through questions. Open the project or space in your AI where information about your work already lives, so the assistant already knows your context. Copy the prompt, paste it in there and see which questions come to the surface. Keep the ones that ring true for you and bring them to us. Living Intelligence begins with them.")), /*#__PURE__*/React.createElement(LIPrompt, null), /*#__PURE__*/React.createElement("div", {
-    className: "li-reach"
+    className: "li-reach",
+    id: "host",
+    style: {
+      scrollMarginTop: 96
+    }
   }, /*#__PURE__*/React.createElement("p", {
     className: "li-reach-events"
   }, "Upcoming events will be announced in 2027."), /*#__PURE__*/React.createElement(CampKicker, {
