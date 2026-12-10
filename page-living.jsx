@@ -1055,7 +1055,7 @@ const PageLiving = () => {
           </div>
         </CampAside>
 
-        <div style={{ ...campNote, marginTop: 44 }}>
+        <div style={{ ...campNote, marginTop: 24 }}>
           <h6 style={campNoteH6}>Read the method in full</h6>
           <p style={{ fontSize: 15, fontWeight: 300, lineHeight: 1.6, color: 'var(--forest-900)', margin: '0 0 14px' }}>
             The Desirable Properties approach comes from Daveed Benjamin&rsquo;s work through a Meta-Layer lens. His two recommendations set out the method we are extending: a North Star Analysis over four to six weeks and an exploration of the words we start from.

@@ -1749,7 +1749,7 @@ const PageLiving = () => {
   }, "Meta-Layer Initiative"), " maintains a canonical set of twenty-three properties for digital and social coordination systems, among them agency, privacy, trust and interoperability. The Biosphere\u2013Human\u2013AI process forms a second layer beside it, a parallel exercise with the same method and the biosphere at its center of gravity. A third set covering federation and governance may follow. Expect roughly five to fifteen properties in each new set.")))), /*#__PURE__*/React.createElement("div", {
     style: {
       ...campNote,
-      marginTop: 44
+      marginTop: 24
     }
   }, /*#__PURE__*/React.createElement("h6", {
     style: campNoteH6
