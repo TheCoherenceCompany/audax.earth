@@ -25,7 +25,7 @@ const TRI_SETS = {
     color: '#C7D27B',
     text: '#EEF0D2',
     at: [500, 94],
-    gap: 31,
+    gap: 38,
     step: 29.5,
     items: ['Regeneration', 'Resilience', 'Health of ecosystems', 'Interdependence', 'More-than-human life']
   },
@@ -201,17 +201,17 @@ const TriadDiagram = () => {
   }), /*#__PURE__*/React.createElement("text", {
     className: "t-core",
     x: "500",
-    y: "452",
+    y: "446",
     textAnchor: "middle"
   }, "Coevolution"), /*#__PURE__*/React.createElement("text", {
     className: "t-core2",
     x: "500",
-    y: "478",
+    y: "480",
     textAnchor: "middle"
   }, "for a regenerative"), /*#__PURE__*/React.createElement("text", {
     className: "t-core2",
     x: "500",
-    y: "499",
+    y: "506",
     textAnchor: "middle"
   }, "future")))), /*#__PURE__*/React.createElement("div", {
     className: "li-tri-zoom",

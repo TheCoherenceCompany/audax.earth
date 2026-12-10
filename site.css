@@ -3,7 +3,7 @@
    Imports the global tokens and adds the marketing-site rhythm:
    editorial hero scale, manifesto contrasts, framework cards,
    matrix diagram, nested circles, three-modes triad. */
-@import url('colors_and_type.css?v=313');
+@import url('colors_and_type.css?v=314');
 
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
@@ -3904,3 +3904,8 @@ html:has(.li-page), body:has(.li-page) { overflow-x: clip; }
   100% { stroke-dashoffset: 0; opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .li-tri-c .glint { display: none; } }
+
+/* Triad centre: "for a regenerative future" in the upright serif of the set lists, a size up,
+   with open line spacing (set by the y positions in li-extras.jsx) so it no longer reads cramped. */
+.li-tri .t-core2 { font-family: var(--font-display); font-weight: 400; font-size: 21px; letter-spacing: 0.035em; word-spacing: 0.1em; fill: rgba(244,243,232,0.92); }
+@media (max-width: 720px) { .li-tri .t-core2 { font-size: 22px; } }

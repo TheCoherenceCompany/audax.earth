@@ -14,7 +14,7 @@
 const TRI_R = 250;
 const TRI_C = { n: [500, 290], h: [362, 528], a: [638, 528] };
 const TRI_SETS = {
-  n: { name: 'Biosphere', color: '#C7D27B', text: '#EEF0D2', at: [500, 94], gap: 31, step: 29.5,
+  n: { name: 'Biosphere', color: '#C7D27B', text: '#EEF0D2', at: [500, 94], gap: 38, step: 29.5,
        items: ['Regeneration', 'Resilience', 'Health of ecosystems', 'Interdependence', 'More-than-human life'] },
   h: { name: 'Human', color: '#E9A673', text: '#FBE6D3', at: [272, 508], gap: 38, step: 31,
        items: ['Dignity', 'Agency', 'Flourishing', 'Equity', 'Meaning'] },
@@ -104,9 +104,9 @@ const TriadDiagram = () => {
 
         <g className="lbl" style={{ transitionDelay: '1200ms' }}>
           <path className="li-tri-seed" d="M500 394 C507 402 507 411 500 419 C493 411 493 402 500 394 Z" />
-          <text className="t-core" x="500" y="452" textAnchor="middle">Coevolution</text>
-          <text className="t-core2" x="500" y="478" textAnchor="middle">for a regenerative</text>
-          <text className="t-core2" x="500" y="499" textAnchor="middle">future</text>
+          <text className="t-core" x="500" y="446" textAnchor="middle">Coevolution</text>
+          <text className="t-core2" x="500" y="480" textAnchor="middle">for a regenerative</text>
+          <text className="t-core2" x="500" y="506" textAnchor="middle">future</text>
         </g>
       </svg>
       </div>
