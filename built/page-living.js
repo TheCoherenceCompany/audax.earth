@@ -1482,9 +1482,7 @@ const PageLiving = () => {
     className: "num"
   }, "01 \xB7 The triad"), "Where the three meet, ", /*#__PURE__*/React.createElement("em", null, "a regenerative future grows.")), /*#__PURE__*/React.createElement("p", {
     className: "li-tri-q"
-  }, "What should be true of the relationship between the biosphere, human beings and AI?"), /*#__PURE__*/React.createElement("p", {
-    className: "li-tri-read"
-  }, "How to read it: five qualities orient each circle, each overlap names what two intelligences share and the center holds the aim they serve together.")), /*#__PURE__*/React.createElement("div", {
+  }, "How can the biosphere, human beings and AI flourish together?")), /*#__PURE__*/React.createElement("div", {
     className: "container li-triad-stage"
   }, /*#__PURE__*/React.createElement(TriadDiagram, null)), /*#__PURE__*/React.createElement(CampTear, {
     image: ART.crest,

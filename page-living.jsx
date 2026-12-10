@@ -878,8 +878,7 @@ const PageLiving = () => {
           <span className="num">01 · The triad</span>
           Where the three meet, <em>a regenerative future grows.</em>
         </LICampInk>
-        <p className="li-tri-q">What should be true of the relationship between the biosphere, human beings and AI?</p>
-        <p className="li-tri-read">How to read it: five qualities orient each circle, each overlap names what two intelligences share and the center holds the aim they serve together.</p>
+        <p className="li-tri-q">How can the biosphere, human beings and AI flourish together?</p>
       </div>
       <div className="container li-triad-stage">
         <TriadDiagram />
