@@ -3,7 +3,7 @@
    Imports the global tokens and adds the marketing-site rhythm:
    editorial hero scale, manifesto contrasts, framework cards,
    matrix diagram, nested circles, three-modes triad. */
-@import url('colors_and_type.css?v=325');
+@import url('colors_and_type.css?v=326');
 
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
@@ -3933,3 +3933,6 @@ html:has(.li-page), body:has(.li-page) { overflow-x: clip; }
 
 /* Triad overlaps: all three pairs in the centre text's soft cream, so they read as one family */
 .li-tri .t-pair { fill: rgba(244,243,232,0.92); }
+
+/* "Try it with your own AI" reads as a title, in the same voice as the events line above */
+.li-page .li-try-title { margin-bottom: 16px; }

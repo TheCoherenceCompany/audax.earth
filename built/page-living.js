@@ -1886,8 +1886,8 @@ const PageLiving = () => {
     style: {
       scrollMarginTop: 96
     }
-  }, /*#__PURE__*/React.createElement(CampKicker, {
-    bottom: 8
+  }, /*#__PURE__*/React.createElement("h3", {
+    className: "li-reach-events li-try-title"
   }, "Try it with your own AI"), /*#__PURE__*/React.createElement("div", {
     className: "q-body",
     style: {

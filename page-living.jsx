@@ -1157,7 +1157,7 @@ const PageLiving = () => {
           </a>
         </div>
         <div className="li-try" id="try" style={{ scrollMarginTop: 96 }}>
-          <CampKicker bottom={8}>Try it with your own AI</CampKicker>
+          <h3 className="li-reach-events li-try-title">Try it with your own AI</h3>
           <div className="q-body" style={{ maxWidth: 760, marginBottom: 24 }}>
             <p>The quickest way in is through questions. Open the project or space in your AI where information about your work already lives, so the assistant already knows your context. Copy the prompt, paste it in there and see which questions come to the surface. Keep the ones that ring true for you and bring them to us. Living Intelligence begins with them.</p>
           </div>
