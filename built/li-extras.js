@@ -197,7 +197,7 @@ const TriadDiagram = () => {
     }
   }, /*#__PURE__*/React.createElement("path", {
     className: "li-tri-seed",
-    d: "M500 384 C507 392 507 401 500 409 C493 401 493 392 500 384 Z"
+    d: "M500 376 C507 384 507 393 500 401 C493 393 493 384 500 376 Z"
   }), /*#__PURE__*/React.createElement("text", {
     className: "t-core",
     x: "500",
