@@ -930,7 +930,7 @@ const PageLiving = () => {
     </section>
 
     {/* ─── 04 · THREE INTELLIGENCES ─────────────────────────────────────── */}
-    <section className="section" id="intelligences" style={{ ...anchor, paddingBottom: 0, paddingTop: 84 }}>
+    <section className="section" id="intelligences" style={{ ...anchor, paddingBottom: 72, paddingTop: 84 }}>
       <div className="container">
         <LICampInk className="q-h1">
           <span className="num">04 · Three intelligences</span>
@@ -940,7 +940,6 @@ const PageLiving = () => {
           <p>Each of these three shapes the other two and each is right about something the others miss. The list of properties comes from all three at once. Written by any one of them alone, it becomes a wish.</p>
         </div>
         <LICampPersonaSlider profiles={LI_TRIAD} />
-        <div className="li-oneline"><CampQuote>Each is right about many things. <em>Holding the whole takes all three.</em></CampQuote></div>
       </div>
     </section>
 

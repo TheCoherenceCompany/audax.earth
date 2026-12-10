@@ -1530,7 +1530,7 @@ const PageLiving = () => {
     id: "intelligences",
     style: {
       ...anchor,
-      paddingBottom: 0,
+      paddingBottom: 72,
       paddingTop: 84
     }
   }, /*#__PURE__*/React.createElement("div", {
@@ -1547,9 +1547,7 @@ const PageLiving = () => {
     }
   }, /*#__PURE__*/React.createElement("p", null, "Each of these three shapes the other two and each is right about something the others miss. The list of properties comes from all three at once. Written by any one of them alone, it becomes a wish.")), /*#__PURE__*/React.createElement(LICampPersonaSlider, {
     profiles: LI_TRIAD
-  }), /*#__PURE__*/React.createElement("div", {
-    className: "li-oneline"
-  }, /*#__PURE__*/React.createElement(CampQuote, null, "Each is right about many things. ", /*#__PURE__*/React.createElement("em", null, "Holding the whole takes all three."))))), /*#__PURE__*/React.createElement(LICampBand, {
+  }))), /*#__PURE__*/React.createElement(LICampBand, {
     shot: "canopy",
     featured: true,
     kicker: "New Horizons",
