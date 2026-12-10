@@ -3,7 +3,7 @@
    Imports the global tokens and adds the marketing-site rhythm:
    editorial hero scale, manifesto contrasts, framework cards,
    matrix diagram, nested circles, three-modes triad. */
-@import url('colors_and_type.css?v=316');
+@import url('colors_and_type.css?v=317');
 
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
@@ -3919,4 +3919,14 @@ html:has(.li-page), body:has(.li-page) { overflow-x: clip; }
   .li-page .cph-logobar-full { height: 58px; }
   .li-page .cph-logobar-mark-mli { height: 36px; }
   .li-page .cph-logobar-word-mli { height: 33px; }
+}
+
+/* Living Intelligence, desktop: tighter band around the two co-creator logos, logos ~12% larger */
+@media (min-width: 721px) {
+  .li-page .cph-logobar { padding: 28px 0 16px; }
+  .li-page .cph-logobar-label { margin-bottom: 18px; }
+  .li-page .cph-logobar-full { height: 86px; }
+  .li-page .cph-logobar-mark-mli { height: 52px; }
+  .li-page .cph-logobar-word-mli { height: 47px; }
+  .li-page .cph-logobar + .cph-why-sec { padding-top: 56px; }
 }
