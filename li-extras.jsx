@@ -74,7 +74,7 @@ const TriadDiagram = () => {
             <g key={k} className={`li-tri-c${hot === k ? ' hot' : ''}${hot && hot !== k ? ' dim' : ''}`}>
               <circle className="fill" cx={cx} cy={cy} r={TRI_R} fill={s.color} />
               <circle className="ring" cx={cx} cy={cy} r={TRI_R} fill="none" stroke={s.color} pathLength="1" style={{ transitionDelay: `${i * 180}ms` }} />
-              <circle className="glint" cx={cx} cy={cy} r={TRI_R} fill="none" stroke={s.color} pathLength="1" style={{ animationDelay: `${3.2 + i * 0.7}s`, color: s.color }} />
+              <circle className="glint" cx={cx} cy={cy} r={TRI_R} fill="none" stroke={s.color} pathLength="1" style={{ animationDelay: `${4 + i * 0.18}s`, color: s.color }} />
             </g>
           );
         })}

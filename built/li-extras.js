@@ -146,7 +146,7 @@ const TriadDiagram = () => {
       stroke: s.color,
       pathLength: "1",
       style: {
-        animationDelay: `${3.2 + i * 0.7}s`,
+        animationDelay: `${4 + i * 0.18}s`,
         color: s.color
       }
     }));
