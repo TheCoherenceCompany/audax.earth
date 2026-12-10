@@ -72,7 +72,7 @@ const ROUTES = {
     // no footer): reachable at #living-intelligence and linked from where it is shared.
     chrome: false,
     title: 'Living Intelligence - Coevolution for a Regenerative Future',
-    description: 'A shared north star for the relationship between the living world, human beings and artificial/augmented intelligence, tended by a growing community and designed and tested in the open.'
+    description: 'A shared north star for the relationship between the living world, human beings and artificial/augmented intelligence, designed and tested in community.'
   },
   sorrel: {
     view: p => /*#__PURE__*/React.createElement(PageSorrel, p),

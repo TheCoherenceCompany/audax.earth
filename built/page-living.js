@@ -1407,7 +1407,7 @@ const PageLiving = () => {
     style: {
       maxWidth: 640
     }
-  }, "A shared north star for the relationship between the living world, human beings and artificial/augmented intelligence, tended by a growing community and designed and tested in the open."), /*#__PURE__*/React.createElement("p", {
+  }, "A shared north star for the relationship between the living world, human beings and artificial/augmented intelligence, designed and tested in community."), /*#__PURE__*/React.createElement("p", {
     className: "cph-hero-meta"
   }, /*#__PURE__*/React.createElement("span", {
     className: "cph-date"
