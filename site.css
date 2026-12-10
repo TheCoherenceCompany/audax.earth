@@ -3,7 +3,7 @@
    Imports the global tokens and adds the marketing-site rhythm:
    editorial hero scale, manifesto contrasts, framework cards,
    matrix diagram, nested circles, three-modes triad. */
-@import url('colors_and_type.css?v=301');
+@import url('colors_and_type.css?v=302');
 
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
@@ -3240,8 +3240,9 @@ h2.display { font-size: clamp(40px, 4.5vw, 64px); }
 .li-stage .lh-net { mix-blend-mode: difference; pointer-events: none; }
 .li-hero .li-veil {
   background:
-    linear-gradient(90deg, rgba(8,18,12,0.30) 0%, rgba(8,18,12,0.12) 52%, rgba(8,18,12,0) 100%),
-    linear-gradient(180deg, rgba(8,18,12,0.14) 0%, rgba(14,36,25,0) 45%, rgba(14,36,25,0.30) 100%);
+    /* tinted in the page's forest ground (#0F2A1C, the triad section) rather than near-black, so it deepens the smoke without greying it */
+    linear-gradient(90deg, rgba(15,42,28,0.40) 0%, rgba(15,42,28,0.20) 52%, rgba(15,42,28,0.08) 100%),
+    linear-gradient(180deg, rgba(15,42,28,0.20) 0%, rgba(15,42,28,0.06) 45%, rgba(15,42,28,0.36) 100%);
 }
 
 /* ---------- the mark ---------- */
@@ -3853,7 +3854,7 @@ html:has(.li-page), body:has(.li-page) { overflow-x: clip; }
   position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background:
     linear-gradient(180deg, var(--surface-parchment) 0%, rgba(251,250,243,0.9) 30px, rgba(251,250,243,0.55) 90px, rgba(251,250,243,0.18) 150px, rgba(251,250,243,0) 210px),
-    linear-gradient(180deg, rgba(15,42,28,0) 18%, rgba(15,42,28,0.26) 45%, rgba(12,33,22,0.62) 100%);
+    linear-gradient(180deg, rgba(15,42,28,0) 12%, rgba(15,42,28,0.30) 34%, rgba(15,42,28,0.36) 60%, rgba(12,33,22,0.62) 100%);
 }
 .li-footer .footer-inner, .li-footer .footer-bottom { position: relative; z-index: 2; }
 .li-footer .footer-brand-text { color: rgba(255,255,255,0.86); }
