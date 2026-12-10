@@ -1332,48 +1332,6 @@ const LILogoBar = () => /*#__PURE__*/React.createElement("div", {
   alt: "The Coherence Company"
 })), /*#__PURE__*/React.createElement("a", {
   className: "cph-logobar-item",
-  href: "https://geoship.is/",
-  target: "_blank",
-  rel: "noreferrer"
-}, /*#__PURE__*/React.createElement("img", {
-  className: "cph-logobar-mark",
-  src: "assets/co-creators/geoship-mark.svg",
-  alt: ""
-}), /*#__PURE__*/React.createElement("img", {
-  className: "cph-logobar-word",
-  src: "assets/co-creators/geoship-wordmark.svg",
-  alt: "Geoship"
-})), /*#__PURE__*/React.createElement("a", {
-  className: "cph-logobar-item cph-logobar-item-tight",
-  href: "https://www.modernancients.com/",
-  target: "_blank",
-  rel: "noreferrer"
-}, /*#__PURE__*/React.createElement("img", {
-  className: "cph-logobar-mark-ma",
-  src: "assets/co-creators/modern-ancients-mark.png",
-  alt: ""
-}), /*#__PURE__*/React.createElement("img", {
-  className: "cph-logobar-word-ma",
-  src: "assets/co-creators/modern-ancients-wordmark.png",
-  alt: "Modern Ancients"
-}))), /*#__PURE__*/React.createElement("div", {
-  className: "cph-logobar-row li-logobar-row2"
-}, /*#__PURE__*/React.createElement("a", {
-  className: "cph-logobar-item li-logobar-alinea",
-  href: "https://alinea.institute",
-  target: "_blank",
-  rel: "noreferrer",
-  "aria-label": "Alinea Institute"
-}, /*#__PURE__*/React.createElement("img", {
-  className: "li-alinea-mark",
-  src: "assets/co-creators/alinea-mark.png",
-  alt: ""
-}), /*#__PURE__*/React.createElement("img", {
-  className: "li-alinea-word",
-  src: "assets/co-creators/alinea-word.png",
-  alt: "Alinea"
-})), /*#__PURE__*/React.createElement("a", {
-  className: "cph-logobar-item",
   href: "https://themetalayer.org",
   target: "_blank",
   rel: "noreferrer"
@@ -1449,7 +1407,7 @@ const PageLiving = () => {
     style: {
       maxWidth: 640
     }
-  }, "A shared north star for the relationship between the living world, human beings and artificial/augmented intelligence, offered by people passionate about this work - designing & testing in the open."), /*#__PURE__*/React.createElement("p", {
+  }, "A shared north star for the relationship between the living world, human beings and artificial/augmented intelligence, designed and tested in community."), /*#__PURE__*/React.createElement("p", {
     className: "cph-hero-meta"
   }, /*#__PURE__*/React.createElement("span", {
     className: "cph-date"
@@ -1482,9 +1440,7 @@ const PageLiving = () => {
     className: "num"
   }, "01 \xB7 The triad"), "Where the three meet, ", /*#__PURE__*/React.createElement("em", null, "a regenerative future grows.")), /*#__PURE__*/React.createElement("p", {
     className: "li-tri-q"
-  }, "What should be true of the relationship between the biosphere, human beings and AI?"), /*#__PURE__*/React.createElement("p", {
-    className: "li-tri-read"
-  }, "How to read it: five qualities orient each circle, each overlap names what two intelligences share and the center holds the aim they serve together.")), /*#__PURE__*/React.createElement("div", {
+  }, "How can the biosphere, human beings and AI flourish together?")), /*#__PURE__*/React.createElement("div", {
     className: "container li-triad-stage"
   }, /*#__PURE__*/React.createElement(TriadDiagram, null)), /*#__PURE__*/React.createElement(CampTear, {
     image: ART.crest,

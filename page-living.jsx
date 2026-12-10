@@ -789,20 +789,6 @@ const LILogoBar = () => (
         <a className="cph-logobar-item" href="https://coherence.tv/" target="_blank" rel="noreferrer">
           <img className="cph-logobar-full" src="assets/co-creators/coherence-company.png" alt="The Coherence Company" />
         </a>
-        <a className="cph-logobar-item" href="https://geoship.is/" target="_blank" rel="noreferrer">
-          <img className="cph-logobar-mark" src="assets/co-creators/geoship-mark.svg" alt="" />
-          <img className="cph-logobar-word" src="assets/co-creators/geoship-wordmark.svg" alt="Geoship" />
-        </a>
-        <a className="cph-logobar-item cph-logobar-item-tight" href="https://www.modernancients.com/" target="_blank" rel="noreferrer">
-          <img className="cph-logobar-mark-ma" src="assets/co-creators/modern-ancients-mark.png" alt="" />
-          <img className="cph-logobar-word-ma" src="assets/co-creators/modern-ancients-wordmark.png" alt="Modern Ancients" />
-        </a>
-      </div>
-      <div className="cph-logobar-row li-logobar-row2">
-        <a className="cph-logobar-item li-logobar-alinea" href="https://alinea.institute" target="_blank" rel="noreferrer" aria-label="Alinea Institute">
-          <img className="li-alinea-mark" src="assets/co-creators/alinea-mark.png" alt="" />
-          <img className="li-alinea-word" src="assets/co-creators/alinea-word.png" alt="Alinea" />
-        </a>
         <a className="cph-logobar-item" href="https://themetalayer.org" target="_blank" rel="noreferrer">
           <img className="cph-logobar-mark-mli" src="assets/co-creators/metalayer-mark.png" alt="" />
           <img className="cph-logobar-word-mli" src="assets/co-creators/metalayer-wordmark.png" alt="Meta-Layer Initiative" />
@@ -855,7 +841,7 @@ const PageLiving = () => {
           <span className="cph-sr cph-nosplit">{LI_ROTATION[0]}</span>
         </h1>
         <p className="lede" style={{ maxWidth: 640 }}>
-          A shared north star for the relationship between the living world, human beings and artificial/augmented intelligence, offered by people passionate about this work - designing &amp; testing in the open.
+          A shared north star for the relationship between the living world, human beings and artificial/augmented intelligence, designed and tested in community.
         </p>
         <p className="cph-hero-meta">
           <span className="cph-date">Coevolution for a Regenerative Future</span>
@@ -878,8 +864,7 @@ const PageLiving = () => {
           <span className="num">01 · The triad</span>
           Where the three meet, <em>a regenerative future grows.</em>
         </LICampInk>
-        <p className="li-tri-q">What should be true of the relationship between the biosphere, human beings and AI?</p>
-        <p className="li-tri-read">How to read it: five qualities orient each circle, each overlap names what two intelligences share and the center holds the aim they serve together.</p>
+        <p className="li-tri-q">How can the biosphere, human beings and AI flourish together?</p>
       </div>
       <div className="container li-triad-stage">
         <TriadDiagram />

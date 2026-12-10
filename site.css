@@ -3,7 +3,7 @@
    Imports the global tokens and adds the marketing-site rhythm:
    editorial hero scale, manifesto contrasts, framework cards,
    matrix diagram, nested circles, three-modes triad. */
-@import url('colors_and_type.css?v=309');
+@import url('colors_and_type.css?v=324');
 
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
@@ -3473,7 +3473,7 @@ html:has(.li-page), body:has(.li-page) { overflow-x: clip; }
   max-width: 600px; margin: 16px auto 0; font-size: 15px; font-weight: 400; line-height: 1.6;
   color: rgba(244,243,232,0.8);
 }
-.li-triad-stage { margin-top: 10px; }
+.li-triad-stage { margin-top: 28px; }
 .li-tri-wrap { max-width: 1000px; }
 .li-tri { width: 100%; height: auto; max-height: min(82vh, 820px); margin: 0 auto; }
 .li-tri .lbl { transform: none; transition: opacity 900ms var(--ease-out); }
@@ -3884,3 +3884,52 @@ html:has(.li-page), body:has(.li-page) { overflow-x: clip; }
 .li-footer .li-foot-host { margin-top: 26px; display: inline-flex; }
 /* the mid-page band now carries two quiet buttons side by side */
 .li-page .cph-join-sec { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* ---------- triad: the rings keep re-tracing themselves while the figure is in view ----------
+   Every 9s each ring is drawn again in a brighter, glowing stroke, the same sweep as the
+   first reveal (staggered the same way), then the glow fades back into the resting ring.
+   Paused off screen (data-live) and absent under reduced motion. */
+.li-tri-c .glint {
+  stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1;
+  opacity: 0; filter: drop-shadow(0 0 7px currentColor); pointer-events: none;
+  animation: liTriTrace 9s infinite; animation-play-state: paused;
+}
+.li-tri.cph-in[data-live] .li-tri-c .glint { animation-play-state: running; }
+.li-tri-c.dim .glint { visibility: hidden; }
+@keyframes liTriTrace {
+  0%   { stroke-dashoffset: 1; opacity: 1; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
+  27%  { stroke-dashoffset: 0; opacity: 1; animation-timing-function: ease-in-out; }
+  36%  { stroke-dashoffset: 0; opacity: 1; animation-timing-function: ease-in-out; }
+  56%  { stroke-dashoffset: 0; opacity: 0; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .li-tri-c .glint { display: none; } }
+
+/* Triad centre: "for a regenerative future" in the upright serif of the set lists, a size up,
+   with open line spacing (set by the y positions in li-extras.jsx) so it no longer reads cramped. */
+.li-tri .t-core2 { font-family: var(--font-display); font-weight: 400; font-size: 21px; letter-spacing: 0.035em; word-spacing: 0.1em; fill: rgba(244,243,232,0.92); }
+@media (max-width: 720px) { .li-tri .t-core2 { font-size: 22px; } }
+
+/* Living Intelligence co-creators: two logos now, so Coherence runs a size up and
+   Meta-Layer a touch smaller to sit at the same visual weight. */
+.li-page .cph-logobar-full { height: 76px; }
+.li-page .cph-logobar-mark-mli { height: 46px; }
+.li-page .cph-logobar-word-mli { height: 42px; }
+@media (max-width: 720px) {
+  .li-page .cph-logobar-full { height: 58px; }
+  .li-page .cph-logobar-mark-mli { height: 36px; }
+  .li-page .cph-logobar-word-mli { height: 33px; }
+}
+
+/* Living Intelligence, desktop: tighter band around the two co-creator logos, logos ~12% larger */
+@media (min-width: 721px) {
+  .li-page .cph-logobar { padding: 28px 0 16px; }
+  .li-page .cph-logobar-label { margin-bottom: 18px; }
+  .li-page .cph-logobar-full { height: 86px; }
+  .li-page .cph-logobar-mark-mli { height: 52px; }
+  .li-page .cph-logobar-word-mli { height: 47px; }
+  .li-page .cph-logobar + .cph-why-sec { padding-top: 56px; }
+}
+
+/* Triad overlaps: all three pairs in the centre text's soft cream, so they read as one family */
+.li-tri .t-pair { fill: rgba(244,243,232,0.92); }

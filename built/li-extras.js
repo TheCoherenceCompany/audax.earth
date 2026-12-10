@@ -25,7 +25,7 @@ const TRI_SETS = {
     color: '#C7D27B',
     text: '#EEF0D2',
     at: [500, 94],
-    gap: 31,
+    gap: 38,
     step: 29.5,
     items: ['Regeneration', 'Resilience', 'Health of ecosystems', 'Interdependence', 'More-than-human life']
   },
@@ -36,7 +36,7 @@ const TRI_SETS = {
     at: [272, 508],
     gap: 38,
     step: 31,
-    items: ['Dignity', 'Agency', 'Flourishing', 'Equity', 'Meaning']
+    items: ['Dignity', 'Agency', 'Meaning', 'Equity', 'Flourishing']
   },
   a: {
     name: 'AI',
@@ -56,11 +56,11 @@ const TRI_PAIRS = [{
 }, {
   id: 'na',
   at: [648, 350],
-  lines: ['Known origins', 'Tangible impact'],
+  lines: ['Lineage', 'Footprint'],
   color: '#D6E4C6'
 }, {
   id: 'ha',
-  at: [500, 626],
+  at: [500, 612],
   lines: ['Answerability', 'Consent'],
   color: '#EBCDB0'
 }];
@@ -71,6 +71,18 @@ const TriadDiagram = () => {
   const [zi, setZi] = React.useState(0);
   const scroller = React.useRef(null);
   const zoom = TRI_ZOOMS[zi];
+  const [live, setLive] = React.useState(false);
+
+  // the glints only circle while the figure is on screen
+  React.useEffect(() => {
+    const el = ref.current;
+    if (!el || !('IntersectionObserver' in window)) return undefined;
+    const io = new IntersectionObserver(([en]) => setLive(en.isIntersecting), {
+      threshold: 0.15
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   // keep the middle of the figure in view as it grows or shrinks
   React.useEffect(() => {
@@ -95,6 +107,7 @@ const TriadDiagram = () => {
     ref: ref,
     className: "li-tri",
     "data-hot": hot || undefined,
+    "data-live": live || undefined,
     style: zoom > 1 ? {
       width: `${zoom * 100}%`
     } : undefined,
@@ -123,6 +136,18 @@ const TriadDiagram = () => {
       pathLength: "1",
       style: {
         transitionDelay: `${i * 180}ms`
+      }
+    }), /*#__PURE__*/React.createElement("circle", {
+      className: "glint",
+      cx: cx,
+      cy: cy,
+      r: TRI_R,
+      fill: "none",
+      stroke: s.color,
+      pathLength: "1",
+      style: {
+        animationDelay: `${4 + i * 0.18}s`,
+        color: s.color
       }
     }));
   }), keys.map((k, i) => {
@@ -172,21 +197,21 @@ const TriadDiagram = () => {
     }
   }, /*#__PURE__*/React.createElement("path", {
     className: "li-tri-seed",
-    d: "M500 394 C507 402 507 411 500 419 C493 411 493 402 500 394 Z"
+    d: "M500 376 C507 384 507 393 500 401 C493 393 493 384 500 376 Z"
   }), /*#__PURE__*/React.createElement("text", {
     className: "t-core",
     x: "500",
-    y: "452",
+    y: "436",
     textAnchor: "middle"
   }, "Coevolution"), /*#__PURE__*/React.createElement("text", {
     className: "t-core2",
     x: "500",
-    y: "478",
+    y: "470",
     textAnchor: "middle"
   }, "for a regenerative"), /*#__PURE__*/React.createElement("text", {
     className: "t-core2",
     x: "500",
-    y: "499",
+    y: "496",
     textAnchor: "middle"
   }, "future")))), /*#__PURE__*/React.createElement("div", {
     className: "li-tri-zoom",
@@ -220,7 +245,7 @@ const TriadDiagram = () => {
     }
   }, /*#__PURE__*/React.createElement("h4", null, TRI_SETS[k].name), /*#__PURE__*/React.createElement("p", null, TRI_SETS[k].items.join(' · ')))), /*#__PURE__*/React.createElement("div", {
     className: "li-tri-card li-tri-card-core"
-  }, /*#__PURE__*/React.createElement("h4", null, "Where they meet"), /*#__PURE__*/React.createElement("p", null, "Kinship \xB7 Stewardship \xB7 Known origins \xB7 Tangible impact \xB7 Answerability \xB7 Consent"), /*#__PURE__*/React.createElement("p", {
+  }, /*#__PURE__*/React.createElement("h4", null, "Where they meet"), /*#__PURE__*/React.createElement("p", null, "Kinship \xB7 Stewardship \xB7 Lineage \xB7 Footprint \xB7 Answerability \xB7 Consent"), /*#__PURE__*/React.createElement("p", {
     className: "core"
   }, "Coevolution for a regenerative future"))));
 };
@@ -249,7 +274,7 @@ const LISteps = ({
    first map of how that work meets the properties. */
 const LI_PROMPT = `You are a thoughtful collaborator helping me find the questions that matter most about the relationship between the Biosphere, human beings and AI. These questions are where Living Intelligence begins: a shared north star that turns questions into Desirable Properties, conditions specific enough to build toward and to disagree about. Three sets orient the work:
 - Biosphere: regeneration, resilience, health of ecosystems, interdependence, more-than-human life
-- Human: dignity, agency, flourishing, equity, meaning
+- Human: dignity, agency, meaning, equity, flourishing
 - AI: augmentation, alignment, governance, transparency, responsibility
 Where the three meet, the aim is coevolution for a regenerative future.
 

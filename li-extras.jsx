@@ -14,17 +14,17 @@
 const TRI_R = 250;
 const TRI_C = { n: [500, 290], h: [362, 528], a: [638, 528] };
 const TRI_SETS = {
-  n: { name: 'Biosphere', color: '#C7D27B', text: '#EEF0D2', at: [500, 94], gap: 31, step: 29.5,
+  n: { name: 'Biosphere', color: '#C7D27B', text: '#EEF0D2', at: [500, 94], gap: 38, step: 29.5,
        items: ['Regeneration', 'Resilience', 'Health of ecosystems', 'Interdependence', 'More-than-human life'] },
   h: { name: 'Human', color: '#E9A673', text: '#FBE6D3', at: [272, 508], gap: 38, step: 31,
-       items: ['Dignity', 'Agency', 'Flourishing', 'Equity', 'Meaning'] },
+       items: ['Dignity', 'Agency', 'Meaning', 'Equity', 'Flourishing'] },
   a: { name: 'AI', color: '#C8DBC9', text: '#E2EBDD', at: [728, 508], gap: 38, step: 31,
        items: ['Augmentation', 'Alignment', 'Governance', 'Transparency', 'Responsibility'] }
 };
 const TRI_PAIRS = [
   { id: 'nh', at: [352, 350], lines: ['Kinship', 'Stewardship'], color: '#DDE0A0' },
-  { id: 'na', at: [648, 350], lines: ['Known origins', 'Tangible impact'], color: '#D6E4C6' },
-  { id: 'ha', at: [500, 626], lines: ['Answerability', 'Consent'], color: '#EBCDB0' }
+  { id: 'na', at: [648, 350], lines: ['Lineage', 'Footprint'], color: '#D6E4C6' },
+  { id: 'ha', at: [500, 612], lines: ['Answerability', 'Consent'], color: '#EBCDB0' }
 ];
 
 const TRI_ZOOMS = [1, 1.6, 2.3, 3.2];
@@ -35,6 +35,16 @@ const TriadDiagram = () => {
   const [zi, setZi] = React.useState(0);
   const scroller = React.useRef(null);
   const zoom = TRI_ZOOMS[zi];
+  const [live, setLive] = React.useState(false);
+
+  // the glints only circle while the figure is on screen
+  React.useEffect(() => {
+    const el = ref.current;
+    if (!el || !('IntersectionObserver' in window)) return undefined;
+    const io = new IntersectionObserver(([en]) => setLive(en.isIntersecting), { threshold: 0.15 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   // keep the middle of the figure in view as it grows or shrinks
   React.useEffect(() => {
@@ -53,7 +63,7 @@ const TriadDiagram = () => {
     <div className="li-tri-wrap">
       <div className="li-tri-scroll" ref={scroller}>
       <svg
-        ref={ref} className="li-tri" data-hot={hot || undefined} style={zoom > 1 ? { width: `${zoom * 100}%` } : undefined} viewBox="96 24 808 776"
+        ref={ref} className="li-tri" data-hot={hot || undefined} data-live={live || undefined} style={zoom > 1 ? { width: `${zoom * 100}%` } : undefined} viewBox="96 24 808 776"
         role="img"
         aria-label="Three overlapping circles for the Biosphere, Human and AI. Where all three meet: coevolution for a regenerative future."
       >
@@ -64,6 +74,7 @@ const TriadDiagram = () => {
             <g key={k} className={`li-tri-c${hot === k ? ' hot' : ''}${hot && hot !== k ? ' dim' : ''}`}>
               <circle className="fill" cx={cx} cy={cy} r={TRI_R} fill={s.color} />
               <circle className="ring" cx={cx} cy={cy} r={TRI_R} fill="none" stroke={s.color} pathLength="1" style={{ transitionDelay: `${i * 180}ms` }} />
+              <circle className="glint" cx={cx} cy={cy} r={TRI_R} fill="none" stroke={s.color} pathLength="1" style={{ animationDelay: `${4 + i * 0.18}s`, color: s.color }} />
             </g>
           );
         })}
@@ -92,10 +103,10 @@ const TriadDiagram = () => {
         ))}
 
         <g className="lbl" style={{ transitionDelay: '1200ms' }}>
-          <path className="li-tri-seed" d="M500 394 C507 402 507 411 500 419 C493 411 493 402 500 394 Z" />
-          <text className="t-core" x="500" y="452" textAnchor="middle">Coevolution</text>
-          <text className="t-core2" x="500" y="478" textAnchor="middle">for a regenerative</text>
-          <text className="t-core2" x="500" y="499" textAnchor="middle">future</text>
+          <path className="li-tri-seed" d="M500 376 C507 384 507 393 500 401 C493 393 493 384 500 376 Z" />
+          <text className="t-core" x="500" y="436" textAnchor="middle">Coevolution</text>
+          <text className="t-core2" x="500" y="470" textAnchor="middle">for a regenerative</text>
+          <text className="t-core2" x="500" y="496" textAnchor="middle">future</text>
         </g>
       </svg>
       </div>
@@ -116,7 +127,7 @@ const TriadDiagram = () => {
         ))}
         <div className="li-tri-card li-tri-card-core">
           <h4>Where they meet</h4>
-          <p>Kinship · Stewardship · Known origins · Tangible impact · Answerability · Consent</p>
+          <p>Kinship · Stewardship · Lineage · Footprint · Answerability · Consent</p>
           <p className="core">Coevolution for a regenerative future</p>
         </div>
       </div>
@@ -143,7 +154,7 @@ const LISteps = ({ steps }) => (
    first map of how that work meets the properties. */
 const LI_PROMPT = `You are a thoughtful collaborator helping me find the questions that matter most about the relationship between the Biosphere, human beings and AI. These questions are where Living Intelligence begins: a shared north star that turns questions into Desirable Properties, conditions specific enough to build toward and to disagree about. Three sets orient the work:
 - Biosphere: regeneration, resilience, health of ecosystems, interdependence, more-than-human life
-- Human: dignity, agency, flourishing, equity, meaning
+- Human: dignity, agency, meaning, equity, flourishing
 - AI: augmentation, alignment, governance, transparency, responsibility
 Where the three meet, the aim is coevolution for a regenerative future.
 
