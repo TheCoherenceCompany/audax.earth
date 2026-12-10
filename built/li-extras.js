@@ -197,21 +197,21 @@ const TriadDiagram = () => {
     }
   }, /*#__PURE__*/React.createElement("path", {
     className: "li-tri-seed",
-    d: "M500 394 C507 402 507 411 500 419 C493 411 493 402 500 394 Z"
+    d: "M500 384 C507 392 507 401 500 409 C493 401 493 392 500 384 Z"
   }), /*#__PURE__*/React.createElement("text", {
     className: "t-core",
     x: "500",
-    y: "446",
+    y: "436",
     textAnchor: "middle"
   }, "Coevolution"), /*#__PURE__*/React.createElement("text", {
     className: "t-core2",
     x: "500",
-    y: "480",
+    y: "470",
     textAnchor: "middle"
   }, "for a regenerative"), /*#__PURE__*/React.createElement("text", {
     className: "t-core2",
     x: "500",
-    y: "506",
+    y: "496",
     textAnchor: "middle"
   }, "future")))), /*#__PURE__*/React.createElement("div", {
     className: "li-tri-zoom",

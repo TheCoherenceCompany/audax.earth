@@ -103,10 +103,10 @@ const TriadDiagram = () => {
         ))}
 
         <g className="lbl" style={{ transitionDelay: '1200ms' }}>
-          <path className="li-tri-seed" d="M500 394 C507 402 507 411 500 419 C493 411 493 402 500 394 Z" />
-          <text className="t-core" x="500" y="446" textAnchor="middle">Coevolution</text>
-          <text className="t-core2" x="500" y="480" textAnchor="middle">for a regenerative</text>
-          <text className="t-core2" x="500" y="506" textAnchor="middle">future</text>
+          <path className="li-tri-seed" d="M500 384 C507 392 507 401 500 409 C493 401 493 392 500 384 Z" />
+          <text className="t-core" x="500" y="436" textAnchor="middle">Coevolution</text>
+          <text className="t-core2" x="500" y="470" textAnchor="middle">for a regenerative</text>
+          <text className="t-core2" x="500" y="496" textAnchor="middle">future</text>
         </g>
       </svg>
       </div>
