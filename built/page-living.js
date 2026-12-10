@@ -1966,7 +1966,7 @@ const PageLiving = () => {
     href: LI_CONTACT_URL,
     target: "_blank",
     rel: "noopener noreferrer"
-  }, /*#__PURE__*/React.createElement("span", null, "Reach out to us on Telegram"), /*#__PURE__*/React.createElement("i", {
+  }, /*#__PURE__*/React.createElement("span", null, "Message us on Telegram"), /*#__PURE__*/React.createElement("i", {
     "data-lucide": "arrow-up-right"
   }))), /*#__PURE__*/React.createElement("div", {
     className: "li-try",

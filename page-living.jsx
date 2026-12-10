@@ -1180,7 +1180,7 @@ const PageLiving = () => {
             <p>If you would like us to host this workshop with your organization, network or community, we would love to hear from you. Tell us who gathers, what you are working on and what you hope to explore together, and let&rsquo;s create something beautiful together.</p>
           </div>
           <a className="btn btn-secondary" href={LI_CONTACT_URL} target="_blank" rel="noopener noreferrer">
-            <span>Reach out to us on Telegram</span>
+            <span>Message us on Telegram</span>
             <i data-lucide="arrow-up-right"></i>
           </a>
         </div>

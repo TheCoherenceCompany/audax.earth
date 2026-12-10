@@ -257,13 +257,11 @@ Use what you already know about my work from this project or space: its files, n
 
 Please respond with questions:
 1. Five questions my work raises about how the Biosphere, people and AI can flourish together, drawn from both my concerns and my aspirations.
-2. For each question, the property it points toward, from the lists above or a new one.
-3. One question I may be avoiding and why it matters.
-4. One question I could take to the people I work with this week and a small experiment that would explore it (observe, orient, decide, act).
-5. Two kinds of people or organizations to ask these questions, with the first thing to ask each.
-6. One question the lists above leave out.
+2. One question I may be avoiding and why it matters.
+3. One question I could take to the people I work with this week and a small experimental loop that would explore it further in practice (observe, orient, decide, act).
+4. Two examples of people or organizations to ask these questions with, offering suggested topics on the first thing to ask each.
 
-Finish by asking me which question I would most like others to explore, and help me sharpen it into one sentence I can share with the Living Intelligence community.`;
+Finish by asking me which question I would most like others (orgs or individuals) in my network to explore alongside me within this theme, and help me sharpen that into one request or statement I can share in my networks to continue the Living Intelligence discussion. (use the hashtag #livingintelligence)`;
 const LIPrompt = () => {
   const [copied, setCopied] = React.useState(false);
   const copy = () => {
