@@ -857,7 +857,9 @@ const PageLiving = () => {
         <p className="cph-hero-meta">
           <span className="cph-date">Coevolution for a Regenerative Future</span>
         </p>
-        <p className="li-hero-events">Upcoming events will be announced in early 2027</p>
+        <a className="btn btn-lg cph-join-ghost li-hero-events" href="#living-intelligence/host" onClick={(e) => { e.preventDefault(); jump('host'); }}>
+          <span>Host this in your community</span>
+        </a>
       </div>
     </LIHero>
 
@@ -1069,7 +1071,7 @@ const PageLiving = () => {
     </section>
 
     <LICampJoinBand shot="carpet" pos="center 28%"
-      cta={{ label: 'Try it with your own AI', onClick: () => jump('join') }}
+      cta={{ label: 'Try it with your own AI', onClick: () => jump('try') }}
       secondary={{ label: 'Reach out to us on Telegram', href: LI_CONTACT_URL }}
       tearTop={ART.wave} tearGroundTop="var(--surface-parchment)"
       tear={ART.crest} tearGround="var(--surface-parchment)">
@@ -1145,7 +1147,7 @@ const PageLiving = () => {
               <p>Agents take a seat at this table too. Each person may bring their own agent and the field needs norms for how agents relate to their people, to one another and to the living world.</p>
             </div>
             <a className="btn btn-secondary li-coh-btn" href="https://coherence.tv/index.html" target="_blank" rel="noopener noreferrer">
-              <span>Visit The Coherence Company</span>
+              <span>Explore an Agentic Ecosystem</span>
               <i data-lucide="arrow-up-right"></i>
             </a>
           </div>
@@ -1157,7 +1159,7 @@ const PageLiving = () => {
 
     {/* ─── JOIN ─────────────────────────────────────────────────────────── */}
     <LICampJoinBand shot="trail" pos="center 50%"
-      cta={{ label: 'Try it with your own AI', onClick: () => jump('join') }}
+      cta={{ label: 'Try it with your own AI', onClick: () => jump('try') }}
       secondary={{ label: 'Host this in your community', href: '#living-intelligence/host', onClick: () => jump('host') }}
       tearTop={ART.wave} tearGroundTop="var(--surface-parchment)"
       tear={ART.crest} tearGround="var(--surface-parchment)">
@@ -1166,11 +1168,6 @@ const PageLiving = () => {
 
     <section className="section-tight" id="join" style={{ ...anchor }}>
       <div className="container">
-        <CampKicker bottom={8}>Try it with your own AI</CampKicker>
-        <div className="q-body" style={{ maxWidth: 760, marginBottom: 24 }}>
-          <p>The quickest way in is through questions. Open the project or space in your AI where information about your work already lives, so the assistant already knows your context. Copy the prompt, paste it in there and see which questions come to the surface. Keep the ones that ring true for you and bring them to us. Living Intelligence begins with them.</p>
-        </div>
-        <LIPrompt />
         <div className="li-reach" id="host" style={{ scrollMarginTop: 96 }}>
           <p className="li-reach-events">Upcoming events will be announced in 2027.</p>
           <CampKicker top={36} bottom={8}>Bring it to your community</CampKicker>
@@ -1181,6 +1178,13 @@ const PageLiving = () => {
             <span>Reach out to us on Telegram</span>
             <i data-lucide="arrow-up-right"></i>
           </a>
+        </div>
+        <div className="li-try" id="try" style={{ scrollMarginTop: 96 }}>
+          <CampKicker bottom={8}>Try it with your own AI</CampKicker>
+          <div className="q-body" style={{ maxWidth: 760, marginBottom: 24 }}>
+            <p>The quickest way in is through questions. Open the project or space in your AI where information about your work already lives, so the assistant already knows your context. Copy the prompt, paste it in there and see which questions come to the surface. Keep the ones that ring true for you and bring them to us. Living Intelligence begins with them.</p>
+          </div>
+          <LIPrompt />
         </div>
       </div>
     </section>

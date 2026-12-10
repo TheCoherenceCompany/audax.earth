@@ -341,7 +341,8 @@ const LICampPersonaSlider = ({ profiles }) => {
       </div>
 
       <div style={{
-        background: 'var(--forest-050)', border: '1px solid var(--forest-200)',
+        /* a soft lichen tone: a second, warmer green beside the forest smoke, picked up from the hero's lichen italic */
+        background: '#F2F3E1', border: '1px solid #DCE0BC',
         borderRadius: 20, padding: 'clamp(28px, 3.5vw, 44px)'
       }}>
         <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, fontWeight: 500, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--forest-700)', marginBottom: 10 }}>
@@ -429,7 +430,7 @@ const LICampJoinBand = ({ shot, children, note, tearTop, tearGroundTop, tear, te
           <div className="cph-join-sec">
             {secondary.onClick ? (
               <a className="btn btn-lg cph-join-ghost" href={secondary.href || '#'} onClick={(e) => { e.preventDefault(); secondary.onClick(); }}>
-                <span>{secondary.label}</span><i data-lucide="arrow-down"></i>
+                <span>{secondary.label}</span>
               </a>
             ) : (
               <a className="btn btn-lg cph-join-ghost" href={secondary.href} target="_blank" rel="noopener noreferrer">

@@ -441,8 +441,9 @@ const LICampPersonaSlider = ({
     }
   }))), /*#__PURE__*/React.createElement("div", {
     style: {
-      background: 'var(--forest-050)',
-      border: '1px solid var(--forest-200)',
+      /* a soft lichen tone: a second, warmer green beside the forest smoke, picked up from the hero's lichen italic */
+      background: '#F2F3E1',
+      border: '1px solid #DCE0BC',
       borderRadius: 20,
       padding: 'clamp(28px, 3.5vw, 44px)'
     }
@@ -644,9 +645,7 @@ const LICampJoinBand = ({
       e.preventDefault();
       secondary.onClick();
     }
-  }, /*#__PURE__*/React.createElement("span", null, secondary.label), /*#__PURE__*/React.createElement("i", {
-    "data-lucide": "arrow-down"
-  })) : /*#__PURE__*/React.createElement("a", {
+  }, /*#__PURE__*/React.createElement("span", null, secondary.label)) : /*#__PURE__*/React.createElement("a", {
     className: "btn btn-lg cph-join-ghost",
     href: secondary.href,
     target: "_blank",

@@ -1446,9 +1446,14 @@ const PageLiving = () => {
     className: "cph-hero-meta"
   }, /*#__PURE__*/React.createElement("span", {
     className: "cph-date"
-  }, "Coevolution for a Regenerative Future")), /*#__PURE__*/React.createElement("p", {
-    className: "li-hero-events"
-  }, "Upcoming events will be announced in early 2027"))), /*#__PURE__*/React.createElement(LILogoBar, null), /*#__PURE__*/React.createElement(LICampWhyCome, {
+  }, "Coevolution for a Regenerative Future")), /*#__PURE__*/React.createElement("a", {
+    className: "btn btn-lg cph-join-ghost li-hero-events",
+    href: "#living-intelligence/host",
+    onClick: e => {
+      e.preventDefault();
+      jump('host');
+    }
+  }, /*#__PURE__*/React.createElement("span", null, "Host this in your community")))), /*#__PURE__*/React.createElement(LILogoBar, null), /*#__PURE__*/React.createElement(LICampWhyCome, {
     items: LI_WHY_COME
   }), /*#__PURE__*/React.createElement("section", {
     className: "section li-dark li-triad-sec",
@@ -1783,7 +1788,7 @@ const PageLiving = () => {
     pos: "center 28%",
     cta: {
       label: 'Try it with your own AI',
-      onClick: () => jump('join')
+      onClick: () => jump('try')
     },
     secondary: {
       label: 'Reach out to us on Telegram',
@@ -1905,14 +1910,14 @@ const PageLiving = () => {
     href: "https://coherence.tv/index.html",
     target: "_blank",
     rel: "noopener noreferrer"
-  }, /*#__PURE__*/React.createElement("span", null, "Visit The Coherence Company"), /*#__PURE__*/React.createElement("i", {
+  }, /*#__PURE__*/React.createElement("span", null, "Explore an Agentic Ecosystem"), /*#__PURE__*/React.createElement("i", {
     "data-lucide": "arrow-up-right"
   })))), /*#__PURE__*/React.createElement(CampQuote, null, "The North Star names the destination. ", /*#__PURE__*/React.createElement("em", null, "The map reveals the travelers.")))), /*#__PURE__*/React.createElement(LICampJoinBand, {
     shot: "trail",
     pos: "center 50%",
     cta: {
       label: 'Try it with your own AI',
-      onClick: () => jump('join')
+      onClick: () => jump('try')
     },
     secondary: {
       label: 'Host this in your community',
@@ -1931,15 +1936,7 @@ const PageLiving = () => {
     }
   }, /*#__PURE__*/React.createElement("div", {
     className: "container"
-  }, /*#__PURE__*/React.createElement(CampKicker, {
-    bottom: 8
-  }, "Try it with your own AI"), /*#__PURE__*/React.createElement("div", {
-    className: "q-body",
-    style: {
-      maxWidth: 760,
-      marginBottom: 24
-    }
-  }, /*#__PURE__*/React.createElement("p", null, "The quickest way in is through questions. Open the project or space in your AI where information about your work already lives, so the assistant already knows your context. Copy the prompt, paste it in there and see which questions come to the surface. Keep the ones that ring true for you and bring them to us. Living Intelligence begins with them.")), /*#__PURE__*/React.createElement(LIPrompt, null), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("div", {
     className: "li-reach",
     id: "host",
     style: {
@@ -1963,7 +1960,21 @@ const PageLiving = () => {
     rel: "noopener noreferrer"
   }, /*#__PURE__*/React.createElement("span", null, "Reach out to us on Telegram"), /*#__PURE__*/React.createElement("i", {
     "data-lucide": "arrow-up-right"
-  }))))), /*#__PURE__*/React.createElement(LIFooter, {
+  }))), /*#__PURE__*/React.createElement("div", {
+    className: "li-try",
+    id: "try",
+    style: {
+      scrollMarginTop: 96
+    }
+  }, /*#__PURE__*/React.createElement(CampKicker, {
+    bottom: 8
+  }, "Try it with your own AI"), /*#__PURE__*/React.createElement("div", {
+    className: "q-body",
+    style: {
+      maxWidth: 760,
+      marginBottom: 24
+    }
+  }, /*#__PURE__*/React.createElement("p", null, "The quickest way in is through questions. Open the project or space in your AI where information about your work already lives, so the assistant already knows your context. Copy the prompt, paste it in there and see which questions come to the surface. Keep the ones that ring true for you and bring them to us. Living Intelligence begins with them.")), /*#__PURE__*/React.createElement(LIPrompt, null)))), /*#__PURE__*/React.createElement(LIFooter, {
     onJump: jump
   }));
 };

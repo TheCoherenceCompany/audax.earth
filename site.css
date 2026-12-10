@@ -3,7 +3,7 @@
    Imports the global tokens and adds the marketing-site rhythm:
    editorial hero scale, manifesto contrasts, framework cards,
    matrix diagram, nested circles, three-modes triad. */
-@import url('colors_and_type.css?v=302');
+@import url('colors_and_type.css?v=303');
 
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
@@ -3721,7 +3721,8 @@ html:has(.li-page), body:has(.li-page) { overflow-x: clip; }
 .li-page .li-quote-bare .pull-quote { border-bottom: 0; }
 
 /* Living Intelligence: a person to talk to, and when events return. Sits under the prompt in #join. */
-.li-page .li-reach { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--border-1); max-width: 760px; }
+.li-page .li-reach { max-width: 760px; }
+.li-page .li-try { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--border-1); }
 .li-page .li-reach .btn { text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
 
 /* Living Intelligence: the hero fades out to parchment, so the co-creator bar below it
@@ -3756,13 +3757,8 @@ html:has(.li-page), body:has(.li-page) { overflow-x: clip; }
 .li-band-feature { height: 54vh; min-height: 360px; }
 
 /* Upcoming events: said once in the hero as a pill, and again, larger, at the foot of the page */
-.li-page .li-hero-events {
-  display: inline-block; margin: 22px 0 0; padding: 9px 18px;
-  font-family: var(--font-sans); font-size: 15px; font-weight: 500; letter-spacing: 0.01em; line-height: 1.3;
-  color: #fff; background: rgba(255,255,255,0.09);
-  border: 1px solid rgba(255,255,255,0.45); border-radius: 999px;
-  text-shadow: 0 1px 12px rgba(6,14,9,0.85);
-}
+/* the hero's button is the same see-through button the bands use further down */
+.li-page .li-hero-events { margin-top: 24px; }
 .li-page .li-reach-events {
   font-family: var(--font-display); font-weight: 400; color: var(--forest-700);
   font-size: clamp(28px, 3.4vw, 42px); line-height: 1.12; letter-spacing: -0.02em;
