@@ -5,6 +5,31 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
    copies so the camp page stays exactly as it is. Every other Camp* / cph* helper is shared
    with page-camp.jsx and used as is. */
 
+/* Photographs further down the page only start downloading when they come within about two screens,
+   so the hero is not competing with three megabytes of pictures nobody has scrolled to yet. */
+const useLiNear = (ref, margin = '1600px') => {
+  const [near, setNear] = React.useState(false);
+  React.useEffect(() => {
+    const el = ref.current;
+    if (near || !el) return undefined;
+    if (!('IntersectionObserver' in window)) {
+      setNear(true);
+      return undefined;
+    }
+    const io = new IntersectionObserver(es => {
+      if (es.some(e => e.isIntersecting)) {
+        setNear(true);
+        io.disconnect();
+      }
+    }, {
+      rootMargin: margin + ' 0px'
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [near]);
+  return near;
+};
+
 /* A section title: the plain clause rises, the italic accent bleeds in
    out of focus and sharpens. Used on all six q-h1s and the closing h2,
    and deliberately never on the hero, which keeps the typewriter. */
@@ -41,6 +66,7 @@ const LICampBand = ({
   featured
 }) => {
   const band = React.useRef(null);
+  const near = useLiNear(band);
   const art = React.useRef(null);
   React.useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -79,9 +105,9 @@ const LICampBand = ({
   }, /*#__PURE__*/React.createElement("div", {
     className: "cph-band-art",
     ref: art,
-    style: {
+    style: near ? {
       backgroundImage: `url(${CPH(shot)})`
-    }
+    } : undefined
   }), /*#__PURE__*/React.createElement("div", {
     className: "cph-veil cph-band-veil"
   }), tearTop && /*#__PURE__*/React.createElement(CampTear, {
@@ -141,6 +167,8 @@ const LICampDiptych = ({
      stays as the reduced-motion and no-JS fallback, which is why
      .cph-focus is only added when this driver is actually running. */
   const col = React.useRef(null);
+  const grid = React.useRef(null);
+  const near = useLiNear(grid);
   React.useEffect(() => {
     const els = steps.current.filter(Boolean);
     if (!els.length || cphReduced()) return undefined;
@@ -156,15 +184,16 @@ const LICampDiptych = ({
     });
   }, [items]);
   return /*#__PURE__*/React.createElement("div", {
-    className: "cph-dip-grid"
+    className: "cph-dip-grid",
+    ref: grid
   }, /*#__PURE__*/React.createElement("div", {
     className: "cph-dip-media"
   }, items.map((m, n) => /*#__PURE__*/React.createElement("div", {
     key: m.n,
     className: `cph-shot${n === active ? ' on' : ''}`,
-    style: {
+    style: near ? {
       backgroundImage: `url(${CPH(m.shot)})`
-    },
+    } : undefined,
     role: "img",
     "aria-label": `${label} ${m.n} - ${m.title}`
   }))), /*#__PURE__*/React.createElement("div", {
@@ -537,6 +566,7 @@ const LICampJoinBand = ({
   secondary
 }) => {
   const band = React.useRef(null);
+  const near = useLiNear(band);
   const art = React.useRef(null);
   React.useEffect(() => {
     if (cphReduced()) return undefined;
@@ -575,7 +605,9 @@ const LICampJoinBand = ({
     className: "cph-join-art",
     ref: art,
     style: {
-      backgroundImage: `url(${CPH(shot)})`,
+      ...(near ? {
+        backgroundImage: `url(${CPH(shot)})`
+      } : {}),
       ...(pos ? {
         backgroundPosition: pos
       } : {}),

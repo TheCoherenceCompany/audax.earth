@@ -679,7 +679,7 @@ const LIFooter = ({ onJump }) => (
       </div>
     </div>
     <div className="footer-bottom">
-      <span>© 2026 · A narrative grown from Camp Audax, open to any organization building toward it.</span>
+      <span>© 2026 · A narrative grown from The Coherence Company, open to any organization building toward it.</span>
       <span>For the biosphere, for people and for the machines we are learning to live with.</span>
     </div>
   </footer>
@@ -1083,7 +1083,7 @@ const PageLiving = () => {
     <Mycelium seed={8} height={180} above={44} below={64} rich />
 
     {/* ─── 09 · WEAVING THE FIELD ───────────────────────────────────────── */}
-    <section className="section" id="field" style={{ ...anchor, paddingBottom: 110, paddingTop: 24 }}>
+    <section className="section" id="field" style={{ ...anchor, paddingBottom: 24, paddingTop: 24 }}>
       <div className="container">
         <LICampInk className="q-h1">
           <span className="num">09 · Weaving the field</span>

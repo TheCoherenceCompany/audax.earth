@@ -246,10 +246,23 @@ const App = () => {
     setMeta('og:url', `https://audax.earth/#${page}`);
   }, [page]);
 
-  // Re-render Lucide icons after every render
+  // Re-render Lucide icons after every render. Lucide loads deferred, so the first render can
+  // beat it: draw them again the moment it has run.
   React.useEffect(() => {
     if (window.lucide) window.lucide.createIcons();
   });
+  React.useEffect(() => {
+    if (window.lucide) return undefined;
+    const draw = () => {
+      if (window.lucide) window.lucide.createIcons();
+    };
+    document.addEventListener('DOMContentLoaded', draw);
+    window.addEventListener('load', draw);
+    return () => {
+      document.removeEventListener('DOMContentLoaded', draw);
+      window.removeEventListener('load', draw);
+    };
+  }, []);
   const route = ROUTES[page] || ROUTES[HOME];
   const chrome = route.chrome !== false;
   return /*#__PURE__*/React.createElement("div", {
