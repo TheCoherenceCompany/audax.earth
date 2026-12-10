@@ -1920,16 +1920,7 @@ const PageLiving = () => {
     rel: "noopener noreferrer"
   }, /*#__PURE__*/React.createElement("span", null, "Build an Agentic Ecosystem"), /*#__PURE__*/React.createElement("i", {
     "data-lucide": "arrow-up-right"
-  })))), /*#__PURE__*/React.createElement(CampQuote, null, "The North Star names the destination. ", /*#__PURE__*/React.createElement("em", null, "The map reveals the travelers.")), /*#__PURE__*/React.createElement("div", {
-    className: "li-host-row"
-  }, /*#__PURE__*/React.createElement("a", {
-    className: "btn btn-secondary",
-    href: "#living-intelligence/host",
-    onClick: e => {
-      e.preventDefault();
-      jump('host');
-    }
-  }, /*#__PURE__*/React.createElement("span", null, "Host this in your community"))))), /*#__PURE__*/React.createElement(LICampJoinBand, {
+  })))), /*#__PURE__*/React.createElement(CampQuote, null, "The North Star names the destination. ", /*#__PURE__*/React.createElement("em", null, "The map reveals the travelers.")))), /*#__PURE__*/React.createElement(LICampJoinBand, {
     shot: "trail",
     pos: "center 50%",
     cta: {

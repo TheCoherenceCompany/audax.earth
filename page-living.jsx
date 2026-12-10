@@ -1159,11 +1159,6 @@ const PageLiving = () => {
         </CampAside>
 
         <CampQuote>The North Star names the destination. <em>The map reveals the travelers.</em></CampQuote>
-        <div className="li-host-row">
-          <a className="btn btn-secondary" href="#living-intelligence/host" onClick={(e) => { e.preventDefault(); jump('host'); }}>
-            <span>Host this in your community</span>
-          </a>
-        </div>
       </div>
     </section>
 
