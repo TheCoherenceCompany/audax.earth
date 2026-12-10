@@ -71,6 +71,18 @@ const TriadDiagram = () => {
   const [zi, setZi] = React.useState(0);
   const scroller = React.useRef(null);
   const zoom = TRI_ZOOMS[zi];
+  const [live, setLive] = React.useState(false);
+
+  // the glints only circle while the figure is on screen
+  React.useEffect(() => {
+    const el = ref.current;
+    if (!el || !('IntersectionObserver' in window)) return undefined;
+    const io = new IntersectionObserver(([en]) => setLive(en.isIntersecting), {
+      threshold: 0.15
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   // keep the middle of the figure in view as it grows or shrinks
   React.useEffect(() => {
@@ -95,6 +107,7 @@ const TriadDiagram = () => {
     ref: ref,
     className: "li-tri",
     "data-hot": hot || undefined,
+    "data-live": live || undefined,
     style: zoom > 1 ? {
       width: `${zoom * 100}%`
     } : undefined,
@@ -123,6 +136,18 @@ const TriadDiagram = () => {
       pathLength: "1",
       style: {
         transitionDelay: `${i * 180}ms`
+      }
+    }), /*#__PURE__*/React.createElement("circle", {
+      className: "glint",
+      cx: cx,
+      cy: cy,
+      r: TRI_R,
+      fill: "none",
+      stroke: s.color,
+      pathLength: "1",
+      style: {
+        animationDelay: `${3.2 + i * 0.7}s`,
+        color: s.color
       }
     }));
   }), keys.map((k, i) => {

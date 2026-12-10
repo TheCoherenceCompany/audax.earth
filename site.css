@@ -3,7 +3,7 @@
    Imports the global tokens and adds the marketing-site rhythm:
    editorial hero scale, manifesto contrasts, framework cards,
    matrix diagram, nested circles, three-modes triad. */
-@import url('colors_and_type.css?v=309');
+@import url('colors_and_type.css?v=310');
 
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
@@ -3884,3 +3884,22 @@ html:has(.li-page), body:has(.li-page) { overflow-x: clip; }
 .li-footer .li-foot-host { margin-top: 26px; display: inline-flex; }
 /* the mid-page band now carries two quiet buttons side by side */
 .li-page .cph-join-sec { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* ---------- triad: a bright arc keeps circling each ring while the figure is in view ----------
+   Each circle's glint fades in, runs one slow lap of its edge and fades out, then rests;
+   the three are staggered. Paused off screen (data-live) and absent under reduced motion. */
+.li-tri-c .glint {
+  stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 0.22 0.78; stroke-dashoffset: 0;
+  opacity: 0; filter: drop-shadow(0 0 6px currentColor); color: inherit; pointer-events: none;
+  animation: liTriGlint 11s linear infinite; animation-play-state: paused;
+}
+.li-tri.cph-in[data-live] .li-tri-c .glint { animation-play-state: running; }
+.li-tri-c.dim .glint { visibility: hidden; }
+@keyframes liTriGlint {
+  0%   { stroke-dashoffset: 0;     opacity: 0; }
+  10%  { opacity: 0.95; }
+  55%  { opacity: 0.95; }
+  70%  { stroke-dashoffset: -1;    opacity: 0; }
+  100% { stroke-dashoffset: -1;    opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .li-tri-c .glint { display: none; } }

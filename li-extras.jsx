@@ -35,6 +35,16 @@ const TriadDiagram = () => {
   const [zi, setZi] = React.useState(0);
   const scroller = React.useRef(null);
   const zoom = TRI_ZOOMS[zi];
+  const [live, setLive] = React.useState(false);
+
+  // the glints only circle while the figure is on screen
+  React.useEffect(() => {
+    const el = ref.current;
+    if (!el || !('IntersectionObserver' in window)) return undefined;
+    const io = new IntersectionObserver(([en]) => setLive(en.isIntersecting), { threshold: 0.15 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   // keep the middle of the figure in view as it grows or shrinks
   React.useEffect(() => {
@@ -53,7 +63,7 @@ const TriadDiagram = () => {
     <div className="li-tri-wrap">
       <div className="li-tri-scroll" ref={scroller}>
       <svg
-        ref={ref} className="li-tri" data-hot={hot || undefined} style={zoom > 1 ? { width: `${zoom * 100}%` } : undefined} viewBox="96 24 808 776"
+        ref={ref} className="li-tri" data-hot={hot || undefined} data-live={live || undefined} style={zoom > 1 ? { width: `${zoom * 100}%` } : undefined} viewBox="96 24 808 776"
         role="img"
         aria-label="Three overlapping circles for the Biosphere, Human and AI. Where all three meet: coevolution for a regenerative future."
       >
@@ -64,6 +74,7 @@ const TriadDiagram = () => {
             <g key={k} className={`li-tri-c${hot === k ? ' hot' : ''}${hot && hot !== k ? ' dim' : ''}`}>
               <circle className="fill" cx={cx} cy={cy} r={TRI_R} fill={s.color} />
               <circle className="ring" cx={cx} cy={cy} r={TRI_R} fill="none" stroke={s.color} pathLength="1" style={{ transitionDelay: `${i * 180}ms` }} />
+              <circle className="glint" cx={cx} cy={cy} r={TRI_R} fill="none" stroke={s.color} pathLength="1" style={{ animationDelay: `${3.2 + i * 0.7}s`, color: s.color }} />
             </g>
           );
         })}
