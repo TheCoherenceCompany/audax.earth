@@ -841,7 +841,7 @@ const PageLiving = () => {
           <span className="cph-sr cph-nosplit">{LI_ROTATION[0]}</span>
         </h1>
         <p className="lede" style={{ maxWidth: 640 }}>
-          A shared north star for the relationship between the living world, human beings and artificial/augmented intelligence, offered by people passionate about this work - designing &amp; testing in the open.
+          A shared north star for the relationship between the living world, human beings and artificial/augmented intelligence, tended by a growing community and designed and tested in the open.
         </p>
         <p className="cph-hero-meta">
           <span className="cph-date">Coevolution for a Regenerative Future</span>
