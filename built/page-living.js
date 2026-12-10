@@ -1531,7 +1531,7 @@ const PageLiving = () => {
     style: {
       ...anchor,
       paddingBottom: 72,
-      paddingTop: 84
+      paddingTop: 32
     }
   }, /*#__PURE__*/React.createElement("div", {
     className: "container"

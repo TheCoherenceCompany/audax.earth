@@ -930,7 +930,7 @@ const PageLiving = () => {
     </section>
 
     {/* ─── 04 · THREE INTELLIGENCES ─────────────────────────────────────── */}
-    <section className="section" id="intelligences" style={{ ...anchor, paddingBottom: 72, paddingTop: 84 }}>
+    <section className="section" id="intelligences" style={{ ...anchor, paddingBottom: 72, paddingTop: 32 }}>
       <div className="container">
         <LICampInk className="q-h1">
           <span className="num">04 · Three intelligences</span>
