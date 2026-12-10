@@ -1332,48 +1332,6 @@ const LILogoBar = () => /*#__PURE__*/React.createElement("div", {
   alt: "The Coherence Company"
 })), /*#__PURE__*/React.createElement("a", {
   className: "cph-logobar-item",
-  href: "https://geoship.is/",
-  target: "_blank",
-  rel: "noreferrer"
-}, /*#__PURE__*/React.createElement("img", {
-  className: "cph-logobar-mark",
-  src: "assets/co-creators/geoship-mark.svg",
-  alt: ""
-}), /*#__PURE__*/React.createElement("img", {
-  className: "cph-logobar-word",
-  src: "assets/co-creators/geoship-wordmark.svg",
-  alt: "Geoship"
-})), /*#__PURE__*/React.createElement("a", {
-  className: "cph-logobar-item cph-logobar-item-tight",
-  href: "https://www.modernancients.com/",
-  target: "_blank",
-  rel: "noreferrer"
-}, /*#__PURE__*/React.createElement("img", {
-  className: "cph-logobar-mark-ma",
-  src: "assets/co-creators/modern-ancients-mark.png",
-  alt: ""
-}), /*#__PURE__*/React.createElement("img", {
-  className: "cph-logobar-word-ma",
-  src: "assets/co-creators/modern-ancients-wordmark.png",
-  alt: "Modern Ancients"
-}))), /*#__PURE__*/React.createElement("div", {
-  className: "cph-logobar-row li-logobar-row2"
-}, /*#__PURE__*/React.createElement("a", {
-  className: "cph-logobar-item li-logobar-alinea",
-  href: "https://alinea.institute",
-  target: "_blank",
-  rel: "noreferrer",
-  "aria-label": "Alinea Institute"
-}, /*#__PURE__*/React.createElement("img", {
-  className: "li-alinea-mark",
-  src: "assets/co-creators/alinea-mark.png",
-  alt: ""
-}), /*#__PURE__*/React.createElement("img", {
-  className: "li-alinea-word",
-  src: "assets/co-creators/alinea-word.png",
-  alt: "Alinea"
-})), /*#__PURE__*/React.createElement("a", {
-  className: "cph-logobar-item",
   href: "https://themetalayer.org",
   target: "_blank",
   rel: "noreferrer"

@@ -3,7 +3,7 @@
    Imports the global tokens and adds the marketing-site rhythm:
    editorial hero scale, manifesto contrasts, framework cards,
    matrix diagram, nested circles, three-modes triad. */
-@import url('colors_and_type.css?v=315');
+@import url('colors_and_type.css?v=316');
 
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
@@ -3909,3 +3909,14 @@ html:has(.li-page), body:has(.li-page) { overflow-x: clip; }
    with open line spacing (set by the y positions in li-extras.jsx) so it no longer reads cramped. */
 .li-tri .t-core2 { font-family: var(--font-display); font-weight: 400; font-size: 21px; letter-spacing: 0.035em; word-spacing: 0.1em; fill: rgba(244,243,232,0.92); }
 @media (max-width: 720px) { .li-tri .t-core2 { font-size: 22px; } }
+
+/* Living Intelligence co-creators: two logos now, so Coherence runs a size up and
+   Meta-Layer a touch smaller to sit at the same visual weight. */
+.li-page .cph-logobar-full { height: 76px; }
+.li-page .cph-logobar-mark-mli { height: 46px; }
+.li-page .cph-logobar-word-mli { height: 42px; }
+@media (max-width: 720px) {
+  .li-page .cph-logobar-full { height: 58px; }
+  .li-page .cph-logobar-mark-mli { height: 36px; }
+  .li-page .cph-logobar-word-mli { height: 33px; }
+}

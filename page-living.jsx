@@ -789,20 +789,6 @@ const LILogoBar = () => (
         <a className="cph-logobar-item" href="https://coherence.tv/" target="_blank" rel="noreferrer">
           <img className="cph-logobar-full" src="assets/co-creators/coherence-company.png" alt="The Coherence Company" />
         </a>
-        <a className="cph-logobar-item" href="https://geoship.is/" target="_blank" rel="noreferrer">
-          <img className="cph-logobar-mark" src="assets/co-creators/geoship-mark.svg" alt="" />
-          <img className="cph-logobar-word" src="assets/co-creators/geoship-wordmark.svg" alt="Geoship" />
-        </a>
-        <a className="cph-logobar-item cph-logobar-item-tight" href="https://www.modernancients.com/" target="_blank" rel="noreferrer">
-          <img className="cph-logobar-mark-ma" src="assets/co-creators/modern-ancients-mark.png" alt="" />
-          <img className="cph-logobar-word-ma" src="assets/co-creators/modern-ancients-wordmark.png" alt="Modern Ancients" />
-        </a>
-      </div>
-      <div className="cph-logobar-row li-logobar-row2">
-        <a className="cph-logobar-item li-logobar-alinea" href="https://alinea.institute" target="_blank" rel="noreferrer" aria-label="Alinea Institute">
-          <img className="li-alinea-mark" src="assets/co-creators/alinea-mark.png" alt="" />
-          <img className="li-alinea-word" src="assets/co-creators/alinea-word.png" alt="Alinea" />
-        </a>
         <a className="cph-logobar-item" href="https://themetalayer.org" target="_blank" rel="noreferrer">
           <img className="cph-logobar-mark-mli" src="assets/co-creators/metalayer-mark.png" alt="" />
           <img className="cph-logobar-word-mli" src="assets/co-creators/metalayer-wordmark.png" alt="Meta-Layer Initiative" />
