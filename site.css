@@ -3,7 +3,7 @@
    Imports the global tokens and adds the marketing-site rhythm:
    editorial hero scale, manifesto contrasts, framework cards,
    matrix diagram, nested circles, three-modes triad. */
-@import url('colors_and_type.css?v=311');
+@import url('colors_and_type.css?v=312');
 
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
@@ -3886,21 +3886,21 @@ html:has(.li-page), body:has(.li-page) { overflow-x: clip; }
 .li-page .cph-join-sec { display: flex; flex-wrap: wrap; gap: 12px; }
 
 /* ---------- triad: the rings keep re-tracing themselves while the figure is in view ----------
-   Every 12s each ring is drawn again in a brighter, glowing stroke, the same sweep as the
+   Every 9s each ring is drawn again in a brighter, glowing stroke, the same sweep as the
    first reveal (staggered the same way), then the glow fades back into the resting ring.
    Paused off screen (data-live) and absent under reduced motion. */
 .li-tri-c .glint {
   stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1;
   opacity: 0; filter: drop-shadow(0 0 7px currentColor); pointer-events: none;
-  animation: liTriTrace 12s infinite; animation-play-state: paused;
+  animation: liTriTrace 9s infinite; animation-play-state: paused;
 }
 .li-tri.cph-in[data-live] .li-tri-c .glint { animation-play-state: running; }
 .li-tri-c.dim .glint { visibility: hidden; }
 @keyframes liTriTrace {
   0%   { stroke-dashoffset: 1; opacity: 1; animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1); }
-  20%  { stroke-dashoffset: 0; opacity: 1; animation-timing-function: ease-in-out; }
-  28%  { stroke-dashoffset: 0; opacity: 1; animation-timing-function: ease-in-out; }
-  44%  { stroke-dashoffset: 0; opacity: 0; }
+  27%  { stroke-dashoffset: 0; opacity: 1; animation-timing-function: ease-in-out; }
+  36%  { stroke-dashoffset: 0; opacity: 1; animation-timing-function: ease-in-out; }
+  56%  { stroke-dashoffset: 0; opacity: 0; }
   100% { stroke-dashoffset: 0; opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .li-tri-c .glint { display: none; } }
