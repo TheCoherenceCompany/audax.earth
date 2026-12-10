@@ -3,7 +3,7 @@
    Imports the global tokens and adds the marketing-site rhythm:
    editorial hero scale, manifesto contrasts, framework cards,
    matrix diagram, nested circles, three-modes triad. */
-@import url('colors_and_type.css?v=294');
+@import url('colors_and_type.css?v=297');
 
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
@@ -2096,10 +2096,13 @@ h2.display { font-size: clamp(40px, 4.5vw, 64px); }
   display: none; position: fixed; top: 0; right: 0; bottom: 0; z-index: 64;
   width: min(320px, 82vw); background: var(--surface-parchment);
   box-shadow: -10px 0 32px rgba(14,36,25,0.22);
-  transform: translateX(100%); transition: transform 0.3s cubic-bezier(.2,.8,.2,1);
+  transform: translateX(100%); transition: transform 0.3s cubic-bezier(.2,.8,.2,1), visibility 0s 0.3s;
   flex-direction: column;
+  /* closed, it sits just off-screen: hidden so its shadow does not shade the right edge of the page
+     and its links stay out of the tab order */
+  visibility: hidden;
 }
-.cph-sp-drawer.open { transform: translateX(0); }
+.cph-sp-drawer.open { transform: translateX(0); visibility: visible; transition: transform 0.3s cubic-bezier(.2,.8,.2,1), visibility 0s; }
 .cph-sp-drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 20px 20px 16px; border-bottom: 1px solid var(--border-2); }
 .cph-sp-drawer-head .kicker { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-500); }
 .cph-sp-drawer-close { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--border-1); background: var(--surface-white); color: var(--ink-700); cursor: pointer; font-size: 14px; }

@@ -3,6 +3,21 @@
    copies so the camp page stays exactly as it is. Every other Camp* / cph* helper is shared
    with page-camp.jsx and used as is. */
 
+/* Photographs further down the page only start downloading when they come within about two screens,
+   so the hero is not competing with three megabytes of pictures nobody has scrolled to yet. */
+const useLiNear = (ref, margin = '1600px') => {
+  const [near, setNear] = React.useState(false);
+  React.useEffect(() => {
+    const el = ref.current;
+    if (near || !el) return undefined;
+    if (!('IntersectionObserver' in window)) { setNear(true); return undefined; }
+    const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { setNear(true); io.disconnect(); } }, { rootMargin: margin + ' 0px' });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [near]);
+  return near;
+};
+
 /* A section title: the plain clause rises, the italic accent bleeds in
    out of focus and sharpens. Used on all six q-h1s and the closing h2,
    and deliberately never on the hero, which keeps the typewriter. */
@@ -22,6 +37,7 @@ const LICampInk = ({ as: Tag = 'h1', className = '', children, ...rest }) => {
 
 const LICampBand = ({ shot, kicker, label, rate = 0.16, tear, tearTop, tearGround, tearGroundTop, cta, featured }) => {
   const band = React.useRef(null);
+  const near = useLiNear(band);
   const art = React.useRef(null);
 
   React.useEffect(() => {
@@ -50,7 +66,7 @@ const LICampBand = ({ shot, kicker, label, rate = 0.16, tear, tearTop, tearGroun
 
   return (
     <div className={`cph-band${featured ? ' li-band-feature' : ''}`} ref={band}>
-      <div className="cph-band-art" ref={art} style={{ backgroundImage: `url(${CPH(shot)})` }}></div>
+      <div className="cph-band-art" ref={art} style={near ? { backgroundImage: `url(${CPH(shot)})` } : undefined}></div>
       <div className="cph-veil cph-band-veil"></div>
       {tearTop && <CampTear image={tearTop} edge="top" ground={tearGroundTop} flip />}
       {tear && <CampTear image={tear} edge="bottom" ground={tearGround} />}
@@ -93,6 +109,8 @@ const LICampDiptych = ({ items, label = 'Example', compact }) => {
      stays as the reduced-motion and no-JS fallback, which is why
      .cph-focus is only added when this driver is actually running. */
   const col = React.useRef(null);
+  const grid = React.useRef(null);
+  const near = useLiNear(grid);
   React.useEffect(() => {
     const els = steps.current.filter(Boolean);
     if (!els.length || cphReduced()) return undefined;
@@ -109,13 +127,13 @@ const LICampDiptych = ({ items, label = 'Example', compact }) => {
   }, [items]);
 
   return (
-    <div className="cph-dip-grid">
+    <div className="cph-dip-grid" ref={grid}>
       <div className="cph-dip-media">
         {items.map((m, n) => (
           <div
             key={m.n}
             className={`cph-shot${n === active ? ' on' : ''}`}
-            style={{ backgroundImage: `url(${CPH(m.shot)})` }}
+            style={near ? { backgroundImage: `url(${CPH(m.shot)})` } : undefined}
             role="img"
             aria-label={`${label} ${m.n} - ${m.title}`}
           />
@@ -370,6 +388,7 @@ const LICampPersonaSlider = ({ profiles }) => {
    `cta` ({ label, onClick }) replaces the default Camp Audax button. */
 const LICampJoinBand = ({ shot, children, note, tearTop, tearGroundTop, tear, tearGround, pos, size, cta, secondary }) => {
   const band = React.useRef(null);
+  const near = useLiNear(band);
   const art = React.useRef(null);
 
   React.useEffect(() => {
@@ -397,7 +416,7 @@ const LICampJoinBand = ({ shot, children, note, tearTop, tearGroundTop, tear, te
 
   return (
     <section className="cph-join" ref={band}>
-      {shot && <div className="cph-join-art" ref={art} style={{ backgroundImage: `url(${CPH(shot)})`, ...(pos ? { backgroundPosition: pos } : {}), ...(size ? { backgroundSize: size } : {}) }}></div>}
+      {shot && <div className="cph-join-art" ref={art} style={{ ...(near ? { backgroundImage: `url(${CPH(shot)})` } : {}), ...(pos ? { backgroundPosition: pos } : {}), ...(size ? { backgroundSize: size } : {}) }}></div>}
       <div className="cph-join-scrim"></div>
       {tearTop && <CampTear image={tearTop} edge="top" ground={tearGroundTop} flip />}
       {tear && <CampTear image={tear} edge="bottom" ground={tearGround} />}

@@ -1804,7 +1804,7 @@ const PageLiving = () => {
     id: "field",
     style: {
       ...anchor,
-      paddingBottom: 110,
+      paddingBottom: 24,
       paddingTop: 24
     }
   }, /*#__PURE__*/React.createElement("div", {
