@@ -17,7 +17,7 @@ const TRI_SETS = {
   n: { name: 'Biosphere', color: '#C7D27B', text: '#EEF0D2', at: [500, 94], gap: 38, step: 29.5,
        items: ['Regeneration', 'Resilience', 'Health of ecosystems', 'Interdependence', 'More-than-human life'] },
   h: { name: 'Human', color: '#E9A673', text: '#FBE6D3', at: [272, 508], gap: 38, step: 31,
-       items: ['Dignity', 'Agency', 'Flourishing', 'Equity', 'Meaning'] },
+       items: ['Dignity', 'Agency', 'Meaning', 'Equity', 'Flourishing'] },
   a: { name: 'AI', color: '#C8DBC9', text: '#E2EBDD', at: [728, 508], gap: 38, step: 31,
        items: ['Augmentation', 'Alignment', 'Governance', 'Transparency', 'Responsibility'] }
 };
@@ -154,7 +154,7 @@ const LISteps = ({ steps }) => (
    first map of how that work meets the properties. */
 const LI_PROMPT = `You are a thoughtful collaborator helping me find the questions that matter most about the relationship between the Biosphere, human beings and AI. These questions are where Living Intelligence begins: a shared north star that turns questions into Desirable Properties, conditions specific enough to build toward and to disagree about. Three sets orient the work:
 - Biosphere: regeneration, resilience, health of ecosystems, interdependence, more-than-human life
-- Human: dignity, agency, flourishing, equity, meaning
+- Human: dignity, agency, meaning, equity, flourishing
 - AI: augmentation, alignment, governance, transparency, responsibility
 Where the three meet, the aim is coevolution for a regenerative future.
 
