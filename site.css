@@ -3,7 +3,7 @@
    Imports the global tokens and adds the marketing-site rhythm:
    editorial hero scale, manifesto contrasts, framework cards,
    matrix diagram, nested circles, three-modes triad. */
-@import url('colors_and_type.css?v=299');
+@import url('colors_and_type.css?v=300');
 
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
@@ -3837,4 +3837,38 @@ html:has(.li-page), body:has(.li-page) { overflow-x: clip; }
 .li-hero .cph-tear-ramp {
   -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.08) 22%, rgba(0,0,0,0.3) 45%, rgba(0,0,0,0.65) 68%, rgba(0,0,0,0.9) 86%, #000 100%);
           mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.08) 22%, rgba(0,0,0,0.3) 45%, rgba(0,0,0,0.65) 68%, rgba(0,0,0,0.9) 86%, #000 100%);
+}
+
+/* Living Intelligence: link out to The Coherence Company under the map prose */
+.li-page .li-coh-btn { margin-top: 20px; }
+
+/* Living Intelligence footer: the hero's smoke again, rising out of the parchment above */
+.li-page .footer.li-footer {
+  position: relative; overflow: hidden; isolation: isolate;
+  background: #0F2A1C; border-top: none;
+  padding-top: clamp(150px, 20vw, 230px);
+}
+.li-footer .li-foot-stage { position: absolute; inset: 0; z-index: 0; }
+.li-footer .li-foot-veil {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    linear-gradient(180deg, var(--surface-parchment) 0%, rgba(251,250,243,0.9) 30px, rgba(251,250,243,0.55) 90px, rgba(251,250,243,0.18) 150px, rgba(251,250,243,0) 210px),
+    linear-gradient(180deg, rgba(8,18,12,0) 25%, rgba(8,18,12,0.38) 100%);
+}
+.li-footer .footer-inner, .li-footer .footer-bottom { position: relative; z-index: 2; }
+.li-footer .footer-brand-text { color: rgba(255,255,255,0.86); }
+.li-footer .footer-tagline { color: #fff; font-size: 24px; max-width: 340px; text-shadow: 0 1px 14px rgba(6,16,10,0.45); }
+.li-footer .footer-col h6 { color: rgba(225,238,228,0.72); }
+.li-footer .footer-col a { color: rgba(255,255,255,0.9); font-weight: 400; }
+.li-footer .footer-col a:hover { color: #E4EFC6; }
+.li-footer .footer-bottom { border-top-color: rgba(255,255,255,0.2); color: rgba(235,243,237,0.78); }
+.li-footer .li-mark-foot .li-mark { color: #fff; }
+@media (max-width: 640px) {
+  .li-page .footer.li-footer { padding-top: 140px; }
+}
+@media (max-width: 640px) {
+  /* this page has no bottom-sheet nav, so it does not need the room the rest of the site keeps for it */
+  body:has(.li-page) { padding-bottom: 0; }
+  .li-footer .footer-inner { gap: 36px; }
+  .li-page .footer.li-footer { padding-bottom: calc(32px + env(safe-area-inset-bottom)); }
 }

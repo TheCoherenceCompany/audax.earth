@@ -663,8 +663,20 @@ const LINav = () => {
   );
 };
 
-const LIFooter = ({ onJump }) => (
-  <footer className="footer">
+/* The footer closes on the same living smoke as the hero: it rises out of the parchment above,
+   so the page ends where it began. The canvas pauses whenever the footer is off-screen. */
+const LIFooter = ({ onJump }) => {
+  const ref = React.useRef(null);
+  const washRef = React.useRef(null);
+  const netRef = React.useRef(null);
+  useLivingCanvas(ref, washRef, netRef);
+  return (
+  <footer className="footer li-footer" ref={ref}>
+    <div className="li-stage li-foot-stage" aria-hidden="true">
+      <canvas className="lh-wash" ref={washRef}></canvas>
+      <canvas className="lh-net" ref={netRef}></canvas>
+    </div>
+    <div className="li-foot-veil" aria-hidden="true"></div>
     <div className="footer-inner">
       <div className="footer-brand">
         <span className="li-mark-foot"><LIMark size={38} /></span>
@@ -683,7 +695,8 @@ const LIFooter = ({ onJump }) => (
       <span>For the biosphere, for people and for the machines we are learning to live with.</span>
     </div>
   </footer>
-);
+  );
+};
 
 /* Nodes and ink instead of a photograph. Same orchestration as the Camp hero
    (headline types in, the clause writes itself, the meta line types), on top of
@@ -1131,6 +1144,10 @@ const PageLiving = () => {
               <p>Each organization shares what it can publicly: papers, websites, programs. A community AI reads it all into a graph database and answers questions such as which collaborations would serve the most properties and remain untried. A link is enough to add a new program and a notification follows when a member&rsquo;s site changes. An ecosystem-weaving agent grows out of this map.</p>
               <p>Agents take a seat at this table too. Each person may bring their own agent and the field needs norms for how agents relate to their people, to one another and to the living world.</p>
             </div>
+            <a className="btn btn-secondary li-coh-btn" href="https://coherence.tv/index.html" target="_blank" rel="noopener noreferrer">
+              <span>Visit The Coherence Company</span>
+              <i data-lucide="arrow-up-right"></i>
+            </a>
           </div>
         </CampAside>
 

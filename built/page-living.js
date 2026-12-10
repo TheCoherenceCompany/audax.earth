@@ -1162,34 +1162,56 @@ const LINav = () => {
     className: "nav-brand-text"
   }, "Living Intelligence")));
 };
+
+/* The footer closes on the same living smoke as the hero: it rises out of the parchment above,
+   so the page ends where it began. The canvas pauses whenever the footer is off-screen. */
 const LIFooter = ({
   onJump
-}) => /*#__PURE__*/React.createElement("footer", {
-  className: "footer"
-}, /*#__PURE__*/React.createElement("div", {
-  className: "footer-inner"
-}, /*#__PURE__*/React.createElement("div", {
-  className: "footer-brand"
-}, /*#__PURE__*/React.createElement("span", {
-  className: "li-mark-foot"
-}, /*#__PURE__*/React.createElement(LIMark, {
-  size: 38
-})), /*#__PURE__*/React.createElement("div", {
-  className: "footer-brand-text"
-}, "Living Intelligence"), /*#__PURE__*/React.createElement("div", {
-  className: "footer-tagline"
-}, "Coevolution for a Regenerative Future")), /*#__PURE__*/React.createElement("div", {
-  className: "footer-col"
-}, /*#__PURE__*/React.createElement("h6", null, "On this page"), LI_SECTIONS.map(s => /*#__PURE__*/React.createElement("a", {
-  key: s.id,
-  href: `#${s.id}`,
-  onClick: e => {
-    e.preventDefault();
-    onJump(s.id);
-  }
-}, s.label)))), /*#__PURE__*/React.createElement("div", {
-  className: "footer-bottom"
-}, /*#__PURE__*/React.createElement("span", null, "\xA9 2026 \xB7 A narrative grown from The Coherence Company, open to any organization building toward it."), /*#__PURE__*/React.createElement("span", null, "For the biosphere, for people and for the machines we are learning to live with.")));
+}) => {
+  const ref = React.useRef(null);
+  const washRef = React.useRef(null);
+  const netRef = React.useRef(null);
+  useLivingCanvas(ref, washRef, netRef);
+  return /*#__PURE__*/React.createElement("footer", {
+    className: "footer li-footer",
+    ref: ref
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "li-stage li-foot-stage",
+    "aria-hidden": "true"
+  }, /*#__PURE__*/React.createElement("canvas", {
+    className: "lh-wash",
+    ref: washRef
+  }), /*#__PURE__*/React.createElement("canvas", {
+    className: "lh-net",
+    ref: netRef
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "li-foot-veil",
+    "aria-hidden": "true"
+  }), /*#__PURE__*/React.createElement("div", {
+    className: "footer-inner"
+  }, /*#__PURE__*/React.createElement("div", {
+    className: "footer-brand"
+  }, /*#__PURE__*/React.createElement("span", {
+    className: "li-mark-foot"
+  }, /*#__PURE__*/React.createElement(LIMark, {
+    size: 38
+  })), /*#__PURE__*/React.createElement("div", {
+    className: "footer-brand-text"
+  }, "Living Intelligence"), /*#__PURE__*/React.createElement("div", {
+    className: "footer-tagline"
+  }, "Coevolution for a Regenerative Future")), /*#__PURE__*/React.createElement("div", {
+    className: "footer-col"
+  }, /*#__PURE__*/React.createElement("h6", null, "On this page"), LI_SECTIONS.map(s => /*#__PURE__*/React.createElement("a", {
+    key: s.id,
+    href: `#${s.id}`,
+    onClick: e => {
+      e.preventDefault();
+      onJump(s.id);
+    }
+  }, s.label)))), /*#__PURE__*/React.createElement("div", {
+    className: "footer-bottom"
+  }, /*#__PURE__*/React.createElement("span", null, "\xA9 2026 \xB7 A narrative grown from The Coherence Company, open to any organization building toward it."), /*#__PURE__*/React.createElement("span", null, "For the biosphere, for people and for the machines we are learning to live with.")));
+};
 
 /* Nodes and ink instead of a photograph. Same orchestration as the Camp hero
    (headline types in, the clause writes itself, the meta line types), on top of
@@ -1874,7 +1896,14 @@ const PageLiving = () => {
     bottom: 8
   }, "A map that keeps itself current"), /*#__PURE__*/React.createElement("div", {
     className: "q-body"
-  }, /*#__PURE__*/React.createElement("p", null, "Each organization shares what it can publicly: papers, websites, programs. A community AI reads it all into a graph database and answers questions such as which collaborations would serve the most properties and remain untried. A link is enough to add a new program and a notification follows when a member\u2019s site changes. An ecosystem-weaving agent grows out of this map."), /*#__PURE__*/React.createElement("p", null, "Agents take a seat at this table too. Each person may bring their own agent and the field needs norms for how agents relate to their people, to one another and to the living world.")))), /*#__PURE__*/React.createElement(CampQuote, null, "The North Star names the destination. ", /*#__PURE__*/React.createElement("em", null, "The map reveals the travelers.")))), /*#__PURE__*/React.createElement(LICampJoinBand, {
+  }, /*#__PURE__*/React.createElement("p", null, "Each organization shares what it can publicly: papers, websites, programs. A community AI reads it all into a graph database and answers questions such as which collaborations would serve the most properties and remain untried. A link is enough to add a new program and a notification follows when a member\u2019s site changes. An ecosystem-weaving agent grows out of this map."), /*#__PURE__*/React.createElement("p", null, "Agents take a seat at this table too. Each person may bring their own agent and the field needs norms for how agents relate to their people, to one another and to the living world.")), /*#__PURE__*/React.createElement("a", {
+    className: "btn btn-secondary li-coh-btn",
+    href: "https://coherence.tv/index.html",
+    target: "_blank",
+    rel: "noopener noreferrer"
+  }, /*#__PURE__*/React.createElement("span", null, "Visit The Coherence Company"), /*#__PURE__*/React.createElement("i", {
+    "data-lucide": "arrow-up-right"
+  })))), /*#__PURE__*/React.createElement(CampQuote, null, "The North Star names the destination. ", /*#__PURE__*/React.createElement("em", null, "The map reveals the travelers.")))), /*#__PURE__*/React.createElement(LICampJoinBand, {
     shot: "trail",
     pos: "center 50%",
     cta: {
