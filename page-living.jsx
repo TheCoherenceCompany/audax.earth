@@ -679,7 +679,7 @@ const LIFooter = ({ onJump }) => (
       </div>
     </div>
     <div className="footer-bottom">
-      <span>© 2026 · A narrative grown from Camp Audax, open to any organization building toward it.</span>
+      <span>© 2026 · A narrative grown from The Coherence Company, open to any organization building toward it.</span>
       <span>For the biosphere, for people and for the machines we are learning to live with.</span>
     </div>
   </footer>

@@ -1189,7 +1189,7 @@ const LIFooter = ({
   }
 }, s.label)))), /*#__PURE__*/React.createElement("div", {
   className: "footer-bottom"
-}, /*#__PURE__*/React.createElement("span", null, "\xA9 2026 \xB7 A narrative grown from Camp Audax, open to any organization building toward it."), /*#__PURE__*/React.createElement("span", null, "For the biosphere, for people and for the machines we are learning to live with.")));
+}, /*#__PURE__*/React.createElement("span", null, "\xA9 2026 \xB7 A narrative grown from The Coherence Company, open to any organization building toward it."), /*#__PURE__*/React.createElement("span", null, "For the biosphere, for people and for the machines we are learning to live with.")));
 
 /* Nodes and ink instead of a photograph. Same orchestration as the Camp hero
    (headline types in, the clause writes itself, the meta line types), on top of
