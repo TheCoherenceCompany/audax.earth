@@ -3,7 +3,7 @@
    Imports the global tokens and adds the marketing-site rhythm:
    editorial hero scale, manifesto contrasts, framework cards,
    matrix diagram, nested circles, three-modes triad. */
-@import url('colors_and_type.css?v=298');
+@import url('colors_and_type.css?v=309');
 
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
@@ -3240,8 +3240,9 @@ h2.display { font-size: clamp(40px, 4.5vw, 64px); }
 .li-stage .lh-net { mix-blend-mode: difference; pointer-events: none; }
 .li-hero .li-veil {
   background:
-    linear-gradient(90deg, rgba(8,18,12,0.50) 0%, rgba(8,18,12,0.26) 52%, rgba(8,18,12,0) 100%),
-    linear-gradient(180deg, rgba(8,18,12,0.30) 0%, rgba(14,36,25,0.10) 45%, rgba(14,36,25,0.50) 100%);
+    /* tinted in the page's forest ground (#0F2A1C, the triad section) rather than near-black, so it deepens the smoke without greying it */
+    linear-gradient(90deg, rgba(15,42,28,0.40) 0%, rgba(15,42,28,0.20) 52%, rgba(15,42,28,0.08) 100%),
+    linear-gradient(180deg, rgba(15,42,28,0.20) 0%, rgba(15,42,28,0.06) 45%, rgba(15,42,28,0.36) 100%);
 }
 
 /* ---------- the mark ---------- */
@@ -3420,6 +3421,9 @@ html:has(.li-page), body:has(.li-page) { overflow-x: clip; }
   border: 1px solid var(--forest-200); color: var(--forest-700); background: var(--forest-050);
 }
 .li-step.people { border-color: var(--forest-200); }
+/* one sage tray (the triad's AI tone) holds all seven steps as light cards */
+.li-page .li-steps { background: #EAF1EA; border: 1px solid #CFE0D1; border-radius: 22px; padding: clamp(12px, 1.8vw, 22px); gap: 10px; }
+.li-page .li-step { background: var(--surface-white); border-color: #DCE7DD; }
 .li-step.people .who { background: var(--forest-700); border-color: var(--forest-700); color: #fff; }
 @media (max-width: 720px) {
   .li-step { grid-template-columns: 1fr; gap: 10px; padding: 20px; }
@@ -3661,14 +3665,14 @@ html:has(.li-page), body:has(.li-page) { overflow-x: clip; }
 .li-quote-pair { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(20px, 3vw, 36px); align-items: stretch; }
 .li-quote-pair figure { margin: 0; padding: clamp(28px, 3.4vw, 46px); border-radius: 18px; position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 28px; overflow: hidden; }
 .li-quote-pair figure::before { content: '“'; position: absolute; right: 22px; top: -18px; font-family: var(--font-display); font-size: 150px; line-height: 1; opacity: 0.14; pointer-events: none; }
-.li-quote-pair blockquote { margin: 0; font-family: var(--font-display); font-style: italic; font-weight: 400;
+.li-quote-pair blockquote { margin: 0; font-family: var(--font-display); font-style: normal; font-weight: 400;
   font-size: clamp(21px, 2.1vw, 30px); line-height: 1.28; letter-spacing: -0.016em; text-wrap: balance; position: relative; }
 .li-quote-pair figcaption { font-family: var(--font-sans); font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; position: relative; }
 /* the modern version: deep forest, the stronger card */
-.li-quote-now { background: linear-gradient(160deg, var(--forest-800) 0%, var(--forest-900) 100%); color: #F2F5E4; box-shadow: 0 18px 40px -22px rgba(14, 36, 25, 0.55); }
-.li-quote-now blockquote { color: #F4F7E8; }
-.li-quote-now figcaption { color: var(--lichen-400); }
-.li-quote-now::before { color: var(--lichen-400); }
+.li-quote-now { background: #EAF1EA; border: 1px solid #CFE0D1; color: var(--forest-800); }
+.li-quote-now blockquote { color: var(--forest-800); }
+.li-quote-now figcaption { color: var(--forest-700); }
+.li-quote-now::before { color: #B9D0BC; }
 /* the familiar line: lichen, lighter and quieter */
 .li-quote-then { background: var(--lichen-100); border: 1px solid var(--lichen-300); color: var(--forest-800); }
 .li-quote-then blockquote { color: var(--forest-800); }
@@ -3720,7 +3724,8 @@ html:has(.li-page), body:has(.li-page) { overflow-x: clip; }
 .li-page .li-quote-bare .pull-quote { border-bottom: 0; }
 
 /* Living Intelligence: a person to talk to, and when events return. Sits under the prompt in #join. */
-.li-page .li-reach { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--border-1); max-width: 760px; }
+.li-page .li-reach { max-width: 760px; }
+.li-page .li-try { margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--border-1); }
 .li-page .li-reach .btn { text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
 
 /* Living Intelligence: the hero fades out to parchment, so the co-creator bar below it
@@ -3755,13 +3760,8 @@ html:has(.li-page), body:has(.li-page) { overflow-x: clip; }
 .li-band-feature { height: 54vh; min-height: 360px; }
 
 /* Upcoming events: said once in the hero as a pill, and again, larger, at the foot of the page */
-.li-page .li-hero-events {
-  display: inline-block; margin: 22px 0 0; padding: 9px 18px;
-  font-family: var(--font-sans); font-size: 15px; font-weight: 500; letter-spacing: 0.01em; line-height: 1.3;
-  color: #fff; background: rgba(255,255,255,0.09);
-  border: 1px solid rgba(255,255,255,0.45); border-radius: 999px;
-  text-shadow: 0 1px 12px rgba(6,14,9,0.85);
-}
+/* the hero's button is the same see-through button the bands use further down */
+.li-page .li-hero-events { margin-top: 24px; }
 .li-page .li-reach-events {
   font-family: var(--font-display); font-weight: 400; color: var(--forest-700);
   font-size: clamp(28px, 3.4vw, 42px); line-height: 1.12; letter-spacing: -0.02em;
@@ -3838,3 +3838,49 @@ html:has(.li-page), body:has(.li-page) { overflow-x: clip; }
   -webkit-mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.08) 22%, rgba(0,0,0,0.3) 45%, rgba(0,0,0,0.65) 68%, rgba(0,0,0,0.9) 86%, #000 100%);
           mask-image: linear-gradient(180deg, transparent 0%, rgba(0,0,0,0.08) 22%, rgba(0,0,0,0.3) 45%, rgba(0,0,0,0.65) 68%, rgba(0,0,0,0.9) 86%, #000 100%);
 }
+
+/* Living Intelligence: link out to The Coherence Company under the map prose */
+.li-page .li-coh-btn { margin-top: 20px; }
+
+/* Living Intelligence footer: the hero's smoke again, rising out of the parchment above */
+.li-page .footer.li-footer {
+  position: relative; overflow: hidden; isolation: isolate;
+  background: #0F2A1C; border-top: none;
+  padding-top: clamp(150px, 20vw, 230px);
+}
+.li-footer .li-foot-stage { position: absolute; inset: 0; z-index: 0; }
+.li-footer .li-foot-veil {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    linear-gradient(180deg, var(--surface-parchment) 0%, rgba(251,250,243,0.9) 30px, rgba(251,250,243,0.55) 90px, rgba(251,250,243,0.18) 150px, rgba(251,250,243,0) 210px),
+    linear-gradient(180deg, rgba(15,42,28,0) 12%, rgba(15,42,28,0.30) 34%, rgba(15,42,28,0.36) 60%, rgba(12,33,22,0.62) 100%);
+}
+.li-footer .footer-inner, .li-footer .footer-bottom { position: relative; z-index: 2; }
+.li-footer .footer-brand-text { color: rgba(255,255,255,0.86); }
+.li-footer .footer-tagline { color: #fff; font-size: 24px; max-width: 340px; text-shadow: 0 1px 14px rgba(6,16,10,0.45); }
+.li-footer .footer-col h6 { color: rgba(225,238,228,0.72); }
+.li-footer .footer-col a { color: rgba(255,255,255,0.9); font-weight: 400; }
+.li-footer .footer-col a:hover { color: #E4EFC6; }
+.li-footer .footer-bottom { border-top-color: rgba(255,255,255,0.2); color: rgba(235,243,237,0.78); }
+.li-footer .li-mark-foot .li-mark { color: #fff; }
+@media (max-width: 640px) {
+  .li-page .footer.li-footer { padding-top: 140px; }
+}
+@media (max-width: 640px) {
+  /* this page has no bottom-sheet nav, so it does not need the room the rest of the site keeps for it */
+  body:has(.li-page) { padding-bottom: 0; }
+  .li-footer .footer-inner { gap: 36px; }
+  .li-page .footer.li-footer { padding-bottom: calc(32px + env(safe-area-inset-bottom)); }
+}
+
+/* footer foot: the closing line and the credit each on their own line, clear of the section rail */
+.li-footer .footer-bottom.li-foot-bottom { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px; }
+.li-footer .li-foot-line { margin: 0; font-family: var(--font-display); font-size: 20px; line-height: 1.3; color: #fff; text-shadow: 0 1px 12px rgba(6,16,10,0.5); }
+.li-footer .li-foot-legal { margin: 0; font-size: 12.5px; color: rgba(235,243,237,0.82); text-shadow: 0 1px 8px rgba(6,16,10,0.5); }
+
+/* Host this in your community: under the North Star quote, and in the footer */
+.li-page .li-host-row { display: flex; justify-content: center; margin-top: 28px; }
+.li-page .li-host-row .btn { text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+.li-footer .li-foot-host { margin-top: 26px; display: inline-flex; }
+/* the mid-page band now carries two quiet buttons side by side */
+.li-page .cph-join-sec { display: flex; flex-wrap: wrap; gap: 12px; }

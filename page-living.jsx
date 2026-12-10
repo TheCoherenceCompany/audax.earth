@@ -663,13 +663,28 @@ const LINav = () => {
   );
 };
 
-const LIFooter = ({ onJump }) => (
-  <footer className="footer">
+/* The footer closes on the same living smoke as the hero: it rises out of the parchment above,
+   so the page ends where it began. The canvas pauses whenever the footer is off-screen. */
+const LIFooter = ({ onJump }) => {
+  const ref = React.useRef(null);
+  const washRef = React.useRef(null);
+  const netRef = React.useRef(null);
+  useLivingCanvas(ref, washRef, netRef);
+  return (
+  <footer className="footer li-footer" ref={ref}>
+    <div className="li-stage li-foot-stage" aria-hidden="true">
+      <canvas className="lh-wash" ref={washRef}></canvas>
+      <canvas className="lh-net" ref={netRef}></canvas>
+    </div>
+    <div className="li-foot-veil" aria-hidden="true"></div>
     <div className="footer-inner">
       <div className="footer-brand">
         <span className="li-mark-foot"><LIMark size={38} /></span>
         <div className="footer-brand-text">Living Intelligence</div>
         <div className="footer-tagline">Coevolution for a Regenerative Future</div>
+        <a className="btn cph-join-ghost li-foot-host" href="#living-intelligence/host" onClick={(e) => { e.preventDefault(); onJump('host'); }}>
+          <span>Host this in your community</span>
+        </a>
       </div>
       <div className="footer-col">
         <h6>On this page</h6>
@@ -678,12 +693,13 @@ const LIFooter = ({ onJump }) => (
         ))}
       </div>
     </div>
-    <div className="footer-bottom">
-      <span>© 2026 · A narrative grown from The Coherence Company, open to any organization building toward it.</span>
-      <span>For the biosphere, for people and for the machines we are learning to live with.</span>
+    <div className="footer-bottom li-foot-bottom">
+      <p className="li-foot-line">For the biosphere, for people and for the machines we are learning to live with.</p>
+      <p className="li-foot-legal">© 2026 · A narrative grown from The Coherence Company, open to any organization building toward it.</p>
     </div>
   </footer>
-);
+  );
+};
 
 /* Nodes and ink instead of a photograph. Same orchestration as the Camp hero
    (headline types in, the clause writes itself, the meta line types), on top of
@@ -844,7 +860,9 @@ const PageLiving = () => {
         <p className="cph-hero-meta">
           <span className="cph-date">Coevolution for a Regenerative Future</span>
         </p>
-        <p className="li-hero-events">Upcoming events will be announced in early 2027</p>
+        <a className="btn btn-lg cph-join-ghost li-hero-events" href="#living-intelligence/host" onClick={(e) => { e.preventDefault(); jump('host'); }}>
+          <span>Host this in your community</span>
+        </a>
       </div>
     </LIHero>
 
@@ -930,7 +948,7 @@ const PageLiving = () => {
     </section>
 
     {/* ─── 04 · THREE INTELLIGENCES ─────────────────────────────────────── */}
-    <section className="section" id="intelligences" style={{ ...anchor, paddingBottom: 0, paddingTop: 84 }}>
+    <section className="section" id="intelligences" style={{ ...anchor, paddingBottom: 72, paddingTop: 32 }}>
       <div className="container">
         <LICampInk className="q-h1">
           <span className="num">04 · Three intelligences</span>
@@ -940,7 +958,6 @@ const PageLiving = () => {
           <p>Each of these three shapes the other two and each is right about something the others miss. The list of properties comes from all three at once. Written by any one of them alone, it becomes a wish.</p>
         </div>
         <LICampPersonaSlider profiles={LI_TRIAD} />
-        <div className="li-oneline"><CampQuote>Each is right about many things. <em>Holding the whole takes all three.</em></CampQuote></div>
       </div>
     </section>
 
@@ -1038,7 +1055,7 @@ const PageLiving = () => {
           </div>
         </CampAside>
 
-        <div style={{ ...campNote, marginTop: 44 }}>
+        <div style={{ ...campNote, marginTop: 24 }}>
           <h6 style={campNoteH6}>Read the method in full</h6>
           <p style={{ fontSize: 15, fontWeight: 300, lineHeight: 1.6, color: 'var(--forest-900)', margin: '0 0 14px' }}>
             The Desirable Properties approach comes from Daveed Benjamin&rsquo;s work through a Meta-Layer lens. His two recommendations set out the method we are extending: a North Star Analysis over four to six weeks and an exploration of the words we start from.
@@ -1057,11 +1074,13 @@ const PageLiving = () => {
     </section>
 
     <LICampJoinBand shot="carpet" pos="center 28%"
-      cta={{ label: 'Try it with your own AI', onClick: () => jump('join') }}
-      secondary={{ label: 'Reach out to us on Telegram', href: LI_CONTACT_URL }}
+      cta={{ label: 'Try it with your own AI', onClick: () => jump('try') }}
+      secondary={[
+        { label: 'Host this in your community', href: '#living-intelligence/host', onClick: () => jump('host') },
+      ]}
       tearTop={ART.wave} tearGroundTop="var(--surface-parchment)"
       tear={ART.crest} tearGround="var(--surface-parchment)">
-      Every future starts as a conversation. <em>Join ours.</em>
+      Every future starts as a conversation. <em>Join this one.</em>
     </LICampJoinBand>
 
     {/* ─── 08 · FROM PROPERTY TO BUILD ──────────────────────────────────── */}
@@ -1132,6 +1151,10 @@ const PageLiving = () => {
               <p>Each organization shares what it can publicly: papers, websites, programs. A community AI reads it all into a graph database and answers questions such as which collaborations would serve the most properties and remain untried. A link is enough to add a new program and a notification follows when a member&rsquo;s site changes. An ecosystem-weaving agent grows out of this map.</p>
               <p>Agents take a seat at this table too. Each person may bring their own agent and the field needs norms for how agents relate to their people, to one another and to the living world.</p>
             </div>
+            <a className="btn btn-secondary li-coh-btn" href="https://coherence.tv/index.html" target="_blank" rel="noopener noreferrer">
+              <span>Build an Agentic Ecosystem</span>
+              <i data-lucide="arrow-up-right"></i>
+            </a>
           </div>
         </CampAside>
 
@@ -1141,7 +1164,8 @@ const PageLiving = () => {
 
     {/* ─── JOIN ─────────────────────────────────────────────────────────── */}
     <LICampJoinBand shot="trail" pos="center 50%"
-      cta={{ label: 'Join Us', onClick: () => jump('join') }}
+      cta={{ label: 'Try it with your own AI', onClick: () => jump('try') }}
+      secondary={{ label: 'Host this in your community', href: '#living-intelligence/host', onClick: () => jump('host') }}
       tearTop={ART.wave} tearGroundTop="var(--surface-parchment)"
       tear={ART.crest} tearGround="var(--surface-parchment)">
       Coevolve <em>with us.</em>
@@ -1149,21 +1173,23 @@ const PageLiving = () => {
 
     <section className="section-tight" id="join" style={{ ...anchor }}>
       <div className="container">
-        <CampKicker bottom={8}>Try it with your own AI</CampKicker>
-        <div className="q-body" style={{ maxWidth: 760, marginBottom: 24 }}>
-          <p>The quickest way in is through questions. Open the project or space in your AI where information about your work already lives, so the assistant already knows your context. Copy the prompt, paste it in there and see which questions come to the surface. Keep the ones that ring true for you and bring them to us. Living Intelligence begins with them.</p>
-        </div>
-        <LIPrompt />
-        <div className="li-reach">
+        <div className="li-reach" id="host" style={{ scrollMarginTop: 96 }}>
           <p className="li-reach-events">Upcoming events will be announced in 2027.</p>
           <CampKicker top={36} bottom={8}>Bring it to your community</CampKicker>
           <div className="q-body" style={{ maxWidth: 760, marginBottom: 24 }}>
-            <p>If you would like us to host this workshop with your organization, network or community, we would love to hear from you. Tell us who gathers, what you are working on and what you hope to explore together, and we will take it from there.</p>
+            <p>If you would like us to host this workshop with your organization, network or community, we would love to hear from you. Tell us who gathers, what you are working on and what you hope to explore together, and let&rsquo;s create something beautiful together.</p>
           </div>
           <a className="btn btn-secondary" href={LI_CONTACT_URL} target="_blank" rel="noopener noreferrer">
-            <span>Reach out to us on Telegram</span>
+            <span>Message us on Telegram</span>
             <i data-lucide="arrow-up-right"></i>
           </a>
+        </div>
+        <div className="li-try" id="try" style={{ scrollMarginTop: 96 }}>
+          <CampKicker bottom={8}>Try it with your own AI</CampKicker>
+          <div className="q-body" style={{ maxWidth: 760, marginBottom: 24 }}>
+            <p>The quickest way in is through questions. Open the project or space in your AI where information about your work already lives, so the assistant already knows your context. Copy the prompt, paste it in there and see which questions come to the surface. Keep the ones that ring true for you and bring them to us. Living Intelligence begins with them.</p>
+          </div>
+          <LIPrompt />
         </div>
       </div>
     </section>
