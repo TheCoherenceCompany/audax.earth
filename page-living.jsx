@@ -682,6 +682,9 @@ const LIFooter = ({ onJump }) => {
         <span className="li-mark-foot"><LIMark size={38} /></span>
         <div className="footer-brand-text">Living Intelligence</div>
         <div className="footer-tagline">Coevolution for a Regenerative Future</div>
+        <a className="btn cph-join-ghost li-foot-host" href="#living-intelligence/host" onClick={(e) => { e.preventDefault(); onJump('host'); }}>
+          <span>Host this in your community</span>
+        </a>
       </div>
       <div className="footer-col">
         <h6>On this page</h6>
@@ -1072,10 +1075,13 @@ const PageLiving = () => {
 
     <LICampJoinBand shot="carpet" pos="center 28%"
       cta={{ label: 'Try it with your own AI', onClick: () => jump('try') }}
-      secondary={{ label: 'Reach out to us on Telegram', href: LI_CONTACT_URL }}
+      secondary={[
+        { label: 'Host this in your community', href: '#living-intelligence/host', onClick: () => jump('host') },
+        { label: 'Reach out to us on Telegram', href: LI_CONTACT_URL },
+      ]}
       tearTop={ART.wave} tearGroundTop="var(--surface-parchment)"
       tear={ART.crest} tearGround="var(--surface-parchment)">
-      Every future starts as a conversation. <em>Join ours.</em>
+      Every future starts as a conversation. <em>Join this one.</em>
     </LICampJoinBand>
 
     {/* ─── 08 · FROM PROPERTY TO BUILD ──────────────────────────────────── */}
@@ -1147,13 +1153,18 @@ const PageLiving = () => {
               <p>Agents take a seat at this table too. Each person may bring their own agent and the field needs norms for how agents relate to their people, to one another and to the living world.</p>
             </div>
             <a className="btn btn-secondary li-coh-btn" href="https://coherence.tv/index.html" target="_blank" rel="noopener noreferrer">
-              <span>Explore an Agentic Ecosystem</span>
+              <span>Build an Agentic Ecosystem</span>
               <i data-lucide="arrow-up-right"></i>
             </a>
           </div>
         </CampAside>
 
         <CampQuote>The North Star names the destination. <em>The map reveals the travelers.</em></CampQuote>
+        <div className="li-host-row">
+          <a className="btn btn-secondary" href="#living-intelligence/host" onClick={(e) => { e.preventDefault(); jump('host'); }}>
+            <span>Host this in your community</span>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -1172,7 +1183,7 @@ const PageLiving = () => {
           <p className="li-reach-events">Upcoming events will be announced in 2027.</p>
           <CampKicker top={36} bottom={8}>Bring it to your community</CampKicker>
           <div className="q-body" style={{ maxWidth: 760, marginBottom: 24 }}>
-            <p>If you would like us to host this workshop with your organization, network or community, we would love to hear from you. Tell us who gathers, what you are working on and what you hope to explore together, and we will take it from there.</p>
+            <p>If you would like us to host this workshop with your organization, network or community, we would love to hear from you. Tell us who gathers, what you are working on and what you hope to explore together, and let&rsquo;s create something beautiful together.</p>
           </div>
           <a className="btn btn-secondary" href={LI_CONTACT_URL} target="_blank" rel="noopener noreferrer">
             <span>Reach out to us on Telegram</span>

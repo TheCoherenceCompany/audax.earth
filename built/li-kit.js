@@ -345,6 +345,13 @@ const LICampPersonaSlider = ({
     setAutoplay(false);
   };
   const p = profiles[active];
+  /* each card takes a pale tint of its own circle in the triad: lichen for the Biosphere, peach for people, sage for AI */
+  const LI_TONES = {
+    Biosphere: ['#F2F4DC', '#DCE2B0'],
+    Human: ['#FBEEE3', '#EFD4BE'],
+    AI: ['#EAF1EA', '#CFE0D1']
+  };
+  const tone = LI_TONES[p.name] || ['#F2F3E1', '#DCE0BC'];
   return /*#__PURE__*/React.createElement("div", null, /*#__PURE__*/React.createElement("div", {
     style: {
       display: 'flex',
@@ -441,9 +448,9 @@ const LICampPersonaSlider = ({
     }
   }))), /*#__PURE__*/React.createElement("div", {
     style: {
-      /* a soft lichen tone: a second, warmer green beside the forest smoke, picked up from the hero's lichen italic */
-      background: '#F2F3E1',
-      border: '1px solid #DCE0BC',
+      background: tone[0],
+      border: `1px solid ${tone[1]}`,
+      transition: 'background-color 420ms ease, border-color 420ms ease',
       borderRadius: 20,
       padding: 'clamp(28px, 3.5vw, 44px)'
     }
@@ -638,21 +645,23 @@ const LICampJoinBand = ({
     onClick: cta ? cta.onClick : () => window.open(LI_JOIN_URL, '_blank')
   }, cta ? cta.label : LI_CTA), secondary && /*#__PURE__*/React.createElement("div", {
     className: "cph-join-sec"
-  }, secondary.onClick ? /*#__PURE__*/React.createElement("a", {
+  }, (Array.isArray(secondary) ? secondary : [secondary]).map(s => s.onClick ? /*#__PURE__*/React.createElement("a", {
+    key: s.label,
     className: "btn btn-lg cph-join-ghost",
-    href: secondary.href || '#',
+    href: s.href || '#',
     onClick: e => {
       e.preventDefault();
-      secondary.onClick();
+      s.onClick();
     }
-  }, /*#__PURE__*/React.createElement("span", null, secondary.label)) : /*#__PURE__*/React.createElement("a", {
+  }, /*#__PURE__*/React.createElement("span", null, s.label)) : /*#__PURE__*/React.createElement("a", {
+    key: s.label,
     className: "btn btn-lg cph-join-ghost",
-    href: secondary.href,
+    href: s.href,
     target: "_blank",
     rel: "noopener noreferrer"
-  }, /*#__PURE__*/React.createElement("span", null, secondary.label), /*#__PURE__*/React.createElement("i", {
+  }, /*#__PURE__*/React.createElement("span", null, s.label), /*#__PURE__*/React.createElement("i", {
     "data-lucide": "arrow-up-right"
-  }))), note && /*#__PURE__*/React.createElement("p", {
+  })))), note && /*#__PURE__*/React.createElement("p", {
     className: "cph-join-note"
   }, note)));
 };

@@ -285,6 +285,9 @@ const LICampPersonaSlider = ({ profiles }) => {
 
   const goTo = (i) => { setActive(i); setAutoplay(false); };
   const p = profiles[active];
+  /* each card takes a pale tint of its own circle in the triad: lichen for the Biosphere, peach for people, sage for AI */
+  const LI_TONES = { Biosphere: ['#F2F4DC', '#DCE2B0'], Human: ['#FBEEE3', '#EFD4BE'], AI: ['#EAF1EA', '#CFE0D1'] };
+  const tone = LI_TONES[p.name] || ['#F2F3E1', '#DCE0BC'];
 
   return (
     <div>
@@ -341,8 +344,7 @@ const LICampPersonaSlider = ({ profiles }) => {
       </div>
 
       <div style={{
-        /* a soft lichen tone: a second, warmer green beside the forest smoke, picked up from the hero's lichen italic */
-        background: '#F2F3E1', border: '1px solid #DCE0BC',
+        background: tone[0], border: `1px solid ${tone[1]}`, transition: 'background-color 420ms ease, border-color 420ms ease',
         borderRadius: 20, padding: 'clamp(28px, 3.5vw, 44px)'
       }}>
         <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, fontWeight: 500, letterSpacing: '0.2em', textTransform: 'uppercase', color: 'var(--forest-700)', marginBottom: 10 }}>
@@ -428,15 +430,15 @@ const LICampJoinBand = ({ shot, children, note, tearTop, tearGroundTop, tear, te
         </Button>
         {secondary && (
           <div className="cph-join-sec">
-            {secondary.onClick ? (
-              <a className="btn btn-lg cph-join-ghost" href={secondary.href || '#'} onClick={(e) => { e.preventDefault(); secondary.onClick(); }}>
-                <span>{secondary.label}</span>
+            {(Array.isArray(secondary) ? secondary : [secondary]).map((s) => s.onClick ? (
+              <a key={s.label} className="btn btn-lg cph-join-ghost" href={s.href || '#'} onClick={(e) => { e.preventDefault(); s.onClick(); }}>
+                <span>{s.label}</span>
               </a>
             ) : (
-              <a className="btn btn-lg cph-join-ghost" href={secondary.href} target="_blank" rel="noopener noreferrer">
-                <span>{secondary.label}</span><i data-lucide="arrow-up-right"></i>
+              <a key={s.label} className="btn btn-lg cph-join-ghost" href={s.href} target="_blank" rel="noopener noreferrer">
+                <span>{s.label}</span><i data-lucide="arrow-up-right"></i>
               </a>
-            )}
+            ))}
           </div>
         )}
         {note && <p className="cph-join-note">{note}</p>}

@@ -3,7 +3,7 @@
    Imports the global tokens and adds the marketing-site rhythm:
    editorial hero scale, manifesto contrasts, framework cards,
    matrix diagram, nested circles, three-modes triad. */
-@import url('colors_and_type.css?v=303');
+@import url('colors_and_type.css?v=304');
 
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
@@ -3421,6 +3421,9 @@ html:has(.li-page), body:has(.li-page) { overflow-x: clip; }
   border: 1px solid var(--forest-200); color: var(--forest-700); background: var(--forest-050);
 }
 .li-step.people { border-color: var(--forest-200); }
+/* the steps take the triad's tones: people steps the Human peach, AI steps the AI sage */
+.li-page .li-step.people { background: #FBF1E7; border-color: #EFD6C1; }
+.li-page .li-step.ai { background: #EEF4EE; border-color: #D3E3D5; }
 .li-step.people .who { background: var(--forest-700); border-color: var(--forest-700); color: #fff; }
 @media (max-width: 720px) {
   .li-step { grid-template-columns: 1fr; gap: 10px; padding: 20px; }
@@ -3874,3 +3877,10 @@ html:has(.li-page), body:has(.li-page) { overflow-x: clip; }
 .li-footer .footer-bottom.li-foot-bottom { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 10px; }
 .li-footer .li-foot-line { margin: 0; font-family: var(--font-display); font-size: 20px; line-height: 1.3; color: #fff; text-shadow: 0 1px 12px rgba(6,16,10,0.5); }
 .li-footer .li-foot-legal { margin: 0; font-size: 12.5px; color: rgba(235,243,237,0.82); text-shadow: 0 1px 8px rgba(6,16,10,0.5); }
+
+/* Host this in your community: under the North Star quote, and in the footer */
+.li-page .li-host-row { display: flex; justify-content: center; margin-top: 28px; }
+.li-page .li-host-row .btn { text-decoration: none; display: inline-flex; align-items: center; gap: 8px; }
+.li-footer .li-foot-host { margin-top: 26px; display: inline-flex; }
+/* the mid-page band now carries two quiet buttons side by side */
+.li-page .cph-join-sec { display: flex; flex-wrap: wrap; gap: 12px; }

@@ -1199,7 +1199,14 @@ const LIFooter = ({
     className: "footer-brand-text"
   }, "Living Intelligence"), /*#__PURE__*/React.createElement("div", {
     className: "footer-tagline"
-  }, "Coevolution for a Regenerative Future")), /*#__PURE__*/React.createElement("div", {
+  }, "Coevolution for a Regenerative Future"), /*#__PURE__*/React.createElement("a", {
+    className: "btn cph-join-ghost li-foot-host",
+    href: "#living-intelligence/host",
+    onClick: e => {
+      e.preventDefault();
+      onJump('host');
+    }
+  }, /*#__PURE__*/React.createElement("span", null, "Host this in your community"))), /*#__PURE__*/React.createElement("div", {
     className: "footer-col"
   }, /*#__PURE__*/React.createElement("h6", null, "On this page"), LI_SECTIONS.map(s => /*#__PURE__*/React.createElement("a", {
     key: s.id,
@@ -1790,15 +1797,19 @@ const PageLiving = () => {
       label: 'Try it with your own AI',
       onClick: () => jump('try')
     },
-    secondary: {
+    secondary: [{
+      label: 'Host this in your community',
+      href: '#living-intelligence/host',
+      onClick: () => jump('host')
+    }, {
       label: 'Reach out to us on Telegram',
       href: LI_CONTACT_URL
-    },
+    }],
     tearTop: ART.wave,
     tearGroundTop: "var(--surface-parchment)",
     tear: ART.crest,
     tearGround: "var(--surface-parchment)"
-  }, "Every future starts as a conversation. ", /*#__PURE__*/React.createElement("em", null, "Join ours.")), /*#__PURE__*/React.createElement("section", {
+  }, "Every future starts as a conversation. ", /*#__PURE__*/React.createElement("em", null, "Join this one.")), /*#__PURE__*/React.createElement("section", {
     className: "section",
     id: "build",
     style: {
@@ -1910,9 +1921,18 @@ const PageLiving = () => {
     href: "https://coherence.tv/index.html",
     target: "_blank",
     rel: "noopener noreferrer"
-  }, /*#__PURE__*/React.createElement("span", null, "Explore an Agentic Ecosystem"), /*#__PURE__*/React.createElement("i", {
+  }, /*#__PURE__*/React.createElement("span", null, "Build an Agentic Ecosystem"), /*#__PURE__*/React.createElement("i", {
     "data-lucide": "arrow-up-right"
-  })))), /*#__PURE__*/React.createElement(CampQuote, null, "The North Star names the destination. ", /*#__PURE__*/React.createElement("em", null, "The map reveals the travelers.")))), /*#__PURE__*/React.createElement(LICampJoinBand, {
+  })))), /*#__PURE__*/React.createElement(CampQuote, null, "The North Star names the destination. ", /*#__PURE__*/React.createElement("em", null, "The map reveals the travelers.")), /*#__PURE__*/React.createElement("div", {
+    className: "li-host-row"
+  }, /*#__PURE__*/React.createElement("a", {
+    className: "btn btn-secondary",
+    href: "#living-intelligence/host",
+    onClick: e => {
+      e.preventDefault();
+      jump('host');
+    }
+  }, /*#__PURE__*/React.createElement("span", null, "Host this in your community"))))), /*#__PURE__*/React.createElement(LICampJoinBand, {
     shot: "trail",
     pos: "center 50%",
     cta: {
@@ -1953,7 +1973,7 @@ const PageLiving = () => {
       maxWidth: 760,
       marginBottom: 24
     }
-  }, /*#__PURE__*/React.createElement("p", null, "If you would like us to host this workshop with your organization, network or community, we would love to hear from you. Tell us who gathers, what you are working on and what you hope to explore together, and we will take it from there.")), /*#__PURE__*/React.createElement("a", {
+  }, /*#__PURE__*/React.createElement("p", null, "If you would like us to host this workshop with your organization, network or community, we would love to hear from you. Tell us who gathers, what you are working on and what you hope to explore together, and let\u2019s create something beautiful together.")), /*#__PURE__*/React.createElement("a", {
     className: "btn btn-secondary",
     href: LI_CONTACT_URL,
     target: "_blank",
