@@ -1040,19 +1040,6 @@ const PageLiving = () => {
           </div>
         </CampAside>
 
-        <div style={{ ...campNote, marginTop: 24 }}>
-          <h6 style={campNoteH6}>Read the method in full</h6>
-          <p style={{ fontSize: 15, fontWeight: 300, lineHeight: 1.6, color: 'var(--forest-900)', margin: '0 0 14px' }}>
-            The Desirable Properties approach comes from Daveed Benjamin&rsquo;s work through a Meta-Layer lens. His two recommendations set out the method we are extending: a North Star Analysis over four to six weeks and an exploration of the words we start from.
-          </p>
-          <p style={{ fontSize: 15, fontWeight: 300, lineHeight: 1.6, color: 'var(--forest-900)', margin: 0 }}>
-            <a href="https://prohumannatureai.com/r/north-star" target="_blank" rel="noreferrer" style={{ color: 'var(--forest-700)' }}>The North Star Analysis</a>
-            {' · '}
-            <a href="https://prohumannatureai.com/r/semantic" target="_blank" rel="noreferrer" style={{ color: 'var(--forest-700)' }}>Exploring the words</a>
-            {' · '}
-            <a href="https://prohumannatureai.com/deepi" target="_blank" rel="noreferrer" style={{ color: 'var(--forest-700)' }}>Talk with Deepi, the North Star guide</a>
-          </p>
-        </div>
 
         <CampQuote>A shared vision becomes a north star <em>when people steer by it.</em></CampQuote>
       </div>
@@ -1170,7 +1157,7 @@ const PageLiving = () => {
           </a>
         </div>
         <div className="li-try" id="try" style={{ scrollMarginTop: 96 }}>
-          <CampKicker bottom={8}>Try it with your own AI</CampKicker>
+          <h3 className="li-reach-events li-try-title">Try it with your own AI</h3>
           <div className="q-body" style={{ maxWidth: 760, marginBottom: 24 }}>
             <p>The quickest way in is through questions. Open the project or space in your AI where information about your work already lives, so the assistant already knows your context. Copy the prompt, paste it in there and see which questions come to the surface. Keep the ones that ring true for you and bring them to us. Living Intelligence begins with them.</p>
           </div>
