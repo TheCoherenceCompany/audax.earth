@@ -1,0 +1,32 @@
+---
+/* The layers stack for the Layers hero (from diagrams.jsx). Each diamond was a clickable
+   <g> calling onSelect(key), which scrolled to that layer's section; here it is a link to
+   the section's id. */
+interface Props { base?: string }
+const { base = '' } = Astro.props;
+const MONO = 'JetBrains Mono, monospace';
+const SERIF = 'Instrument Serif, serif';
+const cx = 360, cyBase = 540, hw = 200, hh = 44, step = 78;
+const layerNames = ['Individual', 'Team', 'Organization', 'Family', 'Ecosystem'];
+const layerKeys = ['individual', 'team', 'org', 'family', 'ecosystem'];
+const layerNumerals = ['I', 'II', 'III', 'IV', 'V'];
+const layerTints = ['#9CBFA3', '#AECFB5', '#C0D9C4', '#D4E7D7', '#E8F2E9'];
+---
+<div class="diagram-axes" style="max-width:700px;margin:48px auto">
+  <svg viewBox="0 0 720 660" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Five layers of organizational scale">
+    <text x={cx} y={90} font-family={SERIF} font-size="68" fill="#0E2419" text-anchor="middle">5</text>
+    <text x={cx} y={128} font-family={MONO} font-size="12" fill="#807D72" letter-spacing="0.24em" text-anchor="middle">LAYERS</text>
+    {[4, 3, 2, 1, 0].map(i => {
+      const cy = cyBase - i * step;
+      const pts = `${cx},${cy - hh} ${cx + hw},${cy} ${cx},${cy + hh} ${cx - hw},${cy}`;
+      return (
+        <a class="diagram-node" href={`${base}#${layerKeys[i]}`} aria-label={`Jump to the ${layerNames[i]} layer`}>
+          <polygon points={pts} fill={layerTints[i]} stroke="#6BA37C" stroke-width="1.4" />
+          <text x={cx - hw - 24} y={cy + 5} font-family={MONO} font-size="11" fill="#6BA37C" letter-spacing="0.18em" text-anchor="end">{layerNumerals[i]}</text>
+          <text x={cx} y={cy + 6} font-family={MONO} font-size="14" font-weight="500" letter-spacing="0.06em" text-anchor="middle" fill="#0E2419"
+                stroke="#FBFAF3" stroke-width="4" stroke-linejoin="round" paint-order="stroke">{layerNames[i]}</text>
+        </a>
+      );
+    })}
+  </svg>
+</div>

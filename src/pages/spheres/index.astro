@@ -1,0 +1,297 @@
+---
+/* Spheres. Ported from page-spheres.jsx: same markup, classes and text, with these
+   deliberate differences:
+   - the five chapter sections' content is data (src/data/spheres.ts) rendered by
+     DeepSection, as the old SphereSection did;
+   - buttons that scrolled or opened the sign-up page are links; the orbit nodes and the
+     overview cards, which called onNav('spheres', key), link to #key;
+   - the question headings were <h1>; they are <h2 class="q-h1">, so the page has one <h1>;
+   - React inline style numbers are written with units. */
+import '../../styles/shims-framework.css';
+import Base from '../../layouts/Base.astro';
+import Eyebrow from '../../components/Eyebrow.astro';
+import Button from '../../components/Button.astro';
+import WashRule from '../../components/WashRule.astro';
+import PullQuote from '../../components/PullQuote.astro';
+import ChapterBand from '../../components/ChapterBand.astro';
+import SpheresOrbit from '../../components/diagrams/SpheresOrbit.astro';
+import TwoLoops from '../../components/diagrams/TwoLoops.astro';
+import HealthWheel from '../../components/diagrams/HealthWheel.astro';
+import DeepSection from '../../components/framework/DeepSection.astro';
+import OverviewCards from '../../components/framework/OverviewCards.astro';
+import { SPHERES } from '../../data/spheres';
+import { ART, JOIN_URL } from '../../lib/site';
+import { href } from '../../lib/routes';
+
+const HERO_SPH = ART.ribbons;
+const definitions = [
+  ['Value', 'over "finance."'],
+  ['Work', 'over "project management."'],
+  ['Relationship', 'over "HR."'],
+  ['Learning', 'over "training."'],
+  ['Communication', 'over "marketing."'],
+];
+const diagnostics = [
+  ['I', 'Value Accounting', 'Is contribution visible, fair and reviewable?'],
+  ['II', 'Organization of Work', 'Can humans and agents understand what matters now and how to contribute?'],
+  ['III', 'Relationship & Purpose', 'Is there enough trust, meaning, belonging and repair to sustain collaboration?'],
+  ['IV', 'Development & Learning', 'Does the organization improve through experience?'],
+  ['V', 'Communication', 'Does context move clearly through the system?'],
+];
+const possible = [
+  'A new contributor can see where they fit.',
+  'A team can see what needs attention.',
+  'A founder can see where the organization is fragile.',
+  'An agent can understand what it may do and when to ask for help.',
+  'A partner can understand how to collaborate.',
+  'An ecosystem can begin to coordinate without central control.',
+];
+const liStyle = 'padding:14px 0;border-bottom:1px solid var(--border-2);font-family:var(--font-display);font-size:22px;font-weight:400;letter-spacing:-0.015em;color:var(--ink-900)';
+---
+<Base page="spheres">
+  {/* 1. HERO */}
+  <section class="hero" style={`--hero-image:url(${HERO_SPH});min-height:92vh;align-items:center`}>
+    <div class="hero-wash"></div>
+    <div class="hero-fade"></div>
+    <div class="hero-vertical"><span>The living organs of an organization</span></div>
+    <div class="container">
+      <div class="hero-inner" style="max-width:920px">
+        <Eyebrow>The five spheres</Eyebrow>
+        <h1 class="display lg">
+          What does every healthy<br />organization <em>need to hold?</em>
+        </h1>
+        <p class="lede" style="max-width:720px">
+          An organization is not only a structure for assigning work. It is a living system of contribution, commitments, relationships, learning, communication, purpose and value.
+        </p>
+        <p class="lede" style="max-width:720px;font-style:italic;font-weight:400;color:var(--ink-800);margin-top:16px">
+          Most organizations already have these functions. The question is whether they are visible, coherent and cared for - or scattered across tools, habits, meetings, spreadsheets and heroic memory.
+        </p>
+        <div style="margin-top:48px;margin-bottom:40px">
+          <SpheresOrbit />
+        </div>
+        <div class="hero-ctas">
+          <Button size="lg" icon="arrow-down" href={href('spheres', 'spheres-intro')}>Explore the five spheres</Button>
+          <Button size="lg" variant="join" href={JOIN_URL} external>Join to co-create</Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* 2. WHAT IS A SPHERE? */}
+  <section id="spheres-intro" class="section manifesto">
+    <div class="container">
+      <h2 class="q-h1">
+        <span class="num">02 · Definition</span>
+        What is a <em>sphere?</em>
+      </h2>
+      <div class="q-body">
+        <p>A sphere is not a department. A department is a container in an organization chart. A sphere is a living function of organizational life - something the organization must continuously sense, maintain, improve and integrate with everything else.</p>
+
+        <ul style="list-style:none;padding:0;margin:32px 0;max-width:760px">
+          {definitions.map(([k, v]) => (
+            <li style={liStyle}>
+              <em style="color:var(--forest-700);font-style:italic">{k}</em> {v}
+            </li>
+          ))}
+        </ul>
+
+        <p>Each sphere exists everywhere - inside individuals, inside teams, across the organization, across related organizations, across ecosystems. The spheres describe <strong>what must be healthy.</strong> The layers describe <strong>where that health must show up.</strong></p>
+
+        <div class="def-split">
+          <div class="def-block">
+            <h6>Sphere</h6>
+            <h3>A living function.</h3>
+            <p>What every healthy organization must care for.</p>
+          </div>
+          <div class="def-block layer">
+            <h6>Layer</h6>
+            <h3>A scale of operation.</h3>
+            <p>Where that function operates - individual, team, organization, family, ecosystem.</p>
+          </div>
+        </div>
+        <div class="def-summary">
+          <div><span class="key">Sphere</span>= <em>what.</em></div>
+          <div><span class="key">Layer</span>= <em>where.</em></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* 3. WHY DO Organizations FRAGMENT? */}
+  <section class="section">
+    <div class="container">
+      <h2 class="q-h1">
+        <span class="num">03 · Fragmentation</span>
+        Why do organizations <em>fragment?</em>
+      </h2>
+      <div class="q-body">
+        <p>Most organizations already care about these domains, but they care for them separately. Finance thinks about compensation. Operations thinks about projects. HR thinks about people. Learning teams think about development. Marketing thinks about voice.</p>
+        <p class="lead">The problem is not that these areas exist. <em>The problem is that they are treated as separate worlds.</em></p>
+        <p>In real organizational life, they are deeply entangled. Nothing sits politely in one box for long.</p>
+      </div>
+
+      <div class="q-body" style="margin-top:32px">
+        <p>When the spheres are separated, the organization begins to fragment. Values become posters. Goals become spreadsheets. Culture becomes an offsite. Learning becomes a benefit. Communication becomes marketing at the edge. <strong>Contribution becomes invisible.</strong></p>
+        <p>Audax OS exists to bring the spheres back into relationship. Not to create bureaucracy. To create coherence.</p>
+      </div>
+
+      <PullQuote>A weak sphere does not stay isolated. <em>It leaks into the whole system.</em></PullQuote>
+    </div>
+  </section>
+
+  {/* 4. THE FIVE SPHERES OVERVIEW */}
+  {/* wave, not tide: tide is a scan with the paper's own cut edge in frame (see CLAUDE.md). */}
+  <WashRule image={ART.wave} from="parchment" to="paper" />
+
+  <section class="section" style="background:var(--surface-paper)">
+    <div class="container">
+      <h2 class="q-h1">
+        <span class="num">04 · Overview</span>
+        What are the <em>five spheres</em> of Audax OS?
+      </h2>
+      <p class="lede" style="margin-bottom:56px;max-width:760px">
+        Five core spheres of organizational life. Each answers a different question. Together, they create the horizontal architecture of a coherent organization.
+      </p>
+      <OverviewCards items={SPHERES} page="spheres" word="SPHERE" />
+    </div>
+  </section>
+
+  {/* 5-9. THE FIVE SPHERES, each under its chapter band */}
+  {SPHERES.map(s => (
+    <>
+      <ChapterBand image={s.band.image} kicker={s.band.kicker} numeral={s.band.numeral} label={s.band.label} tint={s.band.tint} />
+      <DeepSection item={s} kind="sphere" />
+    </>
+  ))}
+
+  {/* 10. HOW THE SPHERES INTERACT */}
+  <section class="section" style="background:var(--surface-paper)">
+    <div class="container">
+      <h2 class="q-h1">
+        <span class="num">10 · Interaction</span>
+        What happens <em>between the spheres?</em>
+      </h2>
+      <div class="q-body">
+        <p>The spheres are not separate modules. They are interdependent. A decision in one sphere changes the others.</p>
+        <p class="lead">The loop can <em>degrade.</em> It can also <em>regenerate.</em></p>
+      </div>
+
+      <TwoLoops />
+
+      <div class="q-body" style="margin-top:32px">
+        <p>This is the deeper promise of Audax OS. It does not treat organizational health as a collection of disconnected parts. <strong>It helps the system see itself.</strong></p>
+      </div>
+    </div>
+  </section>
+
+  {/* 11. SPHERES IN THE AGENTIC AGE */}
+  <section class="section">
+    <div class="container">
+      <h2 class="q-h1">
+        <span class="num">11 · Agentic age</span>
+        How do the spheres change when <em>AI agents</em> enter the organization?
+      </h2>
+      <div class="q-body">
+        <p class="lead">AI agents do not create a separate sixth sphere. <em>They change every sphere.</em></p>
+        <p>In <strong>Value Accounting</strong>, the organization must understand human contribution, agent contribution and human-agent contribution. In <strong>Organization of Work</strong>, missions must become clear enough for both humans and agents to support. In <strong>Human Relationship &amp; Purpose</strong>, agents must understand values, tone, relational boundaries and when a human must step in.</p>
+        <p>In <strong>Development &amp; Learning</strong>, agents must improve through feedback without drifting away from purpose or contaminating memory. In <strong>Communication</strong>, agents must show what they know, what they assume, what they changed and what requires human judgment.</p>
+        <p>AI does not sit on top of the organization. <strong>It enters the bloodstream.</strong></p>
+        <p>If the spheres are incoherent, agents amplify incoherence. If the spheres are coherent, agents can help humans work with more clarity, memory, reflection and care.</p>
+      </div>
+
+      <table class="mini-matrix">
+        <thead>
+          <tr>
+            <th>Sphere</th>
+            <th>Human need</th>
+            <th>Agentic need</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th>Value Accounting</th><td>Fair recognition</td><td><em>Attribution</em> and responsibility</td></tr>
+          <tr><th>Organization of Work</th><td>Clear missions</td><td><em>Agent-ready</em> mission briefs</td></tr>
+          <tr><th>Relationship &amp; Purpose</th><td>Trust and meaning</td><td>Values and <em>escalation</em> rules</td></tr>
+          <tr><th>Development &amp; Learning</th><td>Growth through work</td><td>Feedback and correction loops</td></tr>
+          <tr><th>Communication</th><td>Context and sensemaking</td><td>Provenance and <em>uncertainty</em></td></tr>
+        </tbody>
+      </table>
+
+      <PullQuote>Agents amplify the operating system <em>they enter.</em></PullQuote>
+    </div>
+  </section>
+
+  {/* 12. FROM SPHERES TO DIAGNOSTICS (crest, not thicket: same scan-edge defect as tide) */}
+  <WashRule image={ART.crest} from="parchment" to="paper" />
+
+  <section class="section" style="background:var(--surface-paper)">
+    <div class="container">
+      <h2 class="q-h1">
+        <span class="num">12 · Diagnostics</span>
+        How can an organization know <em>what needs attention?</em>
+      </h2>
+      <div class="q-body">
+        <p>Every organization has stronger and weaker spheres. A team may be excellent at delivery but poor at learning. A founder group may have strong purpose but weak value agreements. A network may have rich relationships but unclear commitments.</p>
+        <p class="lead">The point is not to judge the organization. <em>The point is to see what is true.</em></p>
+        <p>Audax OS should help organizations avoid two traps: <strong>too little structure creates fog. Too much structure creates bureaucracy.</strong> The art is right-sized coherence.</p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1.2fr;gap:56px;align-items:center;margin:40px 0">
+        <HealthWheel />
+        <div class="diagnostic-cards" style="grid-template-columns:1fr 1fr;gap:12px">
+          {diagnostics.map(([r, n, q]) => (
+            <article class="diag-card">
+              <div class="roman">SPHERE {r}</div>
+              <h5>{n}</h5>
+              <p>{q}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <PullQuote>The purpose of diagnostics is not control. <em>It is care with eyes open.</em></PullQuote>
+    </div>
+  </section>
+
+  {/* 13. WHAT BECOMES POSSIBLE */}
+  <WashRule image={ART.wave} flip from="paper" to="parchment" />
+
+  <section class="section">
+    <div class="container-narrow">
+      <h2 class="q-h1">
+        <span class="num">13 · Possibility</span>
+        What becomes possible when the spheres are <em>coherent?</em>
+      </h2>
+      <div class="q-body">
+        <p>When the spheres are coherent, the organization becomes easier to enter, easier to trust, easier to contribute to, easier to learn from and easier to evolve.</p>
+
+        <ul style="list-style:none;padding:0;margin:32px 0">
+          {possible.map(x => <li style={`${liStyle};line-height:1.25`}>{x}</li>)}
+        </ul>
+
+        <p>This is not about creating one perfect structure. It is about creating a living architecture that helps people and agents <strong>participate with more clarity, dignity and effectiveness.</strong></p>
+        <p>Audax OS gives organization designers and agentic AI builders a shared language for the real work ahead: making contribution visible, turning purpose into action, holding trust and repair, building learning into the work and helping context circulate through the whole system.</p>
+      </div>
+
+      <PullQuote>Coherence is not control. <em>It is the capacity of a living system to act without losing itself.</em></PullQuote>
+    </div>
+  </section>
+
+  {/* 14. TRANSITION TO LAYERS */}
+  <section class="cta-band" style={`--cta-image:url(${HERO_SPH})`}>
+    <div class="wash"></div>
+    <div class="cta-band-inner">
+      <Eyebrow color="var(--lichen-300)">14 · The next page</Eyebrow>
+      <h2>Where do the <em>spheres operate?</em></h2>
+      <p style="max-width:600px">
+        The five spheres describe what every healthy organization must care for. But every sphere operates at different scales. Value looks different for an individual than for an ecosystem. Communication looks different inside a team than across a family of organizations.
+      </p>
+      <p style="font-family:var(--font-display);font-size:clamp(18px, 1.8vw, 24px);font-style:italic;color:var(--lichen-300);max-width:640px;margin:0 auto 40px;line-height:1.3">
+        That is why Audax OS also has five layers - individual, team, organization, organization family, ecosystem.
+      </p>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+        <Button href={href('layers')} icon="arrow-right">Explore the Layers</Button>
+        <Button variant="join" href={JOIN_URL} external>Join to co-create</Button>
+      </div>
+    </div>
+  </section>
+</Base>

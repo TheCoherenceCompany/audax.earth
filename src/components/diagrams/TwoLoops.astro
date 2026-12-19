@@ -1,0 +1,28 @@
+---
+/* Degenerative and regenerative loops side by side (from diagrams.jsx). */
+const ITEMS_DEG = ['Invisible contribution', 'Weaker trust', 'Guarded communication', 'Confused work', 'Defensive learning', 'Distorted value'];
+const ITEMS_REG = ['Visible contribution', 'Stronger trust', 'Clearer communication', 'Better work', 'Deeper learning', 'Fairer value'];
+const loops = [
+  { title: 'Degenerative loop', items: ITEMS_DEG, kind: 'ink' },
+  { title: 'Regenerative loop', items: ITEMS_REG, kind: 'forest' },
+];
+---
+<div class="two-loops">
+  {loops.map(({ title, items, kind }) => (
+    <div class={`loop loop-${kind}`}>
+      <div class="loop-title">{title}</div>
+      <ol class="loop-list">
+        {items.map((it, i) => (
+          <li>
+            <span class="i">{String(i + 1).padStart(2, '0')}</span>
+            <span class="t">{it}</span>
+          </li>
+        ))}
+        <li class="close">
+          <span class="i">↻</span>
+          <span class="t">back to {items[0].toLowerCase()}</span>
+        </li>
+      </ol>
+    </div>
+  ))}
+</div>

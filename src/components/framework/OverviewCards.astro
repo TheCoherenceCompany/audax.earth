@@ -1,0 +1,22 @@
+---
+/* The "five spheres / five layers" overview: five cards in a row, each a link to its section
+   (they were <article role="button"> with an onClick that scrolled there). */
+import { href } from '../../lib/routes';
+interface Item { n: string; key: string; name: string; coreQ?: string; q?: string; visible: string[] }
+interface Props { items: Item[]; page: 'spheres' | 'layers'; word: 'SPHERE' | 'LAYER' }
+const { items, page, word } = Astro.props;
+---
+<div class="sphere-overview">
+  {items.map(s => (
+    <a class="sphere-overview-card clickable" href={href(page, s.key)} aria-label={`Read more about ${s.name}`}>
+      <div class="roman">{word} {s.n}</div>
+      <h4>{s.name}</h4>
+      <p class="q">{s.coreQ ?? s.q}</p>
+      <div class="visible">Makes visible</div>
+      <ul style="list-style:none;padding:0;margin:10px 0 0;font-size:12px;color:var(--ink-700);line-height:1.6">
+        {s.visible.slice(0, 4).map(v => <li>· {v}</li>)}
+        <li style="color:var(--ink-400)">+ {s.visible.length - 4} more</li>
+      </ul>
+    </a>
+  ))}
+</div>

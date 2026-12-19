@@ -1,0 +1,58 @@
+---
+/* Five spheres around the brand mark, for the Spheres hero (from diagrams.jsx). Each
+   sphere was a clickable <g> calling onSelect(key); here it is a link to the section id. */
+interface Props { base?: string }
+const { base = '' } = Astro.props;
+const SPHERES = [
+  { key: 'value', label: 'Value' },
+  { key: 'work',  label: 'Work' },
+  { key: 'rel',   label: 'Relationship' },
+  { key: 'learn', label: 'Learning' },
+  { key: 'comm',  label: 'Communication' }
+];
+const radius = 230;
+const ang = (i: number) => (i / SPHERES.length) * Math.PI * 2 - Math.PI / 2;
+const threads: string[] = [];
+SPHERES.forEach((_, i) => {
+  for (let k = i + 1; k < SPHERES.length; k++) {
+    const aA = ang(i), aB = ang(k);
+    threads.push(`M ${Math.cos(aA) * radius} ${Math.sin(aA) * radius} Q 0 0 ${Math.cos(aB) * radius} ${Math.sin(aB) * radius}`);
+  }
+});
+const ROMAN = ['I', 'II', 'III', 'IV', 'V'];
+---
+<div class="spheres-orbit">
+  <svg viewBox="-340 -340 680 680" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Five spheres of organizational life">
+    <defs>
+      <radialGradient id="orbitGlow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#E2EBDD" stop-opacity="0.7" />
+        <stop offset="100%" stop-color="#E2EBDD" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+    <circle cx="0" cy="0" r="320" fill="url(#orbitGlow)" />
+    <g stroke="#9CBFA3" stroke-width="1" fill="none" opacity="0.7">
+      <circle cx="0" cy="0" r={radius} stroke-dasharray="3 5" />
+    </g>
+    {/* mycelial threads connecting all spheres */}
+    <g stroke="#6BA37C" stroke-width="0.7" fill="none" opacity="0.45">
+      {threads.map(d => <path d={d} />)}
+    </g>
+    {/* central Audax logo */}
+    <g>
+      <circle cx="0" cy="0" r="68" fill="#FFFFFF" stroke="#1F4D2E" stroke-width="1.5" />
+      <image href="/assets/audax-os-logo-512.png" x="-48" y="-48" width="96" height="96" preserveAspectRatio="xMidYMid meet" />
+      <text x="0" y="110" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="0.22em" fill="#1F4D2E" font-weight="500">AUDAX OS</text>
+    </g>
+    {/* sphere nodes */}
+    {SPHERES.map((s, i) => (
+      <g transform={`translate(${Math.cos(ang(i)) * radius} ${Math.sin(ang(i)) * radius})`}>
+      <a class="diagram-node" href={`${base}#${s.key}`} aria-label={`Jump to the ${s.label} sphere`}>
+        <circle cx="0" cy="0" r="54" fill="#FFFFFF" stroke="#1F4D2E" stroke-width="1.5" />
+        <circle cx="0" cy="0" r="40" fill="none" stroke="#9CBFA3" stroke-width="0.7" />
+        <text x="0" y="3" text-anchor="middle" font-family="Instrument Serif, serif" font-size="16" font-weight="400" fill="#14130E" letter-spacing="-0.015em">{s.label.split(' ')[0]}</text>
+        <text x="0" y="76" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9" fill="#807D72" letter-spacing="0.18em">{`SPHERE ${ROMAN[i]}`}</text>
+      </a>
+      </g>
+    ))}
+  </svg>
+</div>
