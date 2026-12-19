@@ -1,0 +1,14 @@
+---
+import { href } from '../../lib/routes';
+import type { Part } from './report';
+interface Props { parts: Part[]; current: string }
+const { parts, current } = Astro.props;
+---
+<nav class="ag-partnav" aria-label="Parts of the report">
+  {parts.map(p => (
+    <a href={href(p.key as any)} class={p.key === current ? 'on' : ''} aria-current={p.key === current ? 'page' : undefined}>
+      <span class="ag-partnav-n">{p.range}</span>
+      <span class="ag-partnav-l">{p.label}</span>
+    </a>
+  ))}
+</nav>

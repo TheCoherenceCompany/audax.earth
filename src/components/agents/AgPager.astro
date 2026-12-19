@@ -1,0 +1,28 @@
+---
+import { href } from '../../lib/routes';
+import AgPartNav from './AgPartNav.astro';
+import type { Part } from './report';
+interface Props { parts: Part[]; current: string }
+const { parts, current } = Astro.props;
+const i = parts.findIndex(p => p.key === current);
+const prev = parts[i - 1], next = parts[i + 1];
+---
+<section class="section ag-pager-sec">
+  <div class="container">
+    <div class="ag-pager">
+      {prev ? (
+        <a href={href(prev.key as any)} class="ag-pager-prev">
+          <span class="ag-pager-k">Previous · {prev.range}</span>
+          <span class="ag-pager-l">{prev.label}</span>
+        </a>
+      ) : <span />}
+      {next ? (
+        <a href={href(next.key as any)} class="ag-pager-next">
+          <span class="ag-pager-k">Next · {next.range}</span>
+          <span class="ag-pager-l">{next.label}</span>
+        </a>
+      ) : <span />}
+    </div>
+    <AgPartNav parts={parts} current={current} />
+  </div>
+</section>
