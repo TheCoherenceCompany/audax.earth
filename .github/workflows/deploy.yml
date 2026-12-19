@@ -1,9 +1,8 @@
-# Build the Astro site and publish only dist/ to GitHub Pages (Settings > Pages > Source:
-# GitHub Actions). Live since 19 December 2026; the old branch-published React site has
-# been removed from the repository, so there is no branch-publishing rollback any more.
+# Build once and publish only dist/ to GitHub Pages (Settings > Pages > Source: GitHub
+# Actions), from calliope-vox's shared workflow. The build is checked before upload, so a
+# broken build never replaces the live copy (Pages keeps the last good deployment).
 # The repository variable PAGES_FROM_ACTIONS = true keeps this job on; unset it only to
-# pause deploys (a rollback is now a revert of the bad commit on main).
-# Phase 2 turns this into a reusable workflow in Vorski-Imagineering/calliope-vox.
+# pause deploys. A rollback is a revert of the bad commit on main.
 name: Deploy
 
 on:
@@ -21,29 +20,11 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
-    if: vars.PAGES_FROM_ACTIONS == 'true'
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 24
-          cache: npm
-      - run: npm ci
-      - run: npm run build
-      - run: node tools/astro/check-dist.mjs
-      - uses: actions/upload-pages-artifact@v3
-        with:
-          path: dist
-
   deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - id: deployment
-        uses: actions/deploy-pages@v4
+    if: vars.PAGES_FROM_ACTIONS == 'true'
+    uses: Vorski-Imagineering/calliope-vox/.github/workflows/astro-deploy.yml@v1
+    with:
+      site: https://audax.earth
+      cname: true
+      min-text: 500
+      extra-check: node tools/astro/check-dist.mjs
