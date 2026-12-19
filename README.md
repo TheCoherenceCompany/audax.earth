@@ -18,7 +18,7 @@ This system is forked from the structural skeleton of [`TheCoherenceCompany/auda
 | Accent images | `assets/accent-images/` (12 images) | Smaller painterly fragments — enso circles, calligraphic gestures, tree clusters, halftone moons. Use as **embedded illustration** inside cards, section openers, dividers — never stretched, always with breathing room. |
 
 > **Substitutions / open items (flag for the user):**
-> - **Type.** *Instrument Serif* (display) and *Hanken Grotesk* (body) are loaded from Google Fonts. If you have licensed `.woff2` files for either — especially a bespoke Audax display face — drop them in `/fonts` and swap the `@import` for a local `@font-face`. **We swapped Lexend (in the Coherence source) for Hanken Grotesk** — slightly warmer, less corporate, pairs better with the painterly imagery. Flagging in case you want Lexend back.
+> - **Type.** *Instrument Serif* (display) and *Hanken Grotesk* (body) are self-hosted (SIL OFL) as WOFF2 in `assets/fonts/`, declared in `assets/fonts/fonts.css`, together with JetBrains Mono. **We swapped Lexend (in the Coherence source) for Hanken Grotesk** — slightly warmer, less corporate, pairs better with the painterly imagery. Flagging in case you want Lexend back.
 > - **Icon set.** No icons were provided. We use **Lucide** (1.5px stroke) from CDN — matches the linework of the calligraphic brand mark. Swap to a bespoke set once it exists.
 > - **Bg image filenames.** The Midjourney URLs are kept verbatim for traceability. Rename freely if you'd rather see `forest-wash-01.png` etc.
 
@@ -82,6 +82,7 @@ The voice is **calm, precise, present, and unhurried.** AI agents are coaches, c
 - **Parchment and white do the work.** `#FBFAF3` (`--surface-parchment`) is the canonical page background — warm, off‑white, slightly green‑tinted to harmonise with the forest palette. `#FFFFFF` (`--surface-card`) for cards and panels. `#F7F5EC` (`--surface-paper`) for inset / sidebar surfaces.
 - **Forest is the only primary accent.** `--forest-700` (`#1F4D2E`) is canonical — buttons, links, primary states. `--forest-800` for hover, `--forest-900` (sumi‑e ink) for the deepest moments. Lighter steps (`forest-100`–`forest-300`) carry the brand's mood without overpowering.
 - **Lichen yellow‑green is the *only* secondary highlight.** `--lichen-500` (`#B8C766`) — never on body text, never on long surfaces. Use sparingly: a single highlighted tag, the active node in a constellation graph, a "now" indicator. It earns weight by being rare.
+- **Ember is the call to action, and only that.** `--ember-500` (`#B4501F`) with a white label, on the one button that opens the sign‑up page. Never on links, headings or rules. It is the only warm colour in the palette, which is why it reads.
 - **Ink is warm, slightly green‑black.** `--ink-900` (`#14130E`) for headings and body. The whole neutral ramp leans warm to harmonise with parchment. Avoid bluish or cool greys — the system reads earthy, not clinical.
 - **Semantic states are restrained.** `--success` is on‑brand forest. `--warning` is a warm honey, not gold. `--danger` is iron‑oxide, not pure red. Used only when functionally required.
 
@@ -105,7 +106,7 @@ The voice is **calm, precise, present, and unhurried.** AI agents are coaches, c
 
 - **Default surface.** Warm parchment (`--surface-parchment`). The brand is comfortable with empty.
 - **The signature gradient** (`--grad-hero`). Vertical, deep forest → sage → parchment. Always full‑bleed. Used at the top of a hero, a section opener, or the masthead of a slide. Never as a card background, never short — the gradient must have room to fade.
-- **The signature imagery.** Sumi‑e brushstrokes and watercolor washes from `assets/backgrounds/` and `assets/accent-images/`. **Always paired with whitespace** — never tiled, never cropped, never tinted away from the painterly green. Used at low opacity (40–80%) as a section background, or at full opacity inside a card as an accent illustration. The brushstroke should always feel like it could keep going past the frame.
+- **The signature imagery.** Sumi‑e brushstrokes and watercolor washes from `assets/backgrounds/` and `assets/accent-images/`. **Always paired with whitespace** — never tiled, never cropped, never tinted away from the painterly green. Composited with `mix-blend-mode: multiply` so the paper drops out. **Between sections** (a wash rule or chapter band) or **beside prose** (an orb in an art aside), **never behind type**. Orbs also take `filter: brightness(1.081)`, because they sit on `#ECEEED`, and are never cropped or masked. Use only the `.webp` files, named in the `ART` map in `components.jsx`. The brushstroke should always feel like it could keep going past the frame.
 - **Watermark.** The mark, scaled large (60–80% of section height), set in `rgba(20,19,14,0.05–0.08)` and parked in a corner. Decoration only.
 - **Inverse / "ritual" surfaces.** Deep forest (`--bg-deep`) with white text. Reserved for moments of focus — a Today opening, a meditation, an end‑of‑day reflection. Never default product chrome.
 
@@ -193,10 +194,13 @@ assets/
   audax-os-logo-256.png           ← mid-scale
   audax-os-logo-512.png           ← hero-scale
   audax-os-logo-white-512.png     ← white-on-forest variant
-  backgrounds/                    ← 12 wide sumi-e + watercolor washes (full-bleed)
-  accent-images/                  ← 12 painterly fragments (in-card illustrations)
+  backgrounds/                    ← 8 wide sumi-e + watercolor washes (.webp; the .png beside each is source art only)
+  accent-images/                  ← 10 orbs, ensos and groves (.webp)
+  fonts/                          ← Instrument Serif, Hanken Grotesk, JetBrains Mono (WOFF2, SIL OFL) + fonts.css
 
-fonts/                            ← empty — Instrument Serif + Hanken Grotesk via Google Fonts
+brand/                            ← the brand kit: README index, tokens.json, report/ (Markdown → branded A4 PDF)
+tools/make_pdf.py                 ← python tools/make_pdf.py report.md
+tools/brand_tokens.py             ← regenerates brand/tokens.json from colors_and_type.css
 
 preview/                          ← Design System tab cards
   _base.css
