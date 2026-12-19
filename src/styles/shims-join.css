@@ -1,0 +1,11 @@
+/* Join page: the confirmation toast, as inline styles on the old React markup. The check
+   icon was <i data-lucide="check" style="width:14px;height:14px;color:var(--lichen-400)">. */
+.join-toast {
+  position: fixed; bottom: 32px; left: 50%; transform: translateX(-50%);
+  background: var(--ink-900); color: #fff;
+  padding: 14px 22px; border-radius: 999px;
+  font-size: 14px; font-weight: 400;
+  align-items: center; gap: 10px;
+  box-shadow: 0 8px 24px rgba(20, 19, 14, 0.2); z-index: 200;
+}
+.join-toast svg { width: 14px; height: 14px; color: var(--lichen-400); }
