@@ -105,6 +105,7 @@ const PageWhy = ({ onNav }) => (
       <PullQuote>AI agents make visible the <em>organizational design debt</em> we have been carrying for decades.</PullQuote>
 
       <p>Designing for agents may force us to design better for humans.</p>
+      <p>The Audax framework puts this into practice: <a href="#agents">three kinds of agent</a>, assistant, lead and senior, and what each asks of the organization around it.</p>
     </Section>
 
     <WashRule image={ART.ribbons} tall from="paper" to="parchment" />

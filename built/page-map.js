@@ -156,7 +156,9 @@ const PageMap = ({
   narrow: true
 }, /*#__PURE__*/React.createElement("p", null, "Many organizations treat the human layer as decoration. Culture is an offsite. Purpose is a slide. Learning is a benefit. Communication is a channel. Trust is assumed until it breaks."), /*#__PURE__*/React.createElement("p", null, "That no longer works."), /*#__PURE__*/React.createElement("p", {
   className: "lead"
-}, "In distributed, fractional, AI-native organizations, the human layer must ", /*#__PURE__*/React.createElement("em", null, "become part of the operating system.")), /*#__PURE__*/React.createElement("p", null, "People need to understand why they are here, what they can commit to, how decisions are made, how conflict is handled, how contribution is recognized and how they can grow through the work."), /*#__PURE__*/React.createElement("p", null, "Agents need something parallel. If agents are going to act with increasing autonomy, they need more than tasks. They need values, tone, boundaries, permissions, purpose and escalation rules."), /*#__PURE__*/React.createElement("div", {
+}, "In distributed, fractional, AI-native organizations, the human layer must ", /*#__PURE__*/React.createElement("em", null, "become part of the operating system.")), /*#__PURE__*/React.createElement("p", null, "People need to understand why they are here, what they can commit to, how decisions are made, how conflict is handled, how contribution is recognized and how they can grow through the work."), /*#__PURE__*/React.createElement("p", null, "Agents need something parallel. If agents are going to act with increasing autonomy, they need more than tasks. They need values, tone, boundaries, permissions, purpose and escalation rules."), /*#__PURE__*/React.createElement("p", null, "The first working version of that structure is the ", /*#__PURE__*/React.createElement("a", {
+  href: "#agents-hold"
+}, "Audax framework"), ": the charters, playbooks and skills an agent can hold, with gates that stay with people."), /*#__PURE__*/React.createElement("div", {
   style: {
     display: 'grid',
     gridTemplateColumns: 'repeat(2, 1fr)',

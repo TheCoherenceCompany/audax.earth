@@ -245,7 +245,8 @@ const PageModes = ({ onNav }) => (
           'That means human-to-agent collaboration requires design.',
           'Agents need role clarity before autonomy. They need to know: what is the mission? What context matters? What sources may be used? What can be changed? What must not be touched? What requires human judgment? Who is accountable?',
           'The same clarity that helps an agent also helps a human contributor. If a mission is clear enough for an agent to support, it is usually clearer for a new team member too.',
-          '<strong>This is the gift hidden inside the annoyance.</strong> AI agents force organizations to describe work, authority, context, purpose and boundaries more clearly than they could get away with before.'
+          '<strong>This is the gift hidden inside the annoyance.</strong> AI agents force organizations to describe work, authority, context, purpose and boundaries more clearly than they could get away with before.',
+          'The Audax framework turns role clarity into three levels an organization can choose between: <a href="#agents-kinds">assistant, lead and senior agents</a>.'
         ],
         holds: ['agent role cards', 'mission briefs', 'context packets', 'permissions', 'boundaries', 'decision rights', 'memory rules', 'output expectations', 'quality criteria', 'source requirements', 'feedback loops', 'escalation pathways', 'human accountability', 'audit trails'],
         weak: ['agents produce plausible nonsense', 'humans overtrust outputs', 'private context leaks into the wrong place', 'work is delegated without accountability', 'agents imitate authority they do not have', 'people use agents to avoid judgment', 'quality becomes difficult to trace', 'organizations accelerate confusion'],
@@ -277,7 +278,8 @@ const PageModes = ({ onNav }) => (
           'The danger is not that agents collaborate. The danger is that agents create operational reality faster than humans can understand it.',
           'If agents pass work between each other, alter priorities, update records, prepare decisions, or trigger workflows, humans need to be able to inspect what happened. Who did what? Based on what evidence? Under what authority? With what uncertainty? What changed?',
           'Agent-to-agent collaboration needs protocols before autonomy.',
-          'Without them, organizations risk creating a black-box bureaucracy: not command-and-control by managers, but command-and-control by invisible chains of automated delegation. <strong>We have enough bureaucracy already. No need to teach it to wear a neural cape.</strong>'
+          'Without them, organizations risk creating a black-box bureaucracy: not command-and-control by managers, but command-and-control by invisible chains of automated delegation. <strong>We have enough bureaucracy already. No need to teach it to wear a neural cape.</strong>',
+          'For how agents check one another, see <a href="#agents-hold/s13">review agents</a> in the Audax framework.'
         ],
         holds: ['agent identity', 'agent roles', 'capability registry', 'shared ontology of work', 'delegation contracts', 'handoff packets', 'source trails', 'provenance', 'audit logs', 'conflict detection', 'uncertainty reporting', 'permission boundaries', 'human escalation', 'interruption points', 'review cycles'],
         weak: ['agents act beyond their mandate', 'context moves without consent', 'errors compound across chains', 'nobody knows why a decision was prepared', 'duplicated work multiplies', 'humans lose inspectability', 'accountability becomes diffuse', 'agents optimize locally against the wider purpose', 'the organization becomes fast but less wise'],

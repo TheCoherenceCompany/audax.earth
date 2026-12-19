@@ -62,12 +62,17 @@ const Logo = ({ size = 30, variant }) => {
 
 // Mobile-only draggable bottom sheet: current section + section list + Join CTA.
 // Hidden on desktop via CSS; the top nav remains the desktop navigation.
+// The menu entry a page belongs under: its own, or the one its ROUTES entry names
+// in `navAs` (the agents report's parts all mark "Agents").
+const navKey = (page) => (window.ROUTES && ROUTES[page] && ROUTES[page].navAs) || page;
+
 const BottomSheet = ({ page, onNav }) => {
   const [open, setOpen] = React.useState(false);
   const sheetRef = React.useRef(null);
   const drag = React.useRef(null);
   const sections = navPages();
-  const current = sections.find(p => p.key === page) || sections[0];
+  const here = navKey(page);
+  const current = sections.find(p => p.key === here) || sections[0];
 
   const onDown = (e) => {
     drag.current = { y: e.clientY, moved: 0 };
@@ -107,7 +112,7 @@ const BottomSheet = ({ page, onNav }) => {
           {sections.map(p => (
             <button
               key={p.key}
-              className={`msheet-it${page === p.key ? ' active' : ''}`}
+              className={`msheet-it${here === p.key ? ' active' : ''}`}
               onClick={() => { onNav(p.key); setOpen(false); }}
               type="button"
             >
@@ -141,7 +146,7 @@ const Nav = ({ page, onNav }) => {
           {navPages().map(p => (
             <button
               key={p.key}
-              className={`nav-link${page === p.key ? ' active' : ''}`}
+              className={`nav-link${navKey(page) === p.key ? ' active' : ''}`}
               onClick={() => onNav(p.key)}
               type="button"
             >
