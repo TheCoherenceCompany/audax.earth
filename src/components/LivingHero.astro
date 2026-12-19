@@ -17,5 +17,9 @@ const { minHeight = '92vh' } = Astro.props;
 
 <script>
   import { startLivingHero } from '../scripts/living-hero';
-  document.querySelectorAll<HTMLElement>('[data-living-hero]').forEach(startLivingHero);
+  // Start once the browser is idle, so the first frames of the animation never compete
+  // with the page's first paint (this kept mobile Total Blocking Time down).
+  const go = () => document.querySelectorAll<HTMLElement>('[data-living-hero]').forEach(startLivingHero);
+  if ('requestIdleCallback' in window) window.requestIdleCallback(go, { timeout: 2500 });
+  else window.setTimeout(go, 1200);
 </script>
