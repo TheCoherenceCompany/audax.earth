@@ -15,6 +15,7 @@
      description  meta description (required)
      nav          short label for the top nav + mobile sheet; omit to leave out
      footer       label in the footer's Explore column; defaults to `nav`
+     navAs        key of the menu entry this page belongs under (marks it active)
      chrome       set false for a stand-alone page that renders its own nav and
                   footer; the site Nav/Footer are then skipped entirely
 
@@ -29,30 +30,35 @@ const ROUTES = {
     description: 'Why the world of work needs a new operating system for the agentic age.'
   },
   // The Audax framework report "Three kinds of agent" (page-agents.jsx), a hub and
-  // three reading parts, plus the Japanese edition. Unlisted while under review:
-  // give `agents` a nav label to put it in the menus.
+  // three reading parts, plus the Japanese edition. Only the hub is in the menus;
+  // `navAs` makes the parts light up its nav entry.
   agents: {
     view: p => /*#__PURE__*/React.createElement(PageAgents, p),
+    nav: 'Agents',
     title: 'Three kinds of agent - Audax OS',
     description: 'Assistant, lead and senior. A framework for designing AI agents as team members, by their level of autonomy and responsibility.'
   },
   'agents-kinds': {
     view: p => /*#__PURE__*/React.createElement(PageAgentsKinds, p),
+    navAs: 'agents',
     title: 'Three kinds of agent: assistant, lead and senior - Audax OS',
     description: 'Three levels of autonomy and responsibility, with a communications example of each, and the questions to ask before choosing one.'
   },
   'agents-hold': {
     view: p => /*#__PURE__*/React.createElement(PageAgentsHold, p),
+    navAs: 'agents',
     title: 'What agents hold: charters, playbooks and skills - Audax OS',
     description: 'Charters, playbooks and skills; goal, KPI, cycle and plan; and how gates and review agents keep it safe.'
   },
   'agents-next': {
     view: p => /*#__PURE__*/React.createElement(PageAgentsNext, p),
+    navAs: 'agents',
     title: 'Agents: coming next and research notes - Audax OS',
     description: 'The other work in agent definition under way in AudaxOS, and the research notes behind the framework.'
   },
   'agents-ja': {
     view: p => /*#__PURE__*/React.createElement(PageAgentsJa, p),
+    navAs: 'agents',
     title: '3種類のエージェント - Audax OS',
     description: 'アシスタント、リード、シニア。自律性と責任のレベルに応じて、AIエージェントをチームの一員として設計するためのフレームワークです。'
   },

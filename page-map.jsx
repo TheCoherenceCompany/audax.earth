@@ -121,6 +121,7 @@ const PageMap = ({ onNav }) => (
       <p className="lead">In distributed, fractional, AI-native organizations, the human layer must <em>become part of the operating system.</em></p>
       <p>People need to understand why they are here, what they can commit to, how decisions are made, how conflict is handled, how contribution is recognized and how they can grow through the work.</p>
       <p>Agents need something parallel. If agents are going to act with increasing autonomy, they need more than tasks. They need values, tone, boundaries, permissions, purpose and escalation rules.</p>
+      <p>The first working version of that structure is the <a href="#agents-hold">Audax framework</a>: the charters, playbooks and skills an agent can hold, with gates that stay with people.</p>
 
       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 12, margin: '40px 0' }}>
         {[
