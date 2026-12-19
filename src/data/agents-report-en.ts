@@ -20,7 +20,7 @@ export const AGENTS_REPORT_EN = {
   },
   {
    "t": "img",
-   "src": "assets/diagrams/three-kinds-of-agent-audax.svg",
+   "src": "/assets/diagrams/three-kinds-of-agent-audax.svg",
    "alt": "Three kinds of agent: assistant, lead and senior, by what they hold and how much autonomy and responsibility they have"
   },
   {
@@ -352,7 +352,7 @@ export const AGENTS_REPORT_EN = {
   },
   {
    "t": "img",
-   "src": "assets/diagrams/three-kinds-of-agent-audax-assistant.svg",
+   "src": "/assets/diagrams/three-kinds-of-agent-audax-assistant.svg",
    "alt": "The assistant agent in the three kinds"
   },
   {
@@ -531,7 +531,7 @@ export const AGENTS_REPORT_EN = {
   },
   {
    "t": "img",
-   "src": "assets/diagrams/three-kinds-of-agent-audax-lead.svg",
+   "src": "/assets/diagrams/three-kinds-of-agent-audax-lead.svg",
    "alt": "The lead agent in the three kinds"
   },
   {
@@ -722,7 +722,7 @@ export const AGENTS_REPORT_EN = {
   },
   {
    "t": "img",
-   "src": "assets/diagrams/three-kinds-of-agent-audax-senior.svg",
+   "src": "/assets/diagrams/three-kinds-of-agent-audax-senior.svg",
    "alt": "The senior agent in the three kinds"
   },
   {

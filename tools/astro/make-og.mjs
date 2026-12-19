@@ -1,11 +1,11 @@
 #!/usr/bin/env node
 /* Render the 1200×630 share cards that had none: the home page (Audax OS) and the camp.
    Draws an HTML card in headless Chrome with the site's own fonts and art, and saves a
-   JPEG into assets/og/. Run again after changing a card:
+   JPEG into public/assets/og/. Run again after changing a card:
 
      node tools/astro/make-og.mjs
 
-   The agents and living-intelligence cards already exist (assets/og/). */
+   The agents and living-intelligence cards already exist (public/assets/og/). */
 import { chromium } from 'playwright';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -13,7 +13,7 @@ import os from 'node:os';
 
 const ROOT = path.resolve(import.meta.dirname, '../..');
 const file = (p) => 'file://' + path.join(ROOT, p).split(path.sep).map(encodeURIComponent).join('/');
-const font = (name) => file(`assets/fonts/${name}`);
+const font = (name) => file(`public/assets/fonts/${name}`);
 
 const css = `
 @font-face { font-family: 'Instrument Serif'; src: url(${font('instrument-serif-latin-400-normal.woff2')}); }
@@ -35,15 +35,15 @@ h1 em { color: #D6DD96; }
 
 const CARDS = [
   {
-    out: 'assets/og/audax-os.jpg',
+    out: 'public/assets/og/audax-os.jpg',
     bg: `linear-gradient(180deg, #0E2419 0%, #1F4D2E 55%, #3f8657 100%)`,
     veil: 'transparent',
     title: 'How do we build <em>thriving organizations</em> in the age of humans and agents?',
     meta: 'Audax OS · an open organizational OS for the agentic age · audax.earth',
   },
   {
-    out: 'assets/og/camp-audax.jpg',
-    bg: `url(${file('assets/photos/forest-circle.webp')})`,
+    out: 'public/assets/og/camp-audax.jpg',
+    bg: `url(${file('public/assets/photos/forest-circle.webp')})`,
     veil: 'linear-gradient(180deg, rgba(14,36,25,0.55) 0%, rgba(14,36,25,0.35) 45%, rgba(14,36,25,0.8) 100%)',
     title: 'Camp Audax: AI as the coordination layer of a <em>wiser, regenerative</em> society',
     meta: '15–18 October 2026 · Camp Navarro, California · audax.earth/camp',
@@ -59,7 +59,7 @@ for (const c of CARDS) {
     <div class="card">
       <div class="bg" style="background:${c.bg};background-size:cover;background-position:center"></div>
       <div class="veil" style="background:${c.veil}"></div>
-      <div class="brand"><img src="${file('assets/audax-os-logo-white-512.png')}" alt=""><span>Audax OS</span></div>
+      <div class="brand"><img src="${file('public/assets/audax-os-logo-white-512.png')}" alt=""><span>Audax OS</span></div>
       <h1>${c.title}</h1>
       <div class="meta">${c.meta}</div>
     </div></body></html>`);

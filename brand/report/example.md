@@ -55,7 +55,7 @@ Greys stay warm and slightly green. Nothing is cold blue-grey, and nothing is pu
 
 ## 03 Two faces, one flourish
 
-**Instrument Serif** sets titles, big numbers and pull quotes. **Hanken Grotesk Light** sets everything else. Both are self-hosted under the SIL Open Font License, in `assets/fonts/`.
+**Instrument Serif** sets titles, big numbers and pull quotes. **Hanken Grotesk Light** sets everything else. Both are self-hosted under the SIL Open Font License, in `public/assets/fonts/`.
 
 - Display: Instrument Serif 400, tracking −0.025em, line height about 1.05.
 - Body: Hanken Grotesk 300, line height 1.6, never below 1.5.
@@ -95,7 +95,7 @@ An agent always speaks like this: lowercase first person, full stops, one questi
 
 ## 05 The sumi-e library
 
-Two sets of Midjourney art live in `assets/`. **Washes** are wide horizontal brushwork for bands between sections. **Orbs** are square compositions to set beside a column of prose. The site and these reports name them in one map, `ART` in `components.jsx`.
+Two sets of Midjourney art live in `public/assets/`. **Washes** are wide horizontal brushwork for bands between sections. **Orbs** are square compositions to set beside a column of prose. The site and these reports name them in one map, `ART` in `src/lib/site.ts`.
 
 | Washes | Orbs |
 |---|---|

@@ -6,7 +6,7 @@
     python tools/make_pdf.py report.md --html        # also keep report.html (to preview in a browser)
 
 Needs only Python 3 and Google Chrome (headless). The look lives in
-brand/report/report.css, which builds on the site's own colors_and_type.css
+brand/report/report.css, which builds on the site's own src/styles/colors_and_type.css
 and self-hosted fonts, so a report always matches the live site.
 
 The Markdown is ordinary Markdown plus a front matter block and a few brand
@@ -18,6 +18,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CSS = ROOT / "brand" / "report" / "report.css"
+PUBLIC = ROOT / "public"   # the site's served files: assets/ lives here
+TOKENS_CSS = ROOT / "src" / "styles" / "colors_and_type.css"
 CHROME_CANDIDATES = [
     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome",
     "/Applications/Chromium.app/Contents/MacOS/Chromium",
@@ -27,15 +29,14 @@ CHROME_CANDIDATES = [
 
 # ---------------------------------------------------------------- art map
 def load_art():
-    """Read the ART map out of components.jsx so reports and site share one source."""
-    src = (ROOT / "components.jsx").read_text(encoding="utf-8")
-    block = re.search(r"const ART = \{(.*?)\n\};", src, re.S)
-    art = dict(re.findall(r"(\w+):\s*'([^']+)'", block.group(1))) if block else {}
-    return {k: (ROOT / v).as_uri() for k, v in art.items()}
+    """The site's ART map (src/lib/site.ts), so reports and site share one source."""
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    from site_art import load_art as site_art
+    return {k: (PUBLIC / v).as_uri() for k, v in site_art().items()}
 
 
 ART = load_art()
-LOGO = (ROOT / "assets" / "audax-os-logo-512.png").as_uri()
+LOGO = (PUBLIC / "assets" / "audax-os-logo-512.png").as_uri()
 
 
 # Chrome decodes WebP and stores it losslessly in the PDF (a 100 KB wash becomes
@@ -95,6 +96,8 @@ def resolve(path, base):
     p = (base / path) if not path.startswith("/") else Path(path)
     if not p.exists() and (ROOT / path).exists():
         p = ROOT / path
+    if not p.exists() and (PUBLIC / path.lstrip("/")).exists():
+        p = PUBLIC / path.lstrip("/")   # "assets/..." as the site serves it
     return as_jpeg(p.resolve().as_uri())
 
 
@@ -307,8 +310,8 @@ def build_html(md_path):
 <head>
 <meta charset="utf-8">
 <title>{html.escape(plain_title)}</title>
-<link rel="stylesheet" href="{(ROOT / 'assets' / 'fonts' / 'fonts.css').as_uri()}">
-<link rel="stylesheet" href="{(ROOT / 'colors_and_type.css').as_uri()}">
+<link rel="stylesheet" href="{(PUBLIC / 'assets' / 'fonts' / 'fonts.css').as_uri()}">
+<link rel="stylesheet" href="{TOKENS_CSS.as_uri()}">
 <link rel="stylesheet" href="{CSS.as_uri()}">
 <style>@page {{ @bottom-left {{ content: {css_string(running.upper())}; }} }}</style>
 </head>

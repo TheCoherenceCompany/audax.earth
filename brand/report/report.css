@@ -1,7 +1,7 @@
 /* ============================================================
    AUDAX OS — PRINT REPORT (A4)
    ------------------------------------------------------------
-   Loaded after assets/fonts/fonts.css and colors_and_type.css by
+   Loaded after public/assets/fonts/fonts.css and src/styles/colors_and_type.css by
    tools/make_pdf.py, so every value here is a site token. Change a
    colour or face in colors_and_type.css and reports follow.
 

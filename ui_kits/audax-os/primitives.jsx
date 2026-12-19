@@ -3,12 +3,12 @@
 
 const Logo = ({ size = 28, variant = "black" }) => {
   const src = variant === "white"
-    ? "../../assets/audax-os-logo-white-512.png"
+    ? "../../public/assets/audax-os-logo-white-512.png"
     : size <= 32
-      ? "../../assets/audax-os-logo-128.png"
+      ? "../../public/assets/audax-os-logo-128.png"
       : size <= 64
-        ? "../../assets/audax-os-logo-256.png"
-        : "../../assets/audax-os-logo-512.png";
+        ? "../../public/assets/audax-os-logo-256.png"
+        : "../../public/assets/audax-os-logo-512.png";
   return <img src={src} width={size} height={size} alt="Audax OS" style={{ display: 'block' }} />;
 };
 

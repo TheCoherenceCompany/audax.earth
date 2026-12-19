@@ -13,7 +13,7 @@ Pages `/agents/`, `/agents-kinds/`, `/agents-hold/`, `/agents-next/`, `/agents-j
 ## The useEffect
 PageAgentsJa set `document.documentElement.lang = 'ja'` and restored it on unmount. In the SPA that mattered because one document served all routes. Now `Base.astro` writes `lang="ja"` from `routes.ts`, so the effect is dropped (verified: `html lang` is `ja` on /agents-ja/, `en` elsewhere).
 
-## Future: tools/report_to_page.py
+## tools/report_to_page.py (done in the cleanup, step 9)
 Change the emitter so it writes a TS module instead of a `window` script: header comment, then `export const AGENTS_REPORT_EN = {...};` (drop the `window.AGENTS_REPORT_EN = ...` line), output to `src/data/agents-report-<lang>.ts`, and write image paths with a leading `/` (`/assets/diagrams/...`) so `abs()` becomes unnecessary. Optionally emit `as const` or an exported `Block` type to get typed data.
 
 ## Open issues

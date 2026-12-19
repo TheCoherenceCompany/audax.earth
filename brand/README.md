@@ -9,15 +9,15 @@ Start with the PDF: [`report/example.pdf`](report/example.pdf) is the brand kit 
 | [`report/example.pdf`](report/example.pdf) | **The brand kit as a 7-page PDF**: palette, type, voice, imagery, the mark |
 | [`report/`](report/README.md) | **Reports**: write Markdown, get a branded A4 PDF (`python tools/make_pdf.py report.md`) |
 | [`tokens.json`](tokens.json) | Every token as data (colour, type, spacing, radii, shadows, motion, logo files, the art map). Generated: `python tools/brand_tokens.py` |
-| [`../colors_and_type.css`](../colors_and_type.css) | **The source** of every token, as CSS custom properties, with the reasoning in comments |
+| [`../src/styles/colors_and_type.css`](../src/styles/colors_and_type.css) | **The source** of every token, as CSS custom properties, with the reasoning in comments |
 | [`../README.md`](../README.md) | The full design guide: voice, visual foundations, iconography |
 | [`../SKILL.md`](../SKILL.md) | The `audax-os-design` skill: how an assistant should use all this |
 | [`../preview/`](../preview/) | One HTML card per token group (colour, type, buttons, chips…) |
-| `../assets/audax-os-logo*.png` | The mark: master 1254 px, 128/256/512 on light, white 512 on forest |
-| `../assets/fonts/` | Instrument Serif, Hanken Grotesk, JetBrains Mono as WOFF2, with their licences (SIL OFL) |
-| `../assets/backgrounds/*.webp` | Eight horizontal sumi-e washes |
-| `../assets/accent-images/*.webp` | Ten square orbs, ensos and groves |
-| `../assets/photos/` | Photographs used on the site (WebP) |
+| `../public/assets/audax-os-logo*.png` | The mark: master 1254 px, 128/256/512 on light, white 512 on forest |
+| `../public/assets/fonts/` | Instrument Serif, Hanken Grotesk, JetBrains Mono as WOFF2, with their licences (SIL OFL) |
+| `../public/assets/backgrounds/*.webp` | Eight horizontal sumi-e washes |
+| `../public/assets/accent-images/*.webp` | Ten square orbs, ensos and groves |
+| `../public/assets/photos/` | Photographs used on the site (WebP) |
 
 ## The short version
 
@@ -48,6 +48,6 @@ Start with the PDF: [`report/example.pdf`](report/example.pdf) is the brand kit 
 
 - **A PDF report:** see [`report/README.md`](report/README.md).
 - **Anything else with an assistant:** ask it to use the `audax-os-design` skill (`SKILL.md` at the root of this repo). It reads this kit.
-- **Another tool (Canva, Figma, slides):** take colours and type from `tokens.json`, the fonts from `assets/fonts/`, and the art from the WebP folders.
+- **Another tool (Canva, Figma, slides):** take colours and type from `tokens.json`, the fonts from `public/assets/fonts/`, and the art from the WebP folders.
 
-After changing `colors_and_type.css` or the `ART` map, run `python tools/brand_tokens.py` and rebuild `report/example.pdf`.
+After changing `colors_and_type.css` or the `ART` map (`src/lib/site.ts`), run `python tools/brand_tokens.py` and rebuild `report/example.pdf`.

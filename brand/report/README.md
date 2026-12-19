@@ -45,10 +45,10 @@ lang: en
 | `::: stats` then lines like `70% \| of any surface` … `:::` | A row of big serif numbers with captions |
 | `::: note Title` … `:::` | A soft forest panel |
 | `::: agent iris` … `:::` | An agent's words: white card with the forest-300 left edge |
-| `::: photo assets/photos/canopy.webp` then a caption line … `:::` | A photo with its caption |
+| `::: photo assets/photos/canopy.webp` (a path as the site serves it, from `public/`) then a caption line … `:::` | A photo with its caption |
 | `::: pagebreak` | Start a new page |
 
-Art keys are the names in the `ART` map in `components.jsx`:
+Art keys are the names in the `ART` map in `src/lib/site.ts`:
 
 - Washes: `wave`, `spray`, `crest`, `ribbons`, `burst`, `drift`.
 - Orbs: `orbHalf`, `orbScript`, `orbCanopy`, `orbDense`, `orbSlope`, `orbMesh`, `ensoOpen`, `ensoBold`, `groveDark`, `groveMist`.
@@ -64,7 +64,7 @@ Avoid `tide` and `thicket` as visible ink. Image paths are relative to the Markd
 
 ## Changing the look
 
-Every value comes from `colors_and_type.css` and `assets/fonts/fonts.css`. The print layout itself is in [`report.css`](report.css). When you change a device, rebuild `example.pdf` and look at every page:
+Every value comes from `src/styles/colors_and_type.css` and `public/assets/fonts/fonts.css`. The print layout itself is in [`report.css`](report.css). When you change a device, rebuild `example.pdf` and look at every page:
 
 ```
 python tools/make_pdf.py brand/report/example.md

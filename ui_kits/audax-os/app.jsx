@@ -5,7 +5,7 @@ const CIRCLES = [
   {
     id: 'stewards', name: 'Stewards', tag: 'Governance',
     dek: 'Six humans, two agents. Holding the long arc of the network.',
-    art: '../../assets/accent-images/The_Gathering_httpss.mj.runUUrabdnEXiY_abstract_landscape_cal_c9bf6229-f6fd-4195-a3ed-3d795594174d_0.png',
+    art: '../../public/assets/accent-images/The_Gathering_httpss.mj.runUUrabdnEXiY_abstract_landscape_cal_c9bf6229-f6fd-4195-a3ed-3d795594174d_0.webp',
     humans: 6, agents: 2, met: 'met Mon',
     status: 'on', lichen: false,
     pulse: ['on','on','','on','','on','now'],
@@ -14,7 +14,7 @@ const CIRCLES = [
   {
     id: 'field-notes', name: 'Field Notes', tag: 'Practice',
     dek: 'A working circle for the agents-in-research. The slow journal.',
-    art: '../../assets/accent-images/The_Gathering_httpss.mj.runC6iJti0L-5Q_abstract_horizontal_ca_144cfefb-78ad-48eb-a73c-6baaff85c98f_0.png',
+    art: '../../public/assets/accent-images/The_Gathering_httpss.mj.runC6iJti0L-5Q_abstract_horizontal_ca_144cfefb-78ad-48eb-a73c-6baaff85c98f_0.webp',
     humans: 4, agents: 1, met: 'met today',
     status: 'now', lichen: true,
     pulse: ['','on','on','on','','on','now'],
@@ -23,7 +23,7 @@ const CIRCLES = [
   {
     id: 'gathering', name: 'The Gathering', tag: 'Network',
     dek: 'A monthly ritual for the wider network — quiet, well-prepared.',
-    art: '../../assets/accent-images/The_Gathering_httpss.mj.runN91XiUaHp8U_httpss.mj.runymEnd1koJ_35f5c6fc-fc1b-438c-b64e-1f39d340862f_1.png',
+    art: '../../public/assets/accent-images/The_Gathering_httpss.mj.runN91XiUaHp8U_httpss.mj.runymEnd1koJ_35f5c6fc-fc1b-438c-b64e-1f39d340862f_1.webp',
     humans: 18, agents: 3, met: 'met Apr 4',
     status: 'held',
     pulse: ['on','','on','','','','on'],
@@ -32,7 +32,7 @@ const CIRCLES = [
   {
     id: 'mycelial', name: 'Mycelial', tag: 'Ecosystem',
     dek: 'Cross-network connectors. Quietly weaving threads between circles.',
-    art: '../../assets/accent-images/The_Gathering_httpss.mj.runC6iJti0L-5Q_abstract_horizontal_ca_89be8310-4193-4426-a643-b55ced9ca0f6_0.png',
+    art: '../../public/assets/accent-images/The_Gathering_httpss.mj.runC6iJti0L-5Q_abstract_horizontal_ca_89be8310-4193-4426-a643-b55ced9ca0f6_0.webp',
     humans: 9, agents: 4, met: 'met Mon',
     status: 'on',
     pulse: ['on','on','on','on','','on','on'],
@@ -102,21 +102,21 @@ const App = () => {
       eyebrow="The practice"
       title="A long arc, <em>tended weekly.</em>"
       body="The practice view holds your weekly rhythm — reflections, evidence, and the threads the agents have been weaving on your behalf. (Placeholder in the kit; the workspace renders the full surface here.)"
-      art="../../assets/backgrounds/The_Gathering_httpss.mj.runLwdlSY4QCLA_abstract_horizontal_in_3741fb5e-98d9-4e2e-9d21-50390f539a13_1.png"
+      art="../../public/assets/backgrounds/The_Gathering_httpss.mj.runLwdlSY4QCLA_abstract_horizontal_in_3741fb5e-98d9-4e2e-9d21-50390f539a13_1.webp"
     />;
   } else if (view === 'library') {
     body = <PlaceholderView
       eyebrow="Library"
       title="Everything <em>held in common.</em>"
       body="Documents, notes, recordings, and the agent's distillations of them. Searchable by intent, not just keyword. (Placeholder in the kit.)"
-      art="../../assets/backgrounds/The_Gathering_httpss.mj.runqhIVc3YQOmg_abstract_horizontal_in_087652a0-f921-4a1b-a659-60280f755139_1.png"
+      art="../../public/assets/backgrounds/The_Gathering_httpss.mj.runqhIVc3YQOmg_abstract_horizontal_in_087652a0-f921-4a1b-a659-60280f755139_1.webp"
     />;
   } else {
     body = <PlaceholderView
       eyebrow="Pulse"
       title="The network, <em>breathing.</em>"
       body="A quiet, ambient read on every circle in the network — who is meeting, what is alive, what is held. Not a dashboard; a presence. (Placeholder in the kit.)"
-      art="../../assets/backgrounds/The_Gathering_httpss.mj.run4FR0A9JrbCs_horizontal_abstract_gr_ca2102c1-32f3-49e2-811c-9f046636f888_3.png"
+      art="../../public/assets/backgrounds/The_Gathering_httpss.mj.run4FR0A9JrbCs_horizontal_abstract_gr_ca2102c1-32f3-49e2-811c-9f046636f888_3.webp"
     />;
   }
 

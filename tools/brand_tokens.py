@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Write brand/tokens.json from the live tokens in colors_and_type.css and the ART map.
+"""Write brand/tokens.json from the live tokens in src/styles/colors_and_type.css and
+the ART map in src/lib/site.ts.
 
     python tools/brand_tokens.py
 
@@ -9,8 +10,10 @@ that want data (Canva, Figma, a slide maker, another site) read the same values.
 import json, re
 from pathlib import Path
 
+from site_art import load_art
+
 ROOT = Path(__file__).resolve().parent.parent
-css = (ROOT / "colors_and_type.css").read_text(encoding="utf-8")
+css = (ROOT / "src" / "styles" / "colors_and_type.css").read_text(encoding="utf-8")
 root = re.search(r":root\s*\{(.*?)\n\}", css, re.S).group(1)
 raw = dict(re.findall(r"--([\w-]+):\s*([^;]+);", re.sub(r"/\*.*?\*/", "", root, flags=re.S)))
 raw = {k: " ".join(v.split()) for k, v in raw.items()}
@@ -20,11 +23,10 @@ def group(prefix):
     return {k: v for k, v in raw.items() if k.startswith(prefix)}
 
 
-jsx = (ROOT / "components.jsx").read_text(encoding="utf-8")
-art = dict(re.findall(r"(\w+):\s*'([^']+)'", re.search(r"const ART = \{(.*?)\n\};", jsx, re.S).group(1)))
+art = load_art()
 
 tokens = {
-    "_source": "Generated from colors_and_type.css and the ART map in components.jsx by tools/brand_tokens.py. Do not edit by hand.",
+    "_source": "Generated from src/styles/colors_and_type.css and the ART map in src/lib/site.ts by tools/brand_tokens.py. Do not edit by hand. Paths are as served (public/ is the web root).",
     "color": {
         "forest": group("forest-"), "lichen": group("lichen-"), "ember": group("ember-"),
         "ink": group("ink-"), "surface": group("surface-"),
