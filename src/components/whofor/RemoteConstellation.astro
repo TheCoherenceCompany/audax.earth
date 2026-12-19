@@ -1,0 +1,125 @@
+---
+/* Remote team "Mayan sun stone" diagram: three rings turning at different speeds. The
+   markup is the old t = 0 render; a plain script turns the rings (angles in degrees:
+   inner t*12, middle -(t*8), outer t*5). No-op under prefers-reduced-motion. */
+import { MONO, SERIF, FOREST, FOREST_MID, LICHEN, MUTED } from './consts';
+
+/* evenly-spaced tick lines on a circle */
+const ticks = (radius: number, count: number, inset: number, outset: number) =>
+  [...Array(count)].map((_, i) => {
+    const a = (i / count) * Math.PI * 2;
+    const c = Math.cos(a), s = Math.sin(a);
+    return { x1: c * (radius - inset), y1: s * (radius - inset), x2: c * (radius + outset), y2: s * (radius + outset) };
+  });
+const TEAM_ANGLES = [0, 60, 120, 180, 240, 300].map((d) => (d * Math.PI) / 180);
+const outerTicks = ticks(268, 20, 5, 7);
+const outerAccents = ticks(268, 4, 8, 14);
+const midTicks = ticks(200, 13, 5, 7);
+const diamonds = [0, 90, 180, 270].map((deg) => {
+  const a = (deg * Math.PI) / 180;
+  const cx = Math.cos(a) * 200, cy = Math.sin(a) * 200;
+  const tx = -Math.sin(a), ty = Math.cos(a);
+  return `${cx + tx * 6},${cy + ty * 6} ${cx + Math.cos(a) * 9},${cy + Math.sin(a) * 9} ${cx - tx * 6},${cy - ty * 6} ${cx - Math.cos(a) * 5},${cy - Math.sin(a) * 5}`;
+});
+const innerTicks = [0, 45, 90, 135, 180, 225, 270, 315].map((deg, i) => {
+  const a = (deg * Math.PI) / 180;
+  const isCard = i % 2 === 0;
+  return {
+    x1: Math.cos(a) * (138 - 7), y1: Math.sin(a) * (138 - 7),
+    x2: Math.cos(a) * (138 + (isCard ? 13 : 7)), y2: Math.sin(a) * (138 + (isCard ? 13 : 7)),
+    sw: isCard ? 2.4 : 1.4,
+  };
+});
+const rays = [0, 90, 180, 270].map((deg) => {
+  const a = (deg * Math.PI) / 180;
+  const cx0 = Math.cos(a) * 138, cy0 = Math.sin(a) * 138;
+  const tx = -Math.sin(a), ty = Math.cos(a);
+  return `${cx0 + tx * 7},${cy0 + ty * 7} ${cx0 + Math.cos(a) * 18},${cy0 + Math.sin(a) * 18} ${cx0 - tx * 7},${cy0 - ty * 7}`;
+});
+---
+<svg data-wf-remote viewBox="-330 -330 660 740" preserveAspectRatio="xMidYMid meet"
+     style="width:100%;max-width:560px;margin:0 auto;display:block">
+  <defs>
+    <radialGradient id="rc-core" cx="40%" cy="35%" r="65%">
+      <stop offset="0%" stop-color="#4A9E63" />
+      <stop offset="100%" stop-color="#1F4D2E" />
+    </radialGradient>
+    <radialGradient id="rc-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#E2EBDD" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#E2EBDD" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  {/* ambient glow */}
+  <circle cx="0" cy="0" r="320" fill="url(#rc-glow)" />
+
+  {/* static outer frame: two concentric hairlines */}
+  <circle cx="0" cy="0" r="314" fill="none" stroke="#C8D4C4" stroke-width="1.2" />
+  <circle cx="0" cy="0" r="308" fill="none" stroke="#C8D4C4" stroke-width="0.4" stroke-dasharray="1 10" />
+
+  {/* Ring 3: outer / slow CW / 20-division (Mayan month) / 6 team dots */}
+  <g data-ring="3" transform="rotate(0)">
+    <circle cx="0" cy="0" r="268" fill="none" stroke={LICHEN} stroke-width="0.9" />
+    {outerTicks.map((l) => <line x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} stroke={LICHEN} stroke-width={1.4} />)}
+    {/* larger accent marks at 5-step intervals */}
+    {outerAccents.map((l) => <line x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} stroke={LICHEN} stroke-width={2.2} />)}
+    {/* 6 team-member dots */}
+    {TEAM_ANGLES.map((a) => {
+      const x = Math.cos(a) * 268, y = Math.sin(a) * 268;
+      return (
+        <g>
+          <circle cx={x} cy={y} r="12" fill="#FBFAF3" stroke={FOREST} stroke-width="1.5" />
+          <circle cx={x} cy={y} r="4.5" fill={FOREST} />
+        </g>
+      );
+    })}
+  </g>
+
+  {/* Ring 2: middle / counter-CW / 13-division (Mayan trecena) / diamond accents */}
+  <g data-ring="2" transform="rotate(0)">
+    <circle cx="0" cy="0" r="200" fill="none" stroke={FOREST_MID} stroke-width="1" />
+    {midTicks.map((l) => <line x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} stroke={FOREST_MID} stroke-width={1.3} />)}
+    {/* 4 diamond accent marks at cardinal positions */}
+    {diamonds.map((points) => <polygon points={points} fill={FOREST_MID} />)}
+  </g>
+
+  {/* Ring 1: inner / fast CW / 8 cardinal marks + triangular sun-ray notches */}
+  <g data-ring="1" transform="rotate(0)">
+    <circle cx="0" cy="0" r="138" fill="none" stroke={FOREST} stroke-width="1.5" />
+    {/* 8 ticks, alternating long/short */}
+    {innerTicks.map((l) => <line x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} stroke={FOREST} stroke-width={l.sw} />)}
+    {/* 4 sun-ray triangles at cardinal positions */}
+    {rays.map((points) => <polygon points={points} fill={FOREST} opacity="0.85" />)}
+  </g>
+
+  {/* Core */}
+  <circle cx="0" cy="0" r="95" fill="url(#rc-core)" />
+  <circle cx="0" cy="0" r="92" fill="none" stroke="#4A9E63" stroke-width="1" />
+  <circle cx="0" cy="0" r="84" fill="none" stroke="#4A9E63" stroke-width="0.4" opacity="0.5" />
+  <text x="0" y="12" text-anchor="middle" font-family={SERIF} font-size="30" fill="#fff" font-style="italic">rhythm</text>
+
+  {/* bottom label */}
+  <text x="0" y="378" text-anchor="middle" font-family={MONO} font-size="10" letter-spacing="0.18em" fill={MUTED}>
+    REMOTE TEAM · INTENTIONAL COORDINATION
+  </text>
+</svg>
+
+<script>
+  const svg = document.querySelector<SVGSVGElement>('[data-wf-remote]');
+  if (svg && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const r1 = svg.querySelector('[data-ring="1"]')!, r2 = svg.querySelector('[data-ring="2"]')!, r3 = svg.querySelector('[data-ring="3"]')!;
+    let t = 0, last = performance.now(), raf = 0, visible = true;
+    const tick = (now: number) => {
+      t += (now - last) / 1000; last = now;
+      r1.setAttribute('transform', `rotate(${t * 12})`);
+      r2.setAttribute('transform', `rotate(${-(t * 8)})`);
+      r3.setAttribute('transform', `rotate(${t * 5})`);
+      raf = visible ? requestAnimationFrame(tick) : 0;
+    };
+    raf = requestAnimationFrame(tick);
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+    }).observe(svg);
+  }
+</script>

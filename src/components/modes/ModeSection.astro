@@ -1,0 +1,46 @@
+---
+/* One mode's long section (ModeSection in page-modes.jsx). The question heading was an
+   <h1>; it is an <h2 class="q-h1"> now so the page has a single <h1>. */
+import PullQuote from '../PullQuote.astro';
+interface Mode { n: string; key: string; glyph: string; name: string; art: string }
+interface Deep {
+  bg?: string; q: string; shortDef: string; body: string[]; holds: string[]; weak: string[];
+  adds: { name: string; body: string }; pullQuote: string;
+}
+interface Props { mode: Mode; deep: Deep }
+const { mode, deep } = Astro.props;
+---
+<section id={mode.key} class="section" style={deep.bg ? `background:${deep.bg}` : undefined}>
+  <div class="container">
+    <div class="sphere-header">
+      <span class="roman">MODE {mode.n}</span>
+      <h2 class="name">{mode.glyph} · {mode.name}</h2>
+    </div>
+    <h2 class="q-h1"><span set:html={deep.q} /></h2>
+    <p class="lede" style="margin-bottom:24px;max-width:760px;font-style:italic;font-weight:400;color:var(--forest-800)">
+      {deep.shortDef}
+    </p>
+    <div class="q-body" style="max-width:760px">
+      {deep.body.map((p) => <p set:html={p} />)}
+    </div>
+
+    <div class="sphere-deep">
+      <div class="col">
+        <div style={`aspect-ratio:4/3;background:url(${mode.art}) center/cover no-repeat;border-radius:16px;border:1px solid var(--border-1);margin-bottom:16px`}></div>
+        <div class="adds">
+          <h6>What Audax OS adds</h6>
+          <div class="name">{deep.adds.name}</div>
+          <p>{deep.adds.body}</p>
+        </div>
+      </div>
+      <div class="col">
+        <h6 class="holds">What this mode holds</h6>
+        <ul>{deep.holds.map((x) => <li>{x}</li>)}</ul>
+        <h6 class="weak">When this mode is weak</h6>
+        <ul>{deep.weak.map((x) => <li>{x}</li>)}</ul>
+      </div>
+    </div>
+
+    <PullQuote html={deep.pullQuote} />
+  </div>
+</section>

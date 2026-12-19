@@ -1,0 +1,34 @@
+---
+import { MONO, SERIF, FOREST, LICHEN, INK, MUTED } from './consts';
+const forms = ['Company', 'Nonprofit', 'DAO', 'Community', 'Studio', 'Cooperative', 'Network', 'Movement'];
+const funcs = ['Purpose', 'Agreements', 'Work', 'Value', 'Trust', 'Communication', 'Learning', 'Decisions', 'Boundaries', 'Memory'];
+const lh = 32;
+---
+<div style="max-width:880px;margin:0 auto">
+  <svg viewBox="0 0 880 360" preserveAspectRatio="xMidYMid meet" style="width:100%;display:block">
+    <text x="60" y="30" font-family={MONO} font-size="10" letter-spacing="0.22em" fill={MUTED}>FORMS</text>
+    <text x="820" y="30" text-anchor="end" font-family={MONO} font-size="10" letter-spacing="0.22em" fill={MUTED}>SHARED OPERATING NEEDS</text>
+    {forms.map((f, i) => {
+      const y = 60 + i * lh;
+      return (
+        <g>
+          <rect x="40" y={y - 13} width="180" height="22" rx="11" fill="#FBFAF3" stroke={LICHEN} stroke-width="1" />
+          <text x="130" y={y + 4} text-anchor="middle" font-family={SERIF} font-size="15" fill={INK}>{f}</text>
+          {funcs.map((_, j) => {
+            const yf = 60 + j * (lh * 8 / 10);
+            return <path d={`M 220 ${y} C 420 ${y}, 480 ${yf}, 660 ${yf}`} stroke={FOREST} stroke-width="0.4" opacity="0.18" fill="none" />;
+          })}
+        </g>
+      );
+    })}
+    {funcs.map((fn, j) => {
+      const y = 60 + j * (lh * 8 / 10);
+      return (
+        <g>
+          <rect x="660" y={y - 11} width="180" height="18" rx="9" fill={FOREST} />
+          <text x="750" y={y + 3} text-anchor="middle" font-family={MONO} font-size="10" letter-spacing="0.14em" fill="#fff">{fn.toUpperCase()}</text>
+        </g>
+      );
+    })}
+  </svg>
+</div>

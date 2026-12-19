@@ -1,0 +1,390 @@
+---
+/* Who For?. Ported from page-whofor.jsx: same markup, classes and text. Differences:
+   - the 17 question headings were <h1> (NumQ); now <h2 class="q-h1"> (one <h1>, the hero's);
+   - the two animated diagrams (EcosystemDiagram, RemoteConstellation) draw their t = 0 frame
+     in HTML and a plain script turns them (see the components);
+   - the hero button that scrolled to #whofor-intro is a link to it; the sign-up buttons are
+     links; React inline style numbers are written with units. */
+import Base from '../../layouts/Base.astro';
+import Eyebrow from '../../components/Eyebrow.astro';
+import Button from '../../components/Button.astro';
+import PullQuote from '../../components/PullQuote.astro';
+import WashRule from '../../components/WashRule.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import NumQ from '../../components/whofor/NumQ.astro';
+import EcosystemDiagram from '../../components/whofor/EcosystemDiagram.astro';
+import MetaCategoryDiagram from '../../components/whofor/MetaCategoryDiagram.astro';
+import ConvergingForces from '../../components/whofor/ConvergingForces.astro';
+import RemoteConstellation from '../../components/whofor/RemoteConstellation.astro';
+import FractionalPaths from '../../components/whofor/FractionalPaths.astro';
+import AgenticBoundary from '../../components/whofor/AgenticBoundary.astro';
+import SeedSapling from '../../components/whofor/SeedSapling.astro';
+import CommunityFlow from '../../components/whofor/CommunityFlow.astro';
+import LayeredLedgers from '../../components/whofor/LayeredLedgers.astro';
+import LineageRiver from '../../components/whofor/LineageRiver.astro';
+import NestedConstellation from '../../components/whofor/NestedConstellation.astro';
+import GrammarArchitecture from '../../components/whofor/GrammarArchitecture.astro';
+import PersonalCoherence from '../../components/whofor/PersonalCoherence.astro';
+import { MONO, SERIF } from '../../components/whofor/consts';
+import { ART, JOIN_URL } from '../../lib/site';
+import '../../styles/shims-whofor.css';
+
+const HERO_WHO = ART.drift;
+
+const AUDIENCES = [
+  { tag: 'Remote',     name: 'Remote-First Organizations', pain: 'Replacing office osmosis with intentional rhythm.', mod: 'Communication Architecture' },
+  { tag: 'Fractional', name: 'Fractional Collaborations',  pain: 'People contributing across many contexts.',         mod: 'Contribution Ecology Ledger' },
+  { tag: 'Agentic',    name: 'Agentic Organizations',      pain: 'AI as first-class collaborators, not browser-tab tools.', mod: 'Agent Role Card' },
+  { tag: 'Starting',   name: 'New Organization Starters',  pain: 'Better defaults from day one.',                     mod: 'Organization Starter Canvas' },
+  { tag: 'Startup',    name: 'Next-Generation Startups',   pain: 'Dynamic contribution, agents, fractional founders.', mod: 'Dynamic Contribution Ledger' },
+  { tag: 'Mission',    name: 'Nonprofits & Purpose-Led',   pain: 'Clearer without becoming corporate.',               mod: 'Mission & Stakeholder Map' },
+  { tag: 'Community',  name: 'Communities & Grassroots',   pain: 'Enough structure to act, not theatre.',             mod: 'Community Starter Canvas' },
+  { tag: 'Student',    name: 'Student & Learning Groups',  pain: 'Continuity through annual turnover.',               mod: 'Student Continuity Kit' },
+  { tag: 'DAO',        name: 'DAOs & Open Contribution',   pain: 'Counting contribution without gaming.',             mod: 'Contribution Ecology Ledger' },
+  { tag: 'Family',     name: 'Org Families & Studios',     pain: 'Shared grammar without forced sameness.',           mod: 'Organization Family Map' },
+  { tag: 'Builder',    name: 'Tool & Agent Builders',      pain: 'A grammar to design products around.',              mod: 'Audax Object Model' },
+  { tag: 'Designer',   name: 'Consultants & Org Designers',pain: 'Implementation, not only inspiration.',             mod: 'Diagnostic Wheel' }
+];
+---
+<Base page="whofor">
+  {/* ─── 1 · HERO ─────────────────────────────────────────────────────── */}
+  <section class="hero" style={`--hero-image:url(${HERO_WHO});min-height:92vh;align-items:center`}>
+    <div class="hero-wash"></div>
+    <div class="hero-fade"></div>
+    <div class="hero-vertical"><span>Who Audax OS is designed to serve</span></div>
+    <div class="container">
+      <div class="hero-inner" style="max-width:980px">
+        <Eyebrow>Who for?</Eyebrow>
+        <h1 class="display lg">
+          Who is Audax OS<br /><em>actually for?</em>
+        </h1>
+        <p class="lede" style="max-width:760px">
+          Any group of people and agents trying to coordinate around shared purpose, contribution, work, learning and value.
+        </p>
+        <p class="lede" style="max-width:760px;margin-top:14px">
+          Companies. Nonprofits. DAOs. Communities. Studios. Student groups. Research collectives. Ecosystem networks. Different forms - the same deeper coordination question.
+        </p>
+        <EcosystemDiagram />
+        <div class="hero-ctas" style="margin-top:40px">
+          <Button size="lg" icon="arrow-down" href="#whofor-intro">See who it serves</Button>
+          <Button size="lg" variant="join" href={JOIN_URL} external>Join the dialogue</Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* ─── 2 · META-CATEGORY ───────────────────────────────────────────── */}
+  <section id="whofor-intro" class="section manifesto">
+    <div class="container">
+      <NumQ n="02" kicker="Meta-category">What counts as an <em>organization?</em></NumQ>
+      <div class="q-body" style="max-width:780px">
+        <p>An organization is any group trying to coordinate around shared purpose, activity and value. Most organizational tools were built around the company. The world is full of organizations that do not behave like one.</p>
+        <p class="lead">The forms differ. <em>The operating questions rhyme.</em></p>
+      </div>
+      <div style="margin:56px 0">
+        <MetaCategoryDiagram />
+      </div>
+      <PullQuote>A legal form tells you what something is registered as. <em>An operating system reveals how it actually lives.</em></PullQuote>
+    </div>
+  </section>
+
+  {/* ─── 3 · CONVERGING FORCES ───────────────────────────────────────── */}
+  <section class="section">
+    <div class="container">
+      <NumQ n="03" kicker="Convergence">Why are so many different groups facing <em>the same problem?</em></NumQ>
+      <div class="q-body" style="max-width:780px">
+        <p>Three shifts are converging. Work has become distributed. Contribution has become fractional. Agents have entered the room.</p>
+        <p>The old organizational model was already struggling. Remote work exposed the cracks. Fractional work widened them. AI agents now make redesign unavoidable.</p>
+      </div>
+      <div style="margin:48px 0">
+        <ConvergingForces />
+      </div>
+      <PullQuote>The future organization is not defined by its legal wrapper. <em>It is defined by how humans and agents coordinate.</em></PullQuote>
+    </div>
+  </section>
+
+  {/* ─── 4 · AUDIENCE GRID ───────────────────────────────────────────── */}
+  <section class="section" style="background:var(--surface-paper)">
+    <div class="container">
+      <NumQ n="04" kicker="Audiences">Who would <em>use Audax OS?</em></NumQ>
+      <div class="q-body" style="max-width:780px;margin-bottom:48px">
+        <p>Some will use it as a starter framework. Some as a diagnostic lens. Some as a redesign method. Some as a technical architecture. Some as a shared language across ecosystems.</p>
+      </div>
+      <div class="join-grid">
+        {AUDIENCES.map((a, i) => (
+          <div class="join-card">
+            <div class="num" style={`font-family:${MONO};font-size:11px;font-weight:500;color:var(--forest-700);margin-bottom:8px;letter-spacing:0.18em`}>
+              {String(i + 1).padStart(2, '0')} · {a.tag.toUpperCase()}
+            </div>
+            <h4>{a.name}</h4>
+            <p>{a.pain}</p>
+            <div style={`margin-top:14px;padding-top:14px;border-top:1px solid var(--border-2);font-size:12px;color:var(--ink-500);font-family:${MONO};letter-spacing:0.06em`}>
+              <span style="color:var(--ink-400)">first module · </span>
+              <span style="color:var(--forest-700)">{a.mod}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* Was ART.tide - see the note on visible ink in CLAUDE.md: it's a scan
+      with a hard mis-coloured line across the band. spray has the same
+      palette without that defect. */}
+  <WashRule image={ART.spray} from="paper" to="parchment" />
+
+  {/* ─── 5 · REMOTE-FIRST ────────────────────────────────────────────── */}
+  <section class="section">
+    <div class="container">
+      <NumQ n="05" kicker="Remote-first">Are you remote-first but still running on <em>office assumptions?</em></NumQ>
+      <div class="q-body" style="max-width:780px">
+        <p>A physical office used to provide hidden coordination: noticing who was stressed, context in corridors, trust through small encounters. Remote-first organizations do not get this for free. They need to design it.</p>
+        <p>Without intentional structure, remote work becomes a strange soup of meetings, missing context, lonely contributors and hidden overload. That is not remote work failing. <strong>That is underdesigned organization.</strong></p>
+      </div>
+      <div style="margin:48px 0 32px">
+        <RemoteConstellation />
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px">
+        <div style="background:var(--forest-050);border:1px solid var(--forest-200);border-radius:14px;padding:28px 28px">
+          <h6 style="font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--forest-800);margin:0 0 16px">What Audax OS helps remote teams see</h6>
+          {['what matters now', 'who is committed to what', 'where context lives', 'which decisions have been made', 'where people are overloaded', 'what agents can summarize & remember'].map(x => (
+            <div style="padding:8px 0;border-bottom:1px solid var(--forest-200);font-size:14px;color:var(--ink-800)">· {x}</div>
+          ))}
+        </div>
+        <div style="background:var(--surface-white);border:1px solid var(--border-1);border-radius:14px;padding:28px 28px">
+          <h6 style="font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:var(--ink-500);margin:0 0 16px">Useful modules</h6>
+          {['Team Agreements', 'Communication Architecture', 'Commitment Ledger', 'Decision Log', 'Remote Onboarding Pathway', 'Meeting & Async Rhythm', 'Agent Meeting Memory'].map(x => (
+            <div style={`padding:8px 0;border-bottom:1px solid var(--border-2);font-size:14px;color:var(--ink-700);font-family:${MONO};letter-spacing:0.04em`}>{x}</div>
+          ))}
+        </div>
+      </div>
+      <PullQuote>Remote work does not remove the need for organization. <em>It removes the illusion that organization happens automatically.</em></PullQuote>
+    </div>
+  </section>
+
+  <WashRule image={ART.wave} from="parchment" to="paper" />
+
+  {/* ─── 6 · FRACTIONAL ──────────────────────────────────────────────── */}
+  <section class="section" style="background:var(--surface-paper)">
+    <div class="container">
+      <NumQ n="06" kicker="Fractional">Are people contributing without belonging to <em>one full-time box?</em></NumQ>
+      <div class="q-body" style="max-width:780px">
+        <p>One person may be a founder in one project, an advisor in another, a contributor in a third, a community member in a fourth and a curious observer in a fifth. The old model asks: what is your job title? The new model asks a much better - and heavier - question.</p>
+        <p>Goodwill alone is a poor ledger. It works until money, ownership, pressure, or memory disagreements arrive wearing boots.</p>
+      </div>
+      <div style="margin:48px 0 32px">
+        <FractionalPaths />
+      </div>
+      <PullQuote>Fractional work does not need less structure. <em>It needs lighter, clearer, more humane structure.</em></PullQuote>
+    </div>
+  </section>
+
+  {/* ─── 7 · AGENTIC ─────────────────────────────────────────────────── */}
+  <section class="section">
+    <div class="container">
+      <NumQ n="07" kicker="Agentic">Are AI agents becoming <em>part of the work itself?</em></NumQ>
+      <div class="q-body" style="max-width:780px">
+        <p>A chatbot can survive a vague prompt. An organizational agent cannot. When agents support meetings, research, drafting, coordination, decisions, the organization needs a new level of clarity: roles, access, authority, memory, escalation, accountability.</p>
+        <p class="lead">Humans hold judgment, meaning, care, ethics, imagination, responsibility. <em>Agents extend memory, synthesis, coordination, patterns, translation, preparation.</em></p>
+      </div>
+      <div style="margin:48px 0">
+        <AgenticBoundary />
+      </div>
+      <PullQuote>Agents need better organizational habitats, <em>not just better prompts.</em></PullQuote>
+    </div>
+  </section>
+
+  {/* ─── 8 · STARTERS ────────────────────────────────────────────────── */}
+  <section class="section" style="background:var(--surface-paper)">
+    <div class="container">
+      <NumQ n="08" kicker="Starting">Are you starting something <em>before the operating system exists?</em></NumQ>
+      <div class="q-body" style="max-width:780px">
+        <p>Most new organizations start with a name, a logo, a WhatsApp group, a shared drive, a half-written strategy and a faint hope that governance will somehow emerge politely after lunch. It usually does not.</p>
+        <p>Audax OS helps new organization starters begin with better defaults. Not a giant system. A starter kit for organizational coherence.</p>
+      </div>
+      <div style="margin:48px 0">
+        <SeedSapling />
+      </div>
+      <PullQuote>Starting an organization should not require heroic improvisation <em>and three years of avoidable confusion.</em></PullQuote>
+    </div>
+  </section>
+
+  {/* Was ART.thicket - see the note on visible ink in CLAUDE.md: same
+      scan-edge defect as tide. crest has the same palette without it. */}
+  <WashRule image={ART.crest} flip from="paper" to="parchment" />
+
+  {/* ─── 9 · STARTUPS ────────────────────────────────────────────────── */}
+  <section class="section">
+    <div class="container">
+      <NumQ n="09" kicker="Startups">Are you building a startup that does not look like <em>a 20th-century company?</em></NumQ>
+      <div class="q-body" style="max-width:780px;margin-bottom:40px">
+        <p>Remote from day one. Fractional founders, advisors, contractors, AI agents. Pre-revenue. Dynamic contribution before conventional compensation is possible. The traditional startup stack handles product better than it handles contribution, agreements, learning, culture and value fairness.</p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(4, 1fr);gap:12px;margin:24px 0 40px">
+        {['Product', 'Capital', 'Market', 'Team', 'Contribution', 'Agents', 'Learning', 'Governance'].map((s, i) => (
+          <div style={`padding:24px 18px;background:${i < 4 ? 'var(--surface-white)' : 'var(--forest-050)'};border:1px solid ${i < 4 ? 'var(--border-1)' : 'var(--forest-200)'};border-radius:12px;text-align:center`}>
+            <div style={`font-family:${MONO};font-size:10px;color:${i < 4 ? 'var(--ink-400)' : 'var(--forest-700)'};letter-spacing:0.18em;margin-bottom:6px`}>
+              {i < 4 ? 'CLASSIC' : 'NEW'}
+            </div>
+            <div style={`font-family:${SERIF};font-size:19px;color:var(--ink-900)`}>{s}</div>
+          </div>
+        ))}
+      </div>
+      <PullQuote>The next startup advantage may not be only product speed. <em>It may be organizational coherence.</em></PullQuote>
+    </div>
+  </section>
+
+  {/* ─── 10 · NONPROFITS ─────────────────────────────────────────────── */}
+  <section class="section" style="background:var(--surface-paper)">
+    <div class="container">
+      <NumQ n="10" kicker="Mission-led">Are you coordinating mission without <em>enough infrastructure?</em></NumQ>
+      <div class="q-body" style="max-width:780px">
+        <p>Nonprofits and purpose-led organizations often carry complex work with fragile infrastructure: staff, volunteers, donors, boards, partners, communities, campaigns, funders, reporting. High emotional load. Limited budgets. Shifting funding cycles.</p>
+        <p>Purpose-led work needs more than inspiration. <strong>It needs an operating system that protects the purpose from overload, drift and informal power.</strong></p>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin:40px 0">
+        {[
+          { h: 'What it helps see', items: ['what the mission currently requires', 'who is carrying which responsibilities', 'where volunteer energy is fading', 'what funders need to understand', 'where purpose is being stretched thin'] },
+          { h: 'Useful modules', items: ['Mission & Stakeholder Map', 'Volunteer Contribution Ledger', 'Program Mission Canvas', 'Board–Staff Agreement', 'Impact Learning Loop', 'Agent-Assisted Reporting'] }
+        ].map((col, i) => (
+          <div style={`background:${i ? 'var(--forest-050)' : 'var(--surface-white)'};border:1px solid ${i ? 'var(--forest-200)' : 'var(--border-1)'};border-radius:14px;padding:28px 28px`}>
+            <h6 style={`font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:${i ? 'var(--forest-800)' : 'var(--ink-500)'};margin:0 0 16px`}>{col.h}</h6>
+            {col.items.map(x => (
+              <div style={`padding:8px 0;border-bottom:1px solid var(--border-2);font-size:14px;color:var(--ink-800);font-family:${i ? 'inherit' : MONO};letter-spacing:${i ? 0 : '0.04em'}`}>· {x}</div>
+            ))}
+          </div>
+        ))}
+      </div>
+      <PullQuote>Purpose does not remove the need for structure. <em>It raises the ethical demand for better structure.</em></PullQuote>
+    </div>
+  </section>
+
+  <WashRule image={ART.ribbons} flip from="paper" to="parchment" />
+
+  {/* ─── 11 · COMMUNITIES & STUDENTS ─────────────────────────────────── */}
+  <section class="section">
+    <div class="container">
+      <NumQ n="11" kicker="Communities">Are you a community that wants to do <em>more than gather?</em></NumQ>
+      <div class="q-body" style="max-width:780px">
+        <p>Communities often begin with belonging. That is beautiful. But when a community wants to act, it needs structure - not corporate structure, not heavy governance theatre, just enough coherence to turn shared energy into shared action.</p>
+        <p>Student groups especially need this. They are laboratories for the next generation of organizing. But they suffer from fast turnover, weak continuity, lost knowledge and structures that reset every year like <em>organizational amnesia with merch.</em></p>
+      </div>
+      <div style="margin:48px 0">
+        <CommunityFlow />
+      </div>
+      <PullQuote>Community is not the opposite of organization. <em>It is one of the oldest forms of it.</em></PullQuote>
+    </div>
+  </section>
+
+  {/* ─── 12 · DAOs ───────────────────────────────────────────────────── */}
+  <section class="section" style="background:var(--surface-paper)">
+    <div class="container">
+      <NumQ n="12" kicker="Open contribution">Are you experimenting with <em>tokens, bounties, or dynamic ownership?</em></NumQ>
+      <div class="q-body" style="max-width:780px">
+        <p>DAOs and crypto communities have already explored many of the problems Audax OS cares about: bounties, reputation, treasury allocation, retroactive funding, peer recognition, decentralized governance. Slicing Pie offers a useful logic for early teams where people contribute at-risk before normal compensation is possible.</p>
+        <p>But these systems also reveal the hard truth: <strong>counting contribution is not enough.</strong> Someone must decide what counts. Someone must verify. Someone must handle disputes. Someone must prevent gaming. Someone must translate contribution into value without destroying trust.</p>
+      </div>
+      <div style="margin:40px 0">
+        <LayeredLedgers />
+      </div>
+      <PullQuote>The future of contribution accounting is not only tokens or cap tables. <em>It is trust made discussable.</em></PullQuote>
+    </div>
+  </section>
+
+  <WashRule image={ART.crest} tall from="paper" to="white" />
+
+  {/* ─── 13 · LINEAGE ────────────────────────────────────────────────── */}
+  <section class="section manifesto">
+    <div class="container">
+      <NumQ n="13" kicker="Lineage">What comes after Teal <em>when agents enter the room?</em></NumQ>
+      <div class="q-body" style="max-width:780px">
+        <p>Audax OS sits in a lineage. Agile challenged rigid planning. Teal helped imagine self-management and evolutionary purpose. Deliberately Developmental Organizations placed human growth at the center. Regenerative leadership reframed organizations as living systems. Slicing Pie and DAOs experimented with contribution accounting and open coordination.</p>
+        <p class="lead">Audax OS should not discard the earlier wisdom. <em>It should compost it.</em></p>
+      </div>
+      <div style="margin:48px 0">
+        <LineageRiver />
+      </div>
+      <PullQuote>Audax OS is not a rejection of Teal. <em>It is one possible evolution of Teal for the agentic, fractional, distributed age.</em></PullQuote>
+    </div>
+  </section>
+
+  {/* ─── 14 · ORG FAMILIES & ECOSYSTEMS ──────────────────────────────── */}
+  <section class="section">
+    <div class="container">
+      <NumQ n="14" kicker="Constellations">Are you coordinating across <em>more than one organization?</em></NumQ>
+      <div class="q-body" style="max-width:780px">
+        <p>Some users of Audax OS will not be single organizations. They will be organization families: a venture studio with several startups. A foundation supporting multiple initiatives. A regenerative network connecting land projects, communities, funders. A federation of local chapters. A field-building ecosystem.</p>
+        <p>The question shifts from <em>how does our team work?</em> to <em>how do multiple organizations share learning, talent, capital, infrastructure, trust and agents while maintaining autonomy?</em></p>
+      </div>
+      <div style="margin:48px 0">
+        <NestedConstellation />
+      </div>
+      <PullQuote>The future may belong less to isolated companies <em>and more to coherent constellations.</em></PullQuote>
+    </div>
+  </section>
+
+  {/* ─── 15 · TOOL BUILDERS ──────────────────────────────────────────── */}
+  <section class="section" style="background:var(--surface-paper)">
+    <div class="container">
+      <NumQ n="15" kicker="Builders">Are you building tools <em>for the new organization?</em></NumQ>
+      <div class="q-body" style="max-width:780px">
+        <p>The problem is not tool scarcity. It is fragmentation. Tools do not share enough language around contribution, commitments, missions, decisions, learning, value, roles, permissions and agents. Audax OS can give builders a shared grammar to design around.</p>
+      </div>
+      <div style="margin:48px 0">
+        <GrammarArchitecture />
+      </div>
+      <PullQuote>Audax OS should become infrastructure others can build with, <em>not a castle others must move into.</em></PullQuote>
+    </div>
+  </section>
+
+  <WashRule image={ART.burst} from="paper" to="parchment" />
+
+  {/* ─── 16 · CONSULTANTS ────────────────────────────────────────────── */}
+  <section class="section">
+    <div class="container">
+      <NumQ n="16" kicker="Practitioners">Are you helping organizations <em>redesign themselves?</em></NumQ>
+      <div class="q-body" style="max-width:780px;margin-bottom:40px">
+        <p>Audax OS is for consultants, facilitators, organization designers, coaches, governance practitioners and regenerative leadership practitioners. It gives a map across five spheres, five layers and three modes - and practical objects to design with.</p>
+        <p>This helps practitioners move beyond inspiration into implementation. Not because inspiration is bad - but because inspiration without structure becomes <em>expensive incense.</em></p>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:16px;margin:32px 0">
+        {[
+          { h: 'Diagnose', items: ['Diagnostic Wheel', 'Spheres × Layers Assessment', 'Modes Mapping'] },
+          { h: 'Design', items: ['Starter Kit', 'Contribution Accounting', 'Agent Governance Workshop'] },
+          { h: 'Implement', items: ['Remote & Fractional Audit', 'Ecosystem Coherence Mapping', 'Tool Implementation'] }
+        ].map((col, i) => (
+          <div style={`background:${i === 1 ? 'var(--forest-050)' : 'var(--surface-white)'};border:1px solid ${i === 1 ? 'var(--forest-200)' : 'var(--border-1)'};border-radius:14px;padding:28px 24px`}>
+            <div style={`font-family:${MONO};font-size:11px;letter-spacing:0.22em;color:var(--forest-700);margin-bottom:6px`}>STAGE {String(i + 1).padStart(2, '0')}</div>
+            <h4 style={`font-family:${SERIF};font-size:24px;color:var(--ink-900);margin:0 0 16px;font-weight:400;letter-spacing:-0.02em`}>{col.h}</h4>
+            {col.items.map(x => (
+              <div style={`padding:8px 0;border-bottom:1px solid var(--border-2);font-size:13px;color:var(--ink-700);font-family:${MONO};letter-spacing:0.04em`}>{x}</div>
+            ))}
+          </div>
+        ))}
+      </div>
+      <PullQuote>The next organization design practice must understand humans, agents, value, learning, governance and tools <em>as one field.</em></PullQuote>
+    </div>
+  </section>
+
+  {/* ─── 17 · INDIVIDUALS ────────────────────────────────────────────── */}
+  <section class="section" style="background:var(--surface-paper)">
+    <div class="container">
+      <NumQ n="17" kicker="The contributor">What about <em>the individual?</em></NumQ>
+      <div class="q-body" style="max-width:780px">
+        <p>Audax OS is also for people trying to live inside the new world of work without becoming a scattered pile of obligations with a nice LinkedIn headline.</p>
+        <p>In fractional work, one person may hold commitments across many teams. They need visibility: what have I promised, where am I over capacity, what is paid, what is speculative, where am I under-recognized, where do I need to renegotiate before trust breaks.</p>
+        <p class="lead">This is not productivity optimization. <em>It is livelihood clarity.</em></p>
+      </div>
+      <div style="margin:48px 0">
+        <PersonalCoherence />
+      </div>
+      <PullQuote>People do not need to become more productive machines. <em>They need clearer ways to live inside many commitments.</em></PullQuote>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Help build the OS<br />for the <em>organizations that come next.</em>"
+    body="If you recognize yourself in any of these - come help write the protocols. The grammar is still being shaped."
+    primary="Join & Build the OS"
+  />
+</Base>

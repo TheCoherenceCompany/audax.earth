@@ -1,0 +1,23 @@
+---
+import { MONO, SERIF, FOREST, INK, MUTED } from './consts';
+const streams = [
+  { label: 'Agile',                  y: 60,  c: '#9CBFA3' },
+  { label: 'Teal',                   y: 100, c: '#6BA37C' },
+  { label: 'Deliberately Developmental', y: 140, c: '#4A9E63' },
+  { label: 'Regenerative leadership', y: 180, c: '#3F8657' },
+  { label: 'Slicing Pie · dynamic equity', y: 220, c: '#2D6B41' },
+  { label: 'DAOs · open contribution', y: 260, c: '#1F4D2E' }
+];
+---
+<svg viewBox="0 0 760 360" preserveAspectRatio="xMidYMid meet" style="width:100%;display:block">
+  {streams.map(s => (
+    <g>
+      <path d={`M 40 ${s.y} C 260 ${s.y}, 360 ${s.y + (170 - s.y) * 0.9}, 600 170`} stroke={s.c} stroke-width="2.2" fill="none" opacity="0.85" />
+      <text x="32" y={s.y + 4} text-anchor="end" font-family={MONO} font-size="10" letter-spacing="0.12em" fill={INK}>{s.label.toUpperCase()}</text>
+    </g>
+  ))}
+  <circle cx="640" cy="170" r="52" fill={FOREST} />
+  <text x="640" y="166" text-anchor="middle" font-family={SERIF} font-size="20" fill="#fff" font-style="italic">Audax</text>
+  <text x="640" y="186" text-anchor="middle" font-family={MONO} font-size="9" letter-spacing="0.28em" fill="#A8CDB0">OS</text>
+  <text x="380" y="330" text-anchor="middle" font-family={MONO} font-size="10" letter-spacing="0.18em" fill={MUTED}>COMPOSTING WISDOM · NOT REJECTING IT</text>
+</svg>

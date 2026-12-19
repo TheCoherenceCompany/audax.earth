@@ -1,0 +1,10 @@
+---
+/* Numbered question heading (NumQ in page-whofor.jsx). The old one was an <h1> for every
+   section; the page's <h1> is the hero's, so these are <h2 class="q-h1"> (same look). */
+interface Props { n: string; kicker: string }
+const { n, kicker } = Astro.props;
+---
+<h2 class="q-h1">
+  <span class="num">{n} · {kicker}</span>
+  <slot />
+</h2>
