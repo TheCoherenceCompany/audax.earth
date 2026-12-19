@@ -54,7 +54,8 @@ for (const k of keys) {
   const text = textOf(html);
   if (text.length < 500) err(k, `only ${text.length} characters of text without JavaScript`);
   for (const m of all(html, /href="#([a-z-]+)(?:\/[^"]*)?"/g)) {
-    if (keys.includes(m[1])) err(k, `old hash-route link href="#${m[1]}"`);
+    // An in-page anchor whose id happens to equal a route key (#why on /living-intelligence/) is fine.
+    if (keys.includes(m[1]) && !html.includes(`id="${m[1]}"`)) err(k, `old hash-route link href="#${m[1]}"`);
   }
   for (const m of all(html, /href="(\/[^"#?]*)(?:[#?][^"]*)?"/g)) {
     const target = m[1];

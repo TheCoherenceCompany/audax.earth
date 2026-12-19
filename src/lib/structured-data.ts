@@ -51,10 +51,9 @@ export const campEvent: Json = {
       addressCountry: 'US',
     },
   },
-  organizer: { '@id': ORG_ID, '@type': 'Organization', name: SITE_NAME, url: `${SITE_URL}/` },
-  offers: {
-    '@type': 'Offer',
-    url: 'https://invite.the-gathering.earth/camp-audax-usa-2026/',
-    availability: 'https://schema.org/InStock',
-  },
+  // page-camp.jsx: Camp Audax is convened by The Coherence Company, inside The Gathering US
+  // (convened by RegenWorld). The ticket price is still TBC, so the offer names no price.
+  organizer: { '@type': 'Organization', name: 'The Coherence Company', url: 'https://coherence.tv/' },
+  superEvent: { '@type': 'Event', name: 'The Gathering US', organizer: { '@type': 'Organization', name: 'RegenWorld', url: 'https://regenworld.net/' } },
+  offers: { '@type': 'Offer', url: 'https://invite.the-gathering.earth/camp-audax-usa-2026/' },
 };
