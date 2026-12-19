@@ -33,3 +33,14 @@ a.cph-sp-drawer-cta, a.cph-sp-drawer-cta:hover {
   border-bottom: 0; color: var(--fg-on-ember); text-decoration: none;
   font-size: 13.3333px; line-height: normal;
 }
+
+/* The hero photograph faced in only when the island had hydrated (the script adds
+   .cph-lit), which on a slow phone left the largest paint waiting on ~230 KB of JS while
+   five megabytes of photographs competed for the line (Lighthouse mobile LCP 17 s, live
+   7 s). Fade the stage in from first paint instead, with the same 1.2 s ease; .cph-lit
+   then holds it at full opacity as before. Reduced motion: present at once. */
+@keyframes cph-stage-in { from { opacity: 0; } to { opacity: 1; } }
+html.cph-js .cph-hero .cph-stage { animation: cph-stage-in 1200ms var(--ease-out) both; }
+@media (prefers-reduced-motion: reduce) {
+  html.cph-js .cph-hero .cph-stage { animation: none; opacity: 1; }
+}

@@ -26,5 +26,7 @@ try {
 ---
 <Base page="camp">
   <script is:inline slot="head">document.documentElement.classList.add('cph-js');</script>
+  {/* The first hero photograph is the page's largest paint: fetch it first. */}
+  <link slot="head" rel="preload" as="image" href="/assets/photos/feast.webp" fetchpriority="high" />
   <PageCamp client:load initialTeam={initialTeam} initialTeamError={initialTeamError} />
 </Base>

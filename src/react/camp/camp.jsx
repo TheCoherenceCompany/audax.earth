@@ -1105,6 +1105,11 @@ export const CampHero = ({ children, onDots }) => {
     const meta1 = q('.cph-hero-meta');
     const meta2 = q('.cph-hero-meta-2');
     const restore = [meta1, meta2].filter(Boolean).map(el => [el, el.innerHTML]);
+    // Astro pilot: the server-rendered lines are already on screen when this runs, so
+    // typing them from empty would collapse and regrow them (a layout shift). Hold each
+    // line's height while it types, and let go when the second line has finished.
+    [meta1, meta2].forEach(el => { if (el) el.style.minHeight = `${el.offsetHeight}px`; });
+    const unpin = () => [meta1, meta2].forEach(el => { if (el) el.style.minHeight = ''; });
 
     // 2. force a reflow so the armed state is computed, then release.
     //    Deliberately NOT requestAnimationFrame: rAF is throttled in
@@ -1121,7 +1126,7 @@ export const CampHero = ({ children, onDots }) => {
     cphRise(q('.lede'), after + 80);
     // chain on actual completion, not on predicted elapsed time — timers
     // are throttled in background tabs and the two lines would overlap
-    cphType(meta1, after + 320, 900, () => cphType(meta2, 140, 620));
+    cphType(meta1, after + 320, 900, () => cphType(meta2, 140, 620, unpin));
     cphRise(q('.hero-ctas'), after + 1400);
     // the clause starts writing a beat after the fixed half has landed,
     // so the two are never typing over each other

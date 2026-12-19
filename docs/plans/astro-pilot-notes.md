@@ -5,7 +5,8 @@ output. Phase 2 lifts these into `Vorski-Imagineering/calliope-vox` (starter, wo
 `website-migrate` and `website-seo` skills). Each entry says what was decided and why, and
 what fought back.
 
-Status: steps 1–2 of the phase (baseline, one page) done on 2026-12-19. Later steps add to this file.
+Status (2026-12-19): steps 1–5 done. All 16 routes ported, head/SEO/CI in place, verified against
+the baseline. Per-group detail (what each port did and what fought it) is in `pilot-notes/`.
 
 ## Layout of the repo during the migration
 
@@ -127,3 +128,67 @@ The prototype was measured on `astro preview` on localhost and the live site ove
 network, so LCP is not a like-for-like comparison. The mobile TBT rise is the hero
 animation starting immediately under Lighthouse's CPU throttling (the SPA started it only
 after React loaded): the documented hero-canvas exception, or start it on idle.
+
+## How the 15 other pages were ported (step 3)
+
+Six agents worked in parallel, each in its own git worktree and branch, on disjoint files,
+from one common brief (`astro-port-brief-common.md` in the session notes; the rules below).
+The lead merged each branch; there were no conflicts. Shared files (layout, routes, shims,
+config) were the lead's alone. **This is the pattern for phase 3 and 4: brief once, port in
+parallel by page group, verify per group against the baseline, merge.**
+
+| Group | Pages | How | Client JS | Notes |
+|---|---|---|---|---|
+| why | `/` | `.astro` | hero module, 5 KB | pilot page |
+| agents | 5 report pages | `.astro`, report data converted to `src/data/*.ts` by script | none | `pilot-notes/agents.md` |
+| framework | spheres, layers, map | `.astro`, SVG diagrams in `src/components/diagrams/`, chapter data in `src/data/` | none | diagram clicks became SVG `<a href="#id">` |
+| modes-whofor | modes, whofor | `.astro`; two animated diagrams render t=0 in HTML and a script animates | small scripts | animation now respects reduced motion and pauses off-screen |
+| build-join | build, join | `.astro`; join form behaviour as a script | small script | the form sends nothing (as before) |
+| camp | camp, sorrel | camp: React SSR + `client:load` island; sorrel: same React components rendered at build time with **no** client directive | camp: React; sorrel 0.9 KB | team roster fetched at build time and again in the browser |
+| living | living-intelligence | React SSR + `client:load` island | React + 97 KB island | CPU smoke worker rebuilt as a real module |
+
+Rules that held across all groups (put them in the `website-migrate` skill):
+- Same markup and class names; global CSS untouched; per-group shim CSS for what changed.
+- `onNav`/hash links → `href()`; `window.open` → `target="_blank"` links; navigation buttons → `<a>`.
+- Every heading that was an extra `<h1 class="q-h1">` became `<h2 class="q-h1">`: one `<h1>` per page, no visual change.
+- React islands only for the two pages whose state is everywhere (camp, Living Intelligence). A
+  stateful page can still be **rendered by React at build time without hydration** when it has
+  no state of its own (sorrel): zero React in the browser, reuse of the island's components.
+- **No-JS end states.** site.css hides reveal-animated elements until a script arms them; with
+  JS off they would stay invisible. Camp adds `cph-js` to `<html>` from an inline script and
+  shows everything under `html:not(.cph-js)`; Living uses `<noscript><style>`. Pick one for the
+  starter (the class switch is cleaner: one rule set, no duplication).
+- Hydration safety: no `window`/`document`/`matchMedia`/`Math.random` in render or `useState`
+  initialisers; seeded randomness in `useMemo`; browser-only work in effects.
+- Grep for code that stringifies functions (`'' + fn`) before bundling: minifiers rename.
+- Data-heavy pages: convert the data mechanically (script), never retype.
+
+## Head, discovery and forwarding (step 3)
+
+- `Base.astro` writes title, description, self canonical, Open Graph/Twitter with a 1200×630
+  card and alt text per route (`image`, `imageAlt` in `routes.ts`, default `/assets/og/audax-os.jpg`),
+  and JSON-LD: `Organization` + `WebSite` on `/`, `Event` on `/camp/` (facts from the page:
+  dates, venue address, organiser The Coherence Company inside The Gathering US).
+- New cards for the home page and the camp: `tools/astro/make-og.mjs` (HTML rendered in headless
+  Chrome with the site's fonts; must load from a `file://` page, `about:blank` cannot load local fonts).
+- `/#key` and `/#key/section` → `/key/#section` by an inline script at the top of `/`'s head
+  (keys from `routes.ts`). `/#why` cleans to `/`. The 404 page sends `/<missing>/#key` home to
+  be forwarded. In-page anchors on `/` are untouched.
+- `/why/` is a meta-refresh + script forwarder to `/` with `noindex` and canonical `/`.
+- `@astrojs/sitemap` (all routes except `/why/` and the 404), `public/robots.txt` allowing every
+  crawler including AI training, `/llms.txt` generated from `routes.ts` (fails the build if a
+  route is missing from its groups), branded `404.astro`.
+- Camp: the description said "six days"; the page says four days and three nights, so it now does.
+
+## CI (step 4)
+
+- `.github/workflows/quality.yml` on pull requests: `npm ci`, `astro check`, build,
+  `tools/astro/check-dist.mjs` (per route: page exists, one title/description, self canonical,
+  1200-wide og:image present, one `<h1>`, ≥500 characters of text without JS, no old hash-route
+  links, internal links and `/assets/` references resolve, valid JSON-LD; site: robots, sitemap
+  exactly equal to the routes, llms.txt, 404, CNAME, no source PNGs shipped). This checker is the
+  seed of the `website-seo` skill.
+- `.github/workflows/deploy.yml`: build, check, `upload-pages-artifact` of `dist/` only,
+  `deploy-pages`. Runs on push to `main` and by hand, **only when the repository variable
+  `PAGES_FROM_ACTIONS` is `true`**, so merging cannot switch the live site by accident; the
+  switch is: Pages source → GitHub Actions, set the variable, run the workflow.
