@@ -1,0 +1,31 @@
+---
+import { MONO, SERIF, FOREST, LICHEN, MUTED } from './consts';
+const rings = [
+  { r: 80,  label: 'Individual' },
+  { r: 140, label: 'Team' },
+  { r: 200, label: 'Organization' },
+  { r: 260, label: 'Family' },
+  { r: 320, label: 'Ecosystem' }
+];
+const satellites: [number, number[]][] = [[140, [0, 1, 2, 3]], [200, [0, 1, 2, 3, 4]], [260, [0, 1, 2, 3, 4, 5]], [320, [0, 1, 2, 3, 4, 5, 6, 7]]];
+---
+<svg viewBox="-360 -360 720 720" preserveAspectRatio="xMidYMid meet" style="width:100%;max-width:540px;margin:0 auto;display:block">
+  {rings.map((r, i) => (
+    <circle cx="0" cy="0" r={r.r} fill="none" stroke={LICHEN} stroke-width="0.9" stroke-dasharray={i === 4 ? '4 5' : 'none'} opacity="0.65" />
+  ))}
+  {/* satellites at each layer */}
+  {satellites.map(([r, idxs], k) => (
+    <g>
+      {idxs.map((i) => {
+        const a = (i / idxs.length) * Math.PI * 2 + k * 0.4;
+        return <circle cx={Math.cos(a) * r} cy={Math.sin(a) * r} r="6" fill="#fff" stroke={FOREST} stroke-width="1.2" />;
+      })}
+    </g>
+  ))}
+  {/* core */}
+  <circle cx="0" cy="0" r="44" fill={FOREST} />
+  <text x="0" y="4" text-anchor="middle" font-family={SERIF} font-size="14" fill="#fff" font-style="italic">you</text>
+  {rings.map((r) => (
+    <text x="0" y={-r.r + 16} text-anchor="middle" font-family={MONO} font-size="9" letter-spacing="0.2em" fill={MUTED}>{r.label.toUpperCase()}</text>
+  ))}
+</svg>

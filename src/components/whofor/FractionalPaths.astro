@@ -1,0 +1,24 @@
+---
+import { MONO, SERIF, FOREST, INK, MUTED } from './consts';
+const tracks = [
+  { y: 70,  label: 'Founding · Project A',     color: '#1F4D2E', a: 80,  b: 360 },
+  { y: 130, label: 'Advisory · Project B',     color: '#3F8657', a: 240, b: 580 },
+  { y: 190, label: 'Contributor · Project C',  color: '#6BA37C', a: 120, b: 500 },
+  { y: 250, label: 'Community · Project D',    color: '#9CBFA3', a: 320, b: 660 },
+  { y: 310, label: 'Steward · Project E',      color: '#2D6B41', a: 60,  b: 280 }
+];
+---
+<svg viewBox="0 0 720 400" preserveAspectRatio="xMidYMid meet" style="width:100%;display:block">
+  <line x1="60" y1="360" x2="680" y2="360" stroke={MUTED} stroke-width="0.5" opacity="0.5" />
+  <text x="60" y="378" font-family={MONO} font-size="9" letter-spacing="0.18em" fill={MUTED}>JAN</text>
+  <text x="680" y="378" text-anchor="end" font-family={MONO} font-size="9" letter-spacing="0.18em" fill={MUTED}>DEC</text>
+  {tracks.map(t => (
+    <g>
+      <rect x={t.a} y={t.y - 8} width={t.b - t.a} height="16" rx="8" fill={t.color} opacity="0.85" />
+      <text x={t.a - 8} y={t.y + 4} text-anchor="end" font-family={MONO} font-size="10" letter-spacing="0.12em" fill={INK}>{t.label}</text>
+    </g>
+  ))}
+  {/* personal coherence layer underneath */}
+  <rect x="60" y="340" width="620" height="6" rx="3" fill="none" stroke={FOREST} stroke-dasharray="4 4" />
+  <text x="370" y="335" text-anchor="middle" font-family={SERIF} font-size="13" fill={FOREST} font-style="italic">one personal coherence layer</text>
+</svg>

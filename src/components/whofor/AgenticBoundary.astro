@@ -1,0 +1,52 @@
+---
+import { MONO, SERIF, FOREST, FOREST_MID, LICHEN, INK, MUTED } from './consts';
+
+type Item = [string, number, number];
+const human: Item[] = [
+  ['Judgment', 200, 120], ['Meaning', 200, 160], ['Ethics', 200, 200],
+  ['Care', 200, 240], ['Imagination', 200, 280], ['Responsibility', 200, 320],
+];
+const agent: Item[] = [
+  ['Memory', 520, 120], ['Synthesis', 520, 160], ['Coordination', 520, 200],
+  ['Patterns', 520, 240], ['Translation', 520, 280], ['Preparation', 520, 320],
+];
+---
+<svg viewBox="0 0 720 420" preserveAspectRatio="xMidYMid meet" style="width:100%;display:block">
+  <defs>
+    <linearGradient id="ag-divide" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1F4D2E" stop-opacity="0.05" />
+      <stop offset="50%" stop-color="#1F4D2E" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#1F4D2E" stop-opacity="0.05" />
+    </linearGradient>
+  </defs>
+  <rect x="40" y="40" width="640" height="340" rx="14" fill="#FBFAF3" stroke={LICHEN} />
+  <line x1="360" y1="60" x2="360" y2="360" stroke="url(#ag-divide)" stroke-width="2" stroke-dasharray="6 5" />
+  <text x="200" y="70" text-anchor="middle" font-family={MONO} font-size="10" letter-spacing="0.22em" fill={FOREST}>HUMAN DOMAIN</text>
+  <text x="520" y="70" text-anchor="middle" font-family={MONO} font-size="10" letter-spacing="0.22em" fill={MUTED}>AGENT DOMAIN</text>
+
+  {human.map(([t, x, y]) => (
+    <g>
+      <circle cx={x} cy={y} r="4" fill={FOREST} />
+      <text x={x + 14} y={y + 4} font-family={SERIF} font-size="15" fill={INK}>{t}</text>
+    </g>
+  ))}
+  {agent.map(([t, x, y]) => (
+    <g>
+      <circle cx={x} cy={y} r="4" fill={MUTED} />
+      <text x={x + 14} y={y + 4} font-family={SERIF} font-size="15" fill={INK}>{t}</text>
+    </g>
+  ))}
+
+  {/* escalation arrows */}
+  {[140, 220, 300].map((y) => (
+    <g>
+      <path d={`M 470 ${y} L 250 ${y}`} stroke={FOREST_MID} stroke-width="1" stroke-dasharray="3 3" fill="none" marker-end="url(#wf-ag-arr)" />
+    </g>
+  ))}
+  <defs>
+    <marker id="wf-ag-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="5" markerHeight="5" orient="auto">
+      <path d="M1 1 L7 4 L1 7" fill="none" stroke={FOREST_MID} stroke-width="1.5" />
+    </marker>
+  </defs>
+  <text x="360" y="395" text-anchor="middle" font-family={MONO} font-size="10" letter-spacing="0.18em" fill={MUTED}>PERMISSIONS · MEMORY · ESCALATION · ACCOUNTABILITY</text>
+</svg>
