@@ -19,6 +19,7 @@ export interface Route {
   chrome?: boolean;
   lang?: string;
   image?: string;
+  imageAlt?: string;
 }
 
 export const ROUTES = {
@@ -29,30 +30,35 @@ export const ROUTES = {
   },
   agents: {
     image: '/assets/og/three-kinds-of-agent.jpg',
+    imageAlt: 'Three kinds of agent: assistant, lead and senior, by what they hold and how much autonomy and responsibility they have',
     nav: 'Agents',
     title: 'Three kinds of agent - Audax OS',
     description: 'Assistant, lead and senior. A framework for designing AI agents as team members, by their level of autonomy and responsibility.',
   },
   'agents-kinds': {
     image: '/assets/og/three-kinds-of-agent.jpg',
+    imageAlt: 'Three kinds of agent: assistant, lead and senior, by what they hold and how much autonomy and responsibility they have',
     navAs: 'agents',
     title: 'Three kinds of agent: assistant, lead and senior - Audax OS',
     description: 'Three levels of autonomy and responsibility, with a communications example of each, and the questions to ask before choosing one.',
   },
   'agents-hold': {
     image: '/assets/og/three-kinds-of-agent.jpg',
+    imageAlt: 'Three kinds of agent: assistant, lead and senior, by what they hold and how much autonomy and responsibility they have',
     navAs: 'agents',
     title: 'What agents hold: charters, playbooks and skills - Audax OS',
     description: 'Charters, playbooks and skills; goal, KPI, cycle and plan; and how gates and review agents keep it safe.',
   },
   'agents-next': {
     image: '/assets/og/three-kinds-of-agent.jpg',
+    imageAlt: 'Three kinds of agent: assistant, lead and senior, by what they hold and how much autonomy and responsibility they have',
     navAs: 'agents',
     title: 'Agents: coming next and research notes - Audax OS',
     description: 'The other work in agent definition under way in AudaxOS, and the research notes behind the framework.',
   },
   'agents-ja': {
     image: '/assets/og/three-kinds-of-agent.jpg',
+    imageAlt: 'Three kinds of agent: assistant, lead and senior, by what they hold and how much autonomy and responsibility they have',
     navAs: 'agents',
     lang: 'ja',
     title: '3種類のエージェント - Audax OS',
@@ -96,6 +102,7 @@ export const ROUTES = {
   'living-intelligence': {
     chrome: false,
     image: '/assets/og/living-intelligence.jpg',
+    imageAlt: 'Living Intelligence: three overlapping circles for the Biosphere, Humans and AI with a leaf at their centre, over rows of the words Biosphere, Humans, AI on a forest-green ground.',
     title: 'Living Intelligence - Coevolution for a Regenerative Future',
     description: 'A shared north star for the relationship between the living world, human beings and artificial/augmented intelligence, designed and tested in community.',
   },

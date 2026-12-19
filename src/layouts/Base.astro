@@ -62,11 +62,13 @@ const forwardKeys = page === HOME ? ROUTE_KEYS.filter((k) => k !== HOME) : null;
   <meta property="og:image" content={imageUrl}>
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
+  {r.imageAlt && <meta property="og:image:alt" content={r.imageAlt}>}
   <meta property="og:locale" content={lang === 'ja' ? 'ja_JP' : 'en_US'}>
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content={title}>
   <meta name="twitter:description" content={description}>
   <meta name="twitter:image" content={imageUrl}>
+  {r.imageAlt && <meta name="twitter:image:alt" content={r.imageAlt}>}
   {jsonLd.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
 
   <link rel="icon" type="image/png" href="/assets/audax-os-logo-128.png">
