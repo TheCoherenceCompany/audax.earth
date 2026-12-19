@@ -1,6 +1,7 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
+import sitemap from '@astrojs/sitemap';
 
 // Static output, one folder per page (/camp/ -> camp/index.html), and every internal URL
 // ends in a slash. GitHub Pages serves camp/index.html at /camp/ and redirects /camp to it,
@@ -27,7 +28,11 @@ export default defineConfig({
   // public/assets is a generated copy of the old site's assets/ (tools/astro/sync-assets.mjs),
   // so the live SPA and the Astro build share one set of files until the switch-over.
   publicDir: 'public',
-  // React only renders the two stateful pages (camp, living-intelligence) as islands.
-  integrations: [react()],
+  integrations: [
+    // React only renders the stateful pages (camp, living-intelligence) as islands.
+    react(),
+    // Every built page except the /why/ forwarder (its canonical is /) and the 404.
+    sitemap({ filter: (page) => !/\/(why|404)\/?$/.test(new URL(page).pathname) }),
+  ],
   vite: { plugins: [inlineTokenImport] },
 });

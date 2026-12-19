@@ -1,0 +1,33 @@
+# Quality checks on every pull request: types, build, and the built site read the way a
+# crawler without JavaScript reads it (tools/astro/check-dist.mjs). Phase 2 turns this into
+# a reusable workflow in Vorski-Imagineering/calliope-vox.
+name: Quality
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Type check
+        run: npx astro check
+      - name: Build
+        run: npm run build
+      - name: Check the built site (raw HTML, head, links, sitemap, robots)
+        run: node tools/astro/check-dist.mjs

@@ -7,6 +7,7 @@
      footer  label in the footer's Explore column; defaults to `nav`
      navAs   key of the menu entry this page belongs under (marks it active)
      chrome  false for a stand-alone page that renders its own nav and footer
+     image   1200×630 share card under /assets/og/; defaults to the Audax OS card
    An entry with no `nav` and no `footer` is unlisted: built, but in no menu. */
 
 export interface Route {
@@ -17,6 +18,7 @@ export interface Route {
   navAs?: string;
   chrome?: boolean;
   lang?: string;
+  image?: string;
 }
 
 export const ROUTES = {
@@ -26,26 +28,31 @@ export const ROUTES = {
     description: 'Why the world of work needs a new operating system for the agentic age.',
   },
   agents: {
+    image: '/assets/og/three-kinds-of-agent.jpg',
     nav: 'Agents',
     title: 'Three kinds of agent - Audax OS',
     description: 'Assistant, lead and senior. A framework for designing AI agents as team members, by their level of autonomy and responsibility.',
   },
   'agents-kinds': {
+    image: '/assets/og/three-kinds-of-agent.jpg',
     navAs: 'agents',
     title: 'Three kinds of agent: assistant, lead and senior - Audax OS',
     description: 'Three levels of autonomy and responsibility, with a communications example of each, and the questions to ask before choosing one.',
   },
   'agents-hold': {
+    image: '/assets/og/three-kinds-of-agent.jpg',
     navAs: 'agents',
     title: 'What agents hold: charters, playbooks and skills - Audax OS',
     description: 'Charters, playbooks and skills; goal, KPI, cycle and plan; and how gates and review agents keep it safe.',
   },
   'agents-next': {
+    image: '/assets/og/three-kinds-of-agent.jpg',
     navAs: 'agents',
     title: 'Agents: coming next and research notes - Audax OS',
     description: 'The other work in agent definition under way in AudaxOS, and the research notes behind the framework.',
   },
   'agents-ja': {
+    image: '/assets/og/three-kinds-of-agent.jpg',
     navAs: 'agents',
     lang: 'ja',
     title: '3種類のエージェント - Audax OS',
@@ -80,17 +87,21 @@ export const ROUTES = {
     nav: 'Camp',
     chrome: false,
     footer: 'Camp Audax',
-    // TODO(step 3): the dates here are stale; confirm the camp's real dates.
+    image: '/assets/og/camp-audax.jpg',
+    // The description said "six days"; the page itself says 15–18 October, four days and
+    // three nights (page-camp.jsx CAMP_PRACTICAL), so it now says four.
     title: 'Camp Audax - 15–18 October 2026, Camp Navarro, California',
-    description: 'AI as the coordination layer of a wiser, regenerative society. Six days in the redwoods for the people building, funding, applying and philosophically shaping AI for societal good.',
+    description: 'AI as the coordination layer of a wiser, regenerative society. Four days in the redwoods for the people building, funding, applying and philosophically shaping AI for societal good.',
   },
   'living-intelligence': {
     chrome: false,
+    image: '/assets/og/living-intelligence.jpg',
     title: 'Living Intelligence - Coevolution for a Regenerative Future',
     description: 'A shared north star for the relationship between the living world, human beings and artificial/augmented intelligence, designed and tested in community.',
   },
   sorrel: {
     chrome: false,
+    image: '/assets/og/camp-audax.jpg',
     footer: 'Sorrel, the camp agent',
     title: 'Sorrel, the camp agent - Camp Audax',
     description: 'Sorrel is Camp Audax\u2019s agent: consent-based, built to orient, remember and connect and still unfinished on purpose. Come and help raise it.',
@@ -127,3 +138,8 @@ export const footerPages = () => (Object.entries(ROUTES) as [RouteKey, Route][])
 
 /** The menu entry a page belongs under: its own, or the one named in `navAs`. */
 export const navKey = (key: RouteKey): string => route(key).navAs || key;
+
+/** Every page that is built, for the sitemap, llms.txt and the hash forwarder. */
+export const ROUTE_KEYS = Object.keys(ROUTES) as RouteKey[];
+
+export const DEFAULT_IMAGE = '/assets/og/audax-os.jpg';

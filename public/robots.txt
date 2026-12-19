@@ -1,0 +1,6 @@
+# audax.earth is open by design: every crawler is welcome, including search engines,
+# AI assistants and AI training crawlers.
+User-agent: *
+Allow: /
+
+Sitemap: https://audax.earth/sitemap-index.xml

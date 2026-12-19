@@ -7,10 +7,11 @@ import Icon from './Icon.astro';
 import { navPages, navKey, href, type RouteKey } from '../lib/routes';
 import { JOIN_URL } from '../lib/site';
 
-interface Props { page: RouteKey }
-const { page } = Astro.props;
+/* `plain`: no entry marked active (pages outside the registry, such as the 404). */
+interface Props { page: RouteKey; plain?: boolean }
+const { page, plain = false } = Astro.props;
 const sections = navPages();
-const here = navKey(page);
+const here = plain ? '' : navKey(page);
 const current = sections.find((p) => p.key === here) ?? sections[0]!;
 ---
 <nav class="nav" data-nav>

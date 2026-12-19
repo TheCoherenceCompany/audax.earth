@@ -1,0 +1,52 @@
+# Build the Astro site and publish only dist/ to GitHub Pages.
+#
+# HELD until Victor's visual sign-off. Today Pages publishes the main branch root (the
+# old React site). This workflow does nothing on push until the repository variable
+# PAGES_FROM_ACTIONS is set to "true", which is part of the switch-over:
+#   1. Settings > Pages > Source: GitHub Actions
+#   2. Settings > Secrets and variables > Actions > Variables: PAGES_FROM_ACTIONS = true
+#   3. Run this workflow once (Actions > Deploy > Run workflow) and check https://audax.earth
+# Phase 2 turns this into a reusable workflow in Vorski-Imagineering/calliope-vox.
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: vars.PAGES_FROM_ACTIONS == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: node tools/astro/check-dist.mjs
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

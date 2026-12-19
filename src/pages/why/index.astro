@@ -1,0 +1,18 @@
+---
+/* /why/ forwards to / (the canonical home is the Why page). GitHub Pages has no server
+   redirects, so this is a meta refresh (which Google treats as a permanent redirect when
+   the delay is 0) plus a script that keeps any #section. Not in the sitemap. */
+const target = '/';
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Why? - Audax OS</title>
+  <link rel="canonical" href="https://audax.earth/">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="refresh" content={`0; url=${target}`}>
+  <script is:inline>location.replace('/' + location.hash);</script>
+</head>
+<body><p>This page moved to <a href={target}>audax.earth</a>.</p></body>
+</html>
