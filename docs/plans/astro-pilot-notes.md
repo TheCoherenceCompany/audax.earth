@@ -5,7 +5,7 @@ output. Phase 2 lifts these into `Vorski-Imagineering/calliope-vox` (starter, wo
 `website-migrate` and `website-seo` skills). Each entry says what was decided and why, and
 what fought back.
 
-Status (2026-12-19): steps 1–5 done. All 16 routes ported, head/SEO/CI in place, verified against
+Status (2026-12-19): **live on Astro** (steps 1–8 done; switch-over below). All 16 routes ported, head/SEO/CI in place, verified against
 the baseline. Per-group detail (what each port did and what fought it) is in `pilot-notes/`.
 
 ## Layout of the repo during the migration
@@ -192,3 +192,26 @@ Rules that held across all groups (put them in the `website-migrate` skill):
   `deploy-pages`. Runs on push to `main` and by hand, **only when the repository variable
   `PAGES_FROM_ACTIONS` is `true`**, so merging cannot switch the live site by accident; the
   switch is: Pages source → GitHub Actions, set the variable, run the workflow.
+
+## Switch-over (step 8, 2026-12-19, on Victor's go)
+
+1. PR #19 merged; the Deploy workflow skipped on push, as designed (variable unset).
+2. **What fought:** the legacy branch build (Jekyll) then failed on the `.astro` files' `---`
+   front matter. The live site stayed up (Pages keeps the last good deployment), but the
+   rollback route was broken. Fixed by `.nojekyll` (PR #20). **Starter lesson:** a migration
+   adds `.nojekyll` in the same PR as the framework sources.
+3. Pages source → GitHub Actions (`gh api -X PUT repos/<o>/<r>/pages -f build_type=workflow`),
+   variable `PAGES_FROM_ACTIONS=true`, Deploy run by hand: build, check-dist, deploy all green.
+4. Live check: 16/16 routes 200 with full HTML, one `<h1>`, self canonical, right share card;
+   robots, sitemap (16 URLs), llms.txt 200; `/camp` → 301 `/camp/`; unknown paths get the branded
+   404 with status 404; old repo noise (`/dev.html`, `/CLAUDE.html`) now 404. Forwarding in Chrome:
+   `/#camp`, `/#spheres/value`, `/#modes/h2a`, `/#living-intelligence`, `/#why`, `/#why/foo`,
+   `/why/`, `/no-such/#camp` all land right. Full visual comparison of the live site against the
+   baseline: 32/32 screenshots same text and height, max 0.073 % pixels. Lighthouse mobile live:
+   home 100 (LCP 1.1 s, was 89 / 3.0 s), camp 96 (LCP 1.3 s, CLS 0.062; was 70 / 7.1 s).
+5. Rollback, if ever needed: Pages source back to "Deploy from a branch", `main` / root (the old
+   SPA files are still there and build, thanks to `.nojekyll`).
+
+Follow-up (separate change): delete the old SPA files (`index.html`, `dev.html`, `*.jsx`,
+`built/`, `tools/build.py`, the stub folders), move `assets/` into `public/`, drop
+`sync-assets.mjs`, and rewrite CLAUDE.md for the Astro workflow.

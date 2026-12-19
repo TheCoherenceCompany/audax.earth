@@ -6,8 +6,9 @@
 > `src/layouts/Base.astro`. Work with `npm run dev` (localhost:4321) and check with
 > `npm run build && node tools/astro/check-dist.mjs`. Bundled CSS is fingerprinted, so the
 > `?v=N` rule below does not apply to the Astro build. Patterns and decisions:
-> `docs/plans/astro-pilot-notes.md`. Until GitHub Pages is switched to the Actions deploy, the
-> live site is still the React build described below.
+> `docs/plans/astro-pilot-notes.md`. **Since 19 December 2026 the live site is the Astro build**
+> (Pages source: GitHub Actions). Everything below about `dev.html`, `tools/build.py` and `?v=N`
+> describes the old React build, kept only as a rollback until it is removed; edit `src/`.
 
 Static site: React 18 loaded in the browser, no server. The `.jsx` files are the source. **Edit them, then run the build before you commit**:
 
