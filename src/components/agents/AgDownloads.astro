@@ -1,0 +1,24 @@
+---
+import Icon from '../Icon.astro';
+import { href } from '../../lib/routes';
+import { AG_PDF_EN, AG_PDF_JA } from './report';
+interface Props { ja?: boolean }
+const { ja } = Astro.props;
+---
+<div class="hero-ctas ag-downloads">
+  {ja ? (<>
+    <a class="btn btn-primary btn-lg" href={AG_PDF_JA} download>
+      <span>PDF をダウンロード</span><Icon name="download" />
+    </a>
+    <a class="btn btn-secondary btn-lg" href={href('agents')} lang="en">
+      <span>English</span><Icon name="arrow-right" />
+    </a>
+  </>) : (<>
+    <a class="btn btn-primary btn-lg" href={AG_PDF_EN} download>
+      <span>Download the PDF</span><Icon name="download" />
+    </a>
+    <a class="btn btn-secondary btn-lg" href={href('agents-ja')} lang="ja">
+      <span>日本語版</span><Icon name="arrow-right" />
+    </a>
+  </>)}
+</div>

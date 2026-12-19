@@ -1,0 +1,30 @@
+---
+/* One of the three reading parts (agents-kinds, agents-hold, agents-next). */
+import Eyebrow from '../Eyebrow.astro';
+import Icon from '../Icon.astro';
+import { href } from '../../lib/routes';
+import { AGENTS_REPORT_EN as R } from '../../data/agents-report-en';
+import AgFlow from './AgFlow.astro';
+import AgPartNav from './AgPartNav.astro';
+import AgPager from './AgPager.astro';
+import { agSplit, AG_PDF_EN } from './report';
+interface Props { partKey: string }
+const { partKey } = Astro.props;
+const parts = agSplit(R.blocks);
+const part = parts.find(p => p.key === partKey)!;
+---
+<div lang="en-GB" class="ag-page">
+  <section class="ag-head">
+    <div class="container">
+      <Eyebrow>{R.meta.overline}</Eyebrow>
+      <p class="ag-head-title">
+        <a href={href('agents')} set:html={R.meta.title}></a>
+        <a class="ag-head-pdf" href={AG_PDF_EN} download>PDF <Icon name="download" /></a>
+      </p>
+      <AgPartNav parts={parts} current={partKey} />
+    </div>
+  </section>
+  <h1 class="ag-sr">{part.label}</h1>
+  <AgFlow blocks={part.blocks} />
+  <AgPager parts={parts} current={partKey} />
+</div>

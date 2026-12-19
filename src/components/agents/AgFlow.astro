@@ -1,0 +1,25 @@
+---
+import ChapterBand from '../ChapterBand.astro';
+import WashRule from '../WashRule.astro';
+import AgBlock from './AgBlock.astro';
+import { agFlow, artOf, type Block } from './report';
+interface Props { blocks: Block[] }
+const items = agFlow(Astro.props.blocks);
+---
+{items.map(it => {
+  if (it.kind === 'chapter') return <ChapterBand image={artOf(it.b.art)} numeral={it.b.numeral} label={it.b.label} />;
+  if (it.kind === 'wash') return <WashRule image={artOf(it.art)} flip={it.flip} />;
+  return (
+    <section class="section ag-sec" id={it.h2 ? `s${it.h2.num}` : undefined}>
+      <div class="container">
+        {it.h2 && (
+          <h2 class="q-h1 ag-h2">
+            <span class="num">{it.h2.num}</span>
+            <span set:html={it.h2.html}></span>
+          </h2>
+        )}
+        <div class="q-body ag-body">{it.rest.map(b => <AgBlock b={b} />)}</div>
+      </div>
+    </section>
+  );
+})}

@@ -1,0 +1,62 @@
+---
+import ArtAside from '../ArtAside.astro';
+import { abs, artOf, type Block } from './report';
+interface Props { b: Block }
+const { b } = Astro.props;
+const Self = Astro.self;
+const Tag = b.t === 'ol' ? 'ol' : 'ul';
+---
+{b.t === 'h3' && <h3 class="ag-h3" set:html={b.html}></h3>}
+{b.t === 'h4' && <h4 class="ag-h4" set:html={b.html}></h4>}
+{b.t === 'p' && <p set:html={b.html}></p>}
+{(b.t === 'ul' || b.t === 'ol') && (
+  <Tag class="ag-list">{b.items.map((x: string) => <li set:html={x}></li>)}</Tag>
+)}
+{b.t === 'table' && (
+  <div class="ag-table-wrap">
+    <table class={`ag-table${b.head ? '' : ' ag-table-kv'}`}>
+      {b.head && (
+        <thead><tr>{b.head.map((c: string) => <th scope="col" set:html={c}></th>)}</tr></thead>
+      )}
+      <tbody>
+        {b.rows.map((r: string[]) => (
+          <tr>
+            {r.map((c, j) => (b.head || j > 0)
+              ? <td set:html={c}></td>
+              : <th scope="row" set:html={c}></th>)}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+)}
+{b.t === 'quote' && (
+  <blockquote class="pull-quote ag-quote">
+    <p set:html={b.html}></p>
+    {b.cite && <cite set:html={b.cite}></cite>}
+  </blockquote>
+)}
+{b.t === 'note' && (
+  <aside class="ag-note">
+    {b.title && <div class="ag-note-title">{b.title}</div>}
+    {b.blocks.map((x: Block) => <Self b={x} />)}
+  </aside>
+)}
+{b.t === 'agent' && (
+  <div class="ag-agent">
+    {b.title && <div class="ag-agent-name">{b.title}</div>}
+    {b.blocks.map((x: Block) => <Self b={x} />)}
+  </div>
+)}
+{b.t === 'aside' && (
+  <ArtAside image={artOf(b.art)} flip={b.flip}>
+    {b.blocks.map((x: Block) => <Self b={x} />)}
+  </ArtAside>
+)}
+{b.t === 'img' && (
+  <figure class="ag-figure">
+    <a href={abs(b.src)} target="_blank" rel="noopener">
+      <img src={abs(b.src)} alt={b.alt} loading="lazy" decoding="async" />
+    </a>
+  </figure>
+)}
