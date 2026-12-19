@@ -10,7 +10,6 @@ tools/__pycache__/
 
 # Astro build
 .astro/
-public/assets/
 docs/baseline/screenshots/
 docs/compare/
 docs/baseline/lighthouse/*.html

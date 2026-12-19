@@ -1,7 +1,7 @@
 /* Preview card base — shared across all design-system preview cards.
    Cards are 700px wide; each card stays as flat as possible so
    the asset card chrome (outside the card) does the framing. */
-@import url('../colors_and_type.css');
+@import url('../src/styles/colors_and_type.css');
 
 html, body {
   margin: 0;

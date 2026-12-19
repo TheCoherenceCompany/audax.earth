@@ -2,9 +2,15 @@
 
 A design system for **Audax OS** — the operating system for a wise society bringing together AI agents and humans into thriving collaboration. The visual language is **regenerative, calm, intelligent, and quietly alive** — drawn from living systems, mycelial networks, constellations, neural pathways, and human ritual.
 
-This system is forked from the structural skeleton of [`TheCoherenceCompany/audax.earth`](https://github.com/TheCoherenceCompany/audax.earth) — the same spacing rhythm, type pairing, motion principles, and component vocabulary — and re-pigmented for Audax OS using the deep forest watercolor / sumi‑e brand imagery dropped into `assets/`. If you are picking this system up to design new product surfaces, **explore that repo for the original component scaffolding and reasoning**; this README explains everything we changed and why.
+This system is forked from the structural skeleton of [`TheCoherenceCompany/audax.earth`](https://github.com/TheCoherenceCompany/audax.earth) — the same spacing rhythm, type pairing, motion principles, and component vocabulary — and re-pigmented for Audax OS using the deep forest watercolor / sumi‑e brand imagery in `public/assets/`. If you are picking this system up to design new product surfaces, **explore that repo for the original component scaffolding and reasoning**; this README explains everything we changed and why.
 
 > Audax OS is not a productivity app with AI bolted on. It is a calm, ritualised workspace where humans and AI agents collaborate across every scale: individual, team, organisation, network, ecosystem. The design language must **express AI as coach, connector, and companion — never supervisor.**
+
+## The website
+
+audax.earth is built from this repository with [Astro](https://astro.build) (`npm run dev`,
+`npm run build`); pages are in `src/pages/`, the page registry in `src/lib/routes.ts`. See
+`CLAUDE.md` for the workflow and the rules for imagery on pages.
 
 ---
 
@@ -13,12 +19,12 @@ This system is forked from the structural skeleton of [`TheCoherenceCompany/auda
 | Source | Path | Notes |
 | --- | --- | --- |
 | Structural origin | github.com/TheCoherenceCompany/audax.earth | Coherence design system — provided the spacing, type pairing, motion, component vocabulary. Adapted, not copied. |
-| Audax OS brand mark | `assets/audax-os-logo.png` (1254×1254) + 128/256/512 variants + white | Calligraphic sacred‑geometry sigil: a vesica‑piscis "eye" inside a circle, with a vertical seed‑drop above and a teardrop / flame below. Reads as eye, seed, gathering, and constellation simultaneously. Always set in `--ink-900` on light, `--surface-white` on dark/forest. Never tinted, never recoloured. |
-| Backgrounds | `assets/backgrounds/` (12 images) | Wide horizontal sumi‑e + watercolor washes in deep forest green. Use **full‑bleed** at the top of heroes or large ritual moments. The brand earns its weight here. |
-| Accent images | `assets/accent-images/` (12 images) | Smaller painterly fragments — enso circles, calligraphic gestures, tree clusters, halftone moons. Use as **embedded illustration** inside cards, section openers, dividers — never stretched, always with breathing room. |
+| Audax OS brand mark | `public/assets/audax-os-logo.png` (1254×1254) + 128/256/512 variants + white | Calligraphic sacred‑geometry sigil: a vesica‑piscis "eye" inside a circle, with a vertical seed‑drop above and a teardrop / flame below. Reads as eye, seed, gathering, and constellation simultaneously. Always set in `--ink-900` on light, `--surface-white` on dark/forest. Never tinted, never recoloured. |
+| Backgrounds | `public/assets/backgrounds/` (8 images) | Wide horizontal sumi‑e + watercolor washes in deep forest green. Use **full‑bleed** at the top of heroes or large ritual moments. The brand earns its weight here. |
+| Accent images | `public/assets/accent-images/` (10 images) | Smaller painterly fragments — enso circles, calligraphic gestures, tree clusters, halftone moons. Use as **embedded illustration** inside cards, section openers, dividers — never stretched, always with breathing room. |
 
 > **Substitutions / open items (flag for the user):**
-> - **Type.** *Instrument Serif* (display) and *Hanken Grotesk* (body) are self-hosted (SIL OFL) as WOFF2 in `assets/fonts/`, declared in `assets/fonts/fonts.css`, together with JetBrains Mono. **We swapped Lexend (in the Coherence source) for Hanken Grotesk** — slightly warmer, less corporate, pairs better with the painterly imagery. Flagging in case you want Lexend back.
+> - **Type.** *Instrument Serif* (display) and *Hanken Grotesk* (body) are self-hosted (SIL OFL) as WOFF2 in `public/assets/fonts/`, declared in `public/assets/fonts/fonts.css`, together with JetBrains Mono. **We swapped Lexend (in the Coherence source) for Hanken Grotesk** — slightly warmer, less corporate, pairs better with the painterly imagery. Flagging in case you want Lexend back.
 > - **Icon set.** No icons were provided. We use **Lucide** (1.5px stroke) from CDN — matches the linework of the calligraphic brand mark. Swap to a bespoke set once it exists.
 > - **Bg image filenames.** The Midjourney URLs are kept verbatim for traceability. Rename freely if you'd rather see `forest-wash-01.png` etc.
 
@@ -30,7 +36,7 @@ This system is forked from the structural skeleton of [`TheCoherenceCompany/auda
 - **Palette.** Warm parchment and white carry 70%+ of any surface. Deep forest green — `#1F4D2E` — is the primary accent. A muted lichen yellow‑green — `#B8C766` — is the only secondary highlight, used rarely.
 - **Gradient.** The signature wash: deep forest at top, fading down through sage to warm parchment. Vertical, full‑bleed, generous height. Hero, section opener, ritual masthead.
 - **Type.** **Instrument Serif** (regular + italic) for display, **Hanken Grotesk Light (300)** for body. Italic in deep forest is the brand's only typographic accent.
-- **Imagery.** Sumi‑e brushstrokes and watercolor washes from `assets/`. Painterly, hand‑made, monochromatic forest green. Never combined with photography; never tinted.
+- **Imagery.** Sumi‑e brushstrokes and watercolor washes from `public/assets/`. Painterly, hand‑made, monochromatic forest green. Never combined with photography; never tinted.
 - **Whitespace.** A constraint, not a leftover. Page gutters 64–96px on desktop. Card padding 32–48px. Hero/section openers use 128–160px vertical padding.
 - **Decoration.** None. No emoji, no illustrated UI, no extra gradients, no colored shadows.
 
@@ -106,7 +112,7 @@ The voice is **calm, precise, present, and unhurried.** AI agents are coaches, c
 
 - **Default surface.** Warm parchment (`--surface-parchment`). The brand is comfortable with empty.
 - **The signature gradient** (`--grad-hero`). Vertical, deep forest → sage → parchment. Always full‑bleed. Used at the top of a hero, a section opener, or the masthead of a slide. Never as a card background, never short — the gradient must have room to fade.
-- **The signature imagery.** Sumi‑e brushstrokes and watercolor washes from `assets/backgrounds/` and `assets/accent-images/`. **Always paired with whitespace** — never tiled, never cropped, never tinted away from the painterly green. Composited with `mix-blend-mode: multiply` so the paper drops out. **Between sections** (a wash rule or chapter band) or **beside prose** (an orb in an art aside), **never behind type**. Orbs also take `filter: brightness(1.081)`, because they sit on `#ECEEED`, and are never cropped or masked. Use only the `.webp` files, named in the `ART` map in `components.jsx`. The brushstroke should always feel like it could keep going past the frame.
+- **The signature imagery.** Sumi‑e brushstrokes and watercolor washes from `public/assets/backgrounds/` and `public/assets/accent-images/`. **Always paired with whitespace** — never tiled, never cropped, never tinted away from the painterly green. Composited with `mix-blend-mode: multiply` so the paper drops out. **Between sections** (a wash rule or chapter band) or **beside prose** (an orb in an art aside), **never behind type**. Orbs also take `filter: brightness(1.081)`, because they sit on `#ECEEED`, and are never cropped or masked. Use only the `.webp` files, named in the `ART` map in `src/lib/site.ts`. The brushstroke should always feel like it could keep going past the frame.
 - **Watermark.** The mark, scaled large (60–80% of section height), set in `rgba(20,19,14,0.05–0.08)` and parked in a corner. Decoration only.
 - **Inverse / "ritual" surfaces.** Deep forest (`--bg-deep`) with white text. Reserved for moments of focus — a Today opening, a meditation, an end‑of‑day reflection. Never default product chrome.
 
@@ -186,21 +192,27 @@ No icon set was delivered with the brand. We use **Lucide** (1.5px stroke, round
 ```
 README.md                         ← you are here
 SKILL.md                          ← cross-compatible with Agent Skills
-colors_and_type.css               ← all design tokens + semantic element styles
+CLAUDE.md                         ← how the website is built (Astro): commands, layout, imagery rules
+src/styles/colors_and_type.css    ← all design tokens + semantic element styles
+src/styles/site.css               ← the website's styles (imports colors_and_type.css)
+src/lib/site.ts                   ← the ART map: which .webp file each art name points at
 
-assets/
+public/assets/                    ← everything the website serves at /assets/
   audax-os-logo.png               ← primary mark, 1254×1254 (master)
   audax-os-logo-128.png           ← nav-scale optimised
   audax-os-logo-256.png           ← mid-scale
   audax-os-logo-512.png           ← hero-scale
   audax-os-logo-white-512.png     ← white-on-forest variant
-  backgrounds/                    ← 8 wide sumi-e + watercolor washes (.webp; the .png beside each is source art only)
+  backgrounds/                    ← 8 wide sumi-e + watercolor washes (.webp)
   accent-images/                  ← 10 orbs, ensos and groves (.webp)
   fonts/                          ← Instrument Serif, Hanken Grotesk, JetBrains Mono (WOFF2, SIL OFL) + fonts.css
+  photos/ · og/ · diagrams/ · …   ← camp photography, share cards, report diagrams
+
+art-source/                       ← the Midjourney source PNGs behind backgrounds/ and accent-images/ (never shipped)
 
 brand/                            ← the brand kit: README index, tokens.json, report/ (Markdown → branded A4 PDF)
 tools/make_pdf.py                 ← python tools/make_pdf.py report.md
-tools/brand_tokens.py             ← regenerates brand/tokens.json from colors_and_type.css
+tools/brand_tokens.py             ← regenerates brand/tokens.json from colors_and_type.css and the ART map
 
 preview/                          ← Design System tab cards
   _base.css

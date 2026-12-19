@@ -1,5 +1,6 @@
-/* Astro pilot: rules the port needs on top of site.css, kept apart so site.css stays
-   byte-identical with the live site until the switch-over.
+/* Rules the Astro port needed on top of site.css, kept apart from it so the port's own
+   changes stay easy to find. (site.css is no longer shared with the retired React site,
+   so a rule here may now be folded into it.)
 
    The old site drew nav entries, the mobile sheet and every CTA as <button>s with
    onClick handlers. They are now <a href> links (crawlable, work with JS off), which

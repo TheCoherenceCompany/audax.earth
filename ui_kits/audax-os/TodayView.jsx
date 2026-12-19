@@ -2,7 +2,7 @@
    The default landing: a calm greeting over a sumi-e wash, the threads
    you held open yesterday, and the circles waiting for you. */
 
-const BANNER_URL = '../../assets/backgrounds/The_Gathering_httpss.mj.runLwdlSY4QCLA_abstract_horizontal_in_3741fb5e-98d9-4e2e-9d21-50390f539a13_1.png';
+const BANNER_URL = '../../public/assets/backgrounds/The_Gathering_httpss.mj.runLwdlSY4QCLA_abstract_horizontal_in_3741fb5e-98d9-4e2e-9d21-50390f539a13_1.webp';
 
 const THREADS = [
   {

@@ -20,7 +20,7 @@ export const AGENTS_REPORT_JA = {
   },
   {
    "t": "img",
-   "src": "assets/diagrams/three-kinds-of-agent-audax-ja.svg",
+   "src": "/assets/diagrams/three-kinds-of-agent-audax-ja.svg",
    "alt": "3種類のエージェント。アシスタント、リード、シニアを、何を担い、どれだけの自律性と責任を持つかで示した図"
   },
   {
@@ -352,7 +352,7 @@ export const AGENTS_REPORT_JA = {
   },
   {
    "t": "img",
-   "src": "assets/diagrams/three-kinds-of-agent-audax-assistant-ja.svg",
+   "src": "/assets/diagrams/three-kinds-of-agent-audax-assistant-ja.svg",
    "alt": "3種類のうちのアシスタントエージェント"
   },
   {
@@ -531,7 +531,7 @@ export const AGENTS_REPORT_JA = {
   },
   {
    "t": "img",
-   "src": "assets/diagrams/three-kinds-of-agent-audax-lead-ja.svg",
+   "src": "/assets/diagrams/three-kinds-of-agent-audax-lead-ja.svg",
    "alt": "3種類のうちのリードエージェント"
   },
   {
@@ -722,7 +722,7 @@ export const AGENTS_REPORT_JA = {
   },
   {
    "t": "img",
-   "src": "assets/diagrams/three-kinds-of-agent-audax-senior-ja.svg",
+   "src": "/assets/diagrams/three-kinds-of-agent-audax-senior-ja.svg",
    "alt": "3種類のうちのシニアエージェント"
   },
   {

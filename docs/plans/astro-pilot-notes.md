@@ -209,9 +209,30 @@ Rules that held across all groups (put them in the `website-migrate` skill):
    `/why/`, `/no-such/#camp` all land right. Full visual comparison of the live site against the
    baseline: 32/32 screenshots same text and height, max 0.073 % pixels. Lighthouse mobile live:
    home 100 (LCP 1.1 s, was 89 / 3.0 s), camp 96 (LCP 1.3 s, CLS 0.062; was 70 / 7.1 s).
-5. Rollback, if ever needed: Pages source back to "Deploy from a branch", `main` / root (the old
-   SPA files are still there and build, thanks to `.nojekyll`).
+5. Rollback, until step 9: Pages source back to "Deploy from a branch", `main` / root (the old
+   SPA files were still there and built, thanks to `.nojekyll`). **Step 9 removed that route.**
 
-Follow-up (separate change): delete the old SPA files (`index.html`, `dev.html`, `*.jsx`,
-`built/`, `tools/build.py`, the stub folders), move `assets/` into `public/`, drop
-`sync-assets.mjs`, and rewrite CLAUDE.md for the Astro workflow.
+## Cleanup (step 9, 2026-12-19)
+
+The retired SPA is gone from the repository, so there is **no branch-publishing rollback any
+more**; a bad deploy is fixed by reverting the commit on `main` (Deploy runs on every push).
+
+- Deleted: root `index.html`, `dev.html`, every root `*.jsx`, `built/`, `tools/build.py`,
+  `tools/build.html`, `web_view.sh`, `nohup.out`, the share-card stub folders (`agents/`,
+  `agents-ja/`, `living-intelligence/`), and the branch-publishing leftovers `.nojekyll` and the
+  root `CNAME` (`public/CNAME` carries the domain into `dist/`).
+- `assets/` → `public/assets/` (`git mv`); `sync-assets.mjs` and the `sync-assets` script are
+  gone. The 18 Midjourney source PNGs moved to `art-source/` (outside `public/`, still in git),
+  so `check-dist.mjs`'s "no source PNGs shipped" rule holds by construction.
+- `site.css` and `colors_and_type.css` → `src/styles/`; the `@import` lost its `?v=N` query, so
+  the Vite plugin that stripped it is gone from `astro.config.mjs`.
+- Tools that read the old files now read the new sources: `tools/site_art.py` parses the `ART`
+  map in `src/lib/site.ts` for `make_pdf.py` and `brand_tokens.py` (tokens.json regenerates
+  identically); `report_to_page.py <report.md> <lang>` writes `src/data/agents-report-<lang>.ts`
+  with root-absolute image paths; `make-og.mjs`, `preview/` and `ui_kits/` point at
+  `public/assets/` and `src/styles/`.
+- Verified: `dist/` is byte-identical to the pre-cleanup build; 32/32 screenshots same height and
+  text, 0 pixels except 15 / 5 on living-intelligence (its animated canvas).
+
+**Starter lesson:** the "shared assets" phase ends with a plain `git mv assets public/assets`;
+keep source art out of `public/` from the start.

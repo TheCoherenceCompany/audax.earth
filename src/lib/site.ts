@@ -4,8 +4,9 @@ export const SITE_NAME = 'Audax OS';
 export const SITE_URL = 'https://audax.earth';
 export const JOIN_URL = 'https://invite.the-gathering.earth/camp-audax-usa-2026/';
 
-/* The sumi-e library (see components.jsx and CLAUDE.md, "Art assets"): WebP only, never
-   the source PNGs. Paths are root-absolute now, since pages live at /<key>/. */
+/* The sumi-e library (see CLAUDE.md, "Art assets"): WebP only, never
+   the source PNGs (those live in art-source/). Paths are root-absolute; files in public/assets/.
+   Also read by tools/site_art.py (PDF reports, brand/tokens.json): keep the `${BG}`/`${ACC}` form. */
 const BG = '/assets/backgrounds/The_Gathering_httpss.mj.';
 const ACC = '/assets/accent-images/The_Gathering_httpss.mj.';
 export const ART = {

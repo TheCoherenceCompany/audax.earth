@@ -42,7 +42,8 @@ export const AG_BREATH: Record<string, { art: string; flip?: boolean }> = {
   '11': { art: 'wave', flip: true },
 };
 
-/* The report's image paths are relative ("assets/..."); pages now live at /<key>/. */
+/* tools/report_to_page.py writes image paths root-absolute ("/assets/..."); this keeps an
+   older relative path ("assets/...") working too, since pages live at /<key>/. */
 export const abs = (p: string) => (p && !p.startsWith('/') && !/^https?:/.test(p) ? `/${p}` : p);
 
 export const artOf = (name: string): string => (ART as Record<string, string>)[name];

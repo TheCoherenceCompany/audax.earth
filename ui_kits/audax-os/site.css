@@ -2,7 +2,7 @@
    Imports the global tokens and adds product-specific structure.
    The kit recreates the *workspace* — the desk where humans and agents
    collaborate. Not a marketing site. Wider, denser, calmer. */
-@import url('../../colors_and_type.css');
+@import url('../../src/styles/colors_and_type.css');
 
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
@@ -430,7 +430,7 @@ body {
   display: block;
   width: 28px; height: 28px;
   margin-top: 20px;
-  background: url('../../assets/audax-os-logo-128.png') center/contain no-repeat;
+  background: url('../../public/assets/audax-os-logo-128.png') center/contain no-repeat;
 }
 
 /* ---------- circles view ---------- */
