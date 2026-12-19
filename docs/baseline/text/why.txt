@@ -1,0 +1,168 @@
+AUDAX OS
+Why?
+Agents
+The Map
+Spheres
+Layers
+Modes
+Who For?
+Camp
+Join & Build the OS
+FOR THE AGE OF HUMANS AND AGENTS
+How do we build thriving
+organizations in the age of
+humans and agents?
+
+The way we organize work was built for a different world. Remote work exposed the cracks. Fractional work widened them. AI agents now make them impossible to ignore.
+
+Audax OS is an open operating system for designing organizations where humans and AI agents work together coherently - across individuals, teams, organizations, organization families and ecosystems.
+
+Join to co-create
+01 · THE OLD MODEL
+Why can’t the old organizational forms hold the new work?
+
+Most organizations still carry industrial assumptions. Work is divided into functions. Roles are fixed. Authority flows downward. Information climbs upward. Managers coordinate through meetings, reporting lines and supervision. People are expected to belong mostly to one organization at a time.
+
+This model made sense when communication was slow, labor was physically concentrated, expertise was harder to access and the organization could be managed as a relatively stable machine.
+
+But the conditions have changed. People now collaborate across time zones, projects, companies, networks and communities. Work forms and dissolves around missions. Contributors enter and leave at different levels of commitment. AI agents can now remember, draft, coordinate, analyze and act.
+
+The old model is not simply inefficient. It is misaligned with the world now emerging.
+
+OLD ORGANIZATION
+Designed for the office.
+Fixed roles
+Full-time employment as default
+Office-based context
+Departmental silos
+Managerial supervision
+Tasks and reporting
+Culture as an HR function
+AI as a tool added later
+EMERGING ORGANIZATION
+Designed for living systems.
+Fluid contribution
+Fractional participation
+Distributed context
+Mission-based cells
+Shared accountability
+Commitments and learning
+Trust as infrastructure
+AI agents as collaborators
+02 · AI AGENTS
+Why do AI agents force a complete rethink?
+
+AI is moving from assistant to participant.
+
+Agents can research, draft, synthesize, schedule, translate, analyze, remember, coordinate and support workflows. Soon they will participate more directly in missions, handoffs, decisions, communication and organizational memory.
+
+But agents cannot work well inside fog. They need:
+
+01
+Context
+02
+Permission
+03
+Memory
+04
+Feedback
+05
+Escalation
+06
+Human judgment
+
+This is the deeper shift. AI agents do not remove the need for organizational design. They make organizational design unavoidable.
+
+The same clarity that helps an agent work well also helps a human work well. If a mission is clear enough for an agent to support, it is clearer for a new contributor too. If a decision right is explicit enough for an agent, it is easier for the team to trust. If purpose is operational enough to guide an agent, it is finally useful to humans as more than a sentence on a wall.
+
+AI agents make visible the organizational design debt we have been carrying for decades.
+
+Designing for agents may force us to design better for humans.
+
+The Audax framework puts this into practice: three kinds of agent, assistant, lead and senior, and what each asks of the organization around it.
+
+03 · THE COLLABORATION GAP
+Why do better tools still fail to create better collaboration?
+
+We can now communicate instantly across the planet. We can gather brilliant people into a call in days. We can generate documents, code, strategies, images, research and plans at astonishing speed.
+
+And still, collaboration remains strangely difficult.
+
+Turning interest into trust is hard. Turning trust into commitment is harder. Turning commitment into sustained action is harder still.
+
+This is the paradox of our time:
+
+Technology scales faster than coherence.
+
+AI amplifies individual capability. One person with the right tools can do what once required a team. But no AI tool can replace the trust, shared purpose, mutual commitment and living coordination needed to do complex work together.
+
+ABUNDANT
+Communication
+
+Slack, mail, calls. We have more of it than ever.
+
+→
+EXPENSIVE
+Coordination
+
+Still hand-rolled, project by project.
+
+→
+MISSING
+Coherence
+
+The shared grammar across humans and agents.
+
+The missing layer is not another app. It is a shared grammar for collaboration. Audax OS exists to help build that grammar for the age of humans and agents.
+
+04 · OPEN OS, NOT PRODUCT
+Why should this be an open OS, not a platform?
+
+No single platform should own the organizational OS of the agentic age.
+
+Audax OS is not being designed as one closed product that every organization must adopt. The ambition is different.
+
+Audax OS should become a shared operating system: a language, architecture and set of principles that many people can build with.
+
+Organization designers can use it.
+AI builders can extend it.
+Software vendors can implement it.
+Consultancies can develop practices around it.
+Communities can adapt it.
+Organizations can test it.
+Researchers can challenge it.
+
+Like Agile, it should not belong to one company. It should become a common grammar for a field that is still forming. The question is too important to trap inside one product roadmap.
+
+The goal is interoperability, not capture.
+
+Audax OS should be: open enough to invite many contributors · structured enough to be useful · practical enough to implement · flexible enough to adapt · principled enough to protect human agency · technical enough for agentic systems · humane enough for real people.
+
+05 · INVITATION
+Will you help shape the
+next organizational OS?
+
+We are inviting organization designers, agentic AI builders, collaboration infrastructure makers, regenerative practitioners, future-of-work thinkers and serious operators to join the founding dialogue.
+
+What organizational operating system is worthy of humans and AI agents working together?
+
+We are not looking for spectators. We are looking for people carrying pieces of the answer.
+
+Join to co-create
+Explore the Spheres
+AUDAX OS
+An organization OS for the agentic age.
+Join & Build the OS
+EXPLORE
+Why?
+Agents
+The Map
+Spheres
+Layers
+Modes
+Who For?
+Camp Audax
+Sorrel, the camp agent
+Let's Build the OS
+© 2026 · Audax OS is an open organization OS, stewarded by The Coherence Company.
+For humans and agents, in equal measure.

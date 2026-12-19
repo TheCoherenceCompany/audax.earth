@@ -1,0 +1,14 @@
+---
+/* The Why page's numbered question section (page-why.jsx's local Section). */
+interface Props { n: string; q: string; bg?: string; narrow?: boolean }
+const { n, q, bg, narrow } = Astro.props;
+---
+<section class="section" style={bg ? { background: bg } : undefined}>
+  <div class={narrow ? 'container-narrow' : 'container'}>
+    <h2 class="q-h1">
+      <span class="num">{n}</span>
+      <span set:html={q} />
+    </h2>
+    <div class="q-body"><slot /></div>
+  </div>
+</section>

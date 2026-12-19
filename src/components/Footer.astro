@@ -1,0 +1,23 @@
+---
+import Logo from './Logo.astro';
+import { footerPages, href } from '../lib/routes';
+import { JOIN_URL } from '../lib/site';
+---
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <Logo size={36} />
+      <div class="footer-brand-text">Audax OS</div>
+      <div class="footer-tagline">An organization OS for the agentic age.</div>
+      <a href={JOIN_URL} target="_blank" rel="noreferrer" class="footer-join-btn">Join &amp; Build the OS</a>
+    </div>
+    <div class="footer-col">
+      <h6>Explore</h6>
+      {footerPages().map((p) => <a href={href(p.key)}>{p.label}</a>)}
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 · Audax OS is an open organization OS, stewarded by The Coherence Company.</span>
+    <span>For humans and agents, in equal measure.</span>
+  </div>
+</footer>

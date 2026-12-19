@@ -1,0 +1,5 @@
+---
+interface Props { soft?: boolean; color?: string }
+const { soft, color } = Astro.props;
+---
+<div class:list={['eyebrow', { 'eyebrow-soft': soft }]} style={color ? { color } : undefined}><slot /></div>

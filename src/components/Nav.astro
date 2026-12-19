@@ -1,0 +1,87 @@
+---
+/* Top nav and the phone bottom sheet. The old React versions used <button>s with
+   onClick routing; these are real links, so every page is reachable with JavaScript
+   off. The only script left is cosmetic: the scrolled border and the sheet's drag. */
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { navPages, navKey, href, type RouteKey } from '../lib/routes';
+import { JOIN_URL } from '../lib/site';
+
+interface Props { page: RouteKey }
+const { page } = Astro.props;
+const sections = navPages();
+const here = navKey(page);
+const current = sections.find((p) => p.key === here) ?? sections[0]!;
+---
+<nav class="nav" data-nav>
+  <a class="nav-brand" href="/" aria-label="Audax OS home">
+    <Logo size={30} />
+    <span class="nav-brand-text">Audax OS</span>
+  </a>
+  <div class="nav-links">
+    {sections.map((p) => (
+      <a class:list={['nav-link', { active: here === p.key }]} href={href(p.key)}
+         aria-current={here === p.key ? 'page' : undefined}>{p.label}</a>
+    ))}
+    <a class="nav-cta" href={JOIN_URL} target="_blank" rel="noopener">Join &amp; Build the OS</a>
+  </div>
+</nav>
+
+<div class="msheet-scrim" data-msheet-scrim></div>
+<div class="msheet" data-msheet>
+  <div class="msheet-head" data-msheet-head role="button" tabindex="0" aria-label="Open the section menu">
+    <div class="msheet-grab"></div>
+    <div class="msheet-cur">
+      <span class="msheet-lab">Section</span>
+      <span class="msheet-nm">{current.label}</span>
+      <Icon name="chevron-up" class="msheet-chev" />
+    </div>
+  </div>
+  <div class="msheet-list">
+    {sections.map((p) => (
+      <a class:list={['msheet-it', { active: here === p.key }]} href={href(p.key)}>{p.label}</a>
+    ))}
+    <a class="msheet-join" href={JOIN_URL} target="_blank" rel="noopener">Join &amp; Build the OS</a>
+  </div>
+</div>
+
+<script>
+  const nav = document.querySelector<HTMLElement>('[data-nav]');
+  if (nav) {
+    const on = () => nav.classList.toggle('scrolled', window.scrollY > 8);
+    window.addEventListener('scroll', on, { passive: true });
+    on();
+  }
+
+  // Bottom sheet: tap toggles, swipe up opens, swipe down closes (as components.jsx did).
+  const sheet = document.querySelector<HTMLElement>('[data-msheet]');
+  const scrim = document.querySelector<HTMLElement>('[data-msheet-scrim]');
+  const head = document.querySelector<HTMLElement>('[data-msheet-head]');
+  if (sheet && scrim && head) {
+    let open = false;
+    let drag: { y: number; moved: number } | null = null;
+    const set = (v: boolean) => {
+      open = v;
+      sheet.classList.toggle('open', v);
+      scrim.classList.toggle('show', v);
+      head.setAttribute('aria-expanded', String(v));
+    };
+    scrim.addEventListener('click', () => set(false));
+    head.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); set(!open); } });
+    head.addEventListener('pointerdown', (e) => { drag = { y: e.clientY, moved: 0 }; head.setPointerCapture?.(e.pointerId); });
+    head.addEventListener('pointermove', (e) => {
+      if (!drag) return;
+      drag.moved = e.clientY - drag.y;
+      if (open && drag.moved > 0) sheet.style.transform = `translateY(${drag.moved}px)`;
+    });
+    head.addEventListener('pointerup', () => {
+      if (!drag) return;
+      sheet.style.transform = '';
+      const dy = drag.moved;
+      drag = null;
+      if (open && dy > 60) set(false);
+      else if (!open && dy < -40) set(true);
+      else set(!open);
+    });
+  }
+</script>

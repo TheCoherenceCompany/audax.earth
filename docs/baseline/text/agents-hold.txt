@@ -1,0 +1,217 @@
+AUDAX OS
+Why?
+Agents
+The Map
+Spheres
+Layers
+Modes
+Who For?
+Camp
+Join & Build the OS
+THE AUDAX FRAMEWORK · VERSION 0.01 · TENTATIVE
+
+Three kinds of agent
+PDF
+
+01–03
+Reinventing organisations in the age of agents
+04–08
+Three kinds of agent · Organisational readiness
+09–13
+What agents hold
+14–15
+Coming next · Research notes
+What agents hold
+III
+What agents hold
+09
+Charters
+
+A charter is what a senior agent is there for: a purpose, and the outcomes that show it is being met. A charter contains a purpose · a goal and a menu of KPIs, including buy-in · the playbooks that usually feed it · a review cycle · a plan · default gates.
+
+CHARTER	PURPOSE	KPIS IT MIGHT USE	PLAYBOOKS THAT USUALLY FEED IT
+Public voice	The people we serve can follow what we do and trust what we say.	Enquiries that came from something we published; the team says the public story is true to them	Weekly article; social channels; newsletter; consent and quotes; learn what lands
+Keep a collaboration's momentum	A team keeps moving towards what it agreed, without drifting into silence.	Share of each cycle's goals done; people feel the pace is theirs	Commitments kept; group memory; team energy; cycle goals
+Grow our customers	The right organisations find us, and some become customers who stay.	Discovery conversations held; engagements signed; customers who say it worked	Paced outreach; warm introductions; discovery workshops; keep the pipeline moving
+Who holds a charter
+
+A senior agent, or a person. When a person holds the charter, lead and assistant agents can still run its playbooks and skills beneath them. The charter is the same either way; the organisation decides who holds it.
+
+Shared and specific
+
+The charter library is shared and generic: any organisation can use "Public voice". When an organisation adopts one, it picks KPIs from the menu, sets targets, a review cycle and this quarter's plan, and names who the holder answers to.
+
+The library will hold tens of charters. None is written yet beyond the examples here; writing the first ones is next.
+
+EXAMPLE · FOUR COMMUNICATIONS CHARTERS
+
+Communications is not one purpose but several. An organisation might hold one of these, combine two, or give each to a different holder, a person or a senior agent. Each is a library entry: the KPIs are a menu to choose from.
+
+CHARTER	PURPOSE	KPIS IT MIGHT USE	PLAYBOOKS THAT USUALLY FEED IT
+Public voice	The people we serve can follow what we do and trust what we say.	Enquiries that mention something we published; the team says the public story is true to them; nothing private in public	Weekly article; social channels; consent and quotes; learn what lands
+Community and conversation	Our community knows us and each other, and talks with us, not only listens.	Members who took part this month; conversations started by members; members who say they feel part of it	Welcome newcomers; community posts and replies; events and gatherings; introductions with both yeses
+Partners and funders	Partners and funders hear from us first, understand our progress, and stay with us.	Partners who saw news before the public; updates sent on time; renewals and repeat support	Monthly partner update; impact report; partner news before release
+Ideas in the field	Our thinking shapes how others in our field work.	Invitations to speak or write; other people citing or using our ideas; quality of the conversations they start	Long-form essays; talks and podcasts; research write-ups
+How the example team uses them
+
+The invented team holds Public voice through Beacon, its senior agent, with a co-founder answering for it. The communications lead, a person, holds Partners and funders and uses Quill for the writing. Community and conversation is not held by anyone yet: a gap the team decided to leave until the first two are working. Ideas in the field is a goal for next year.
+
+Choosing between them
+
+The question is not which charters sound good but which outcomes the organisation is actually trying to achieve, and whether it can measure them. A charter nobody can measure is a slogan. Start with one, and add the next when the first has a baseline and a review that works.
+
+10
+Playbooks
+
+A playbook is a repeatable way of running one area of work: what it should achieve, how we know, and how it is done. A playbook contains a goal · a menu of KPIs, each with its shadow · a typical cycle · the skills it uses · the kinds of tool it needs · its gates.
+
+Four kinds of playbook
+KIND	WHAT IT DOES	EXAMPLE
+Has stages	Takes something from start to done	The weekly article: from idea to draft, approval and published
+Keeps watch	Notices something and raises it	Notice when work has stalled for a week, and ask the owner what would help
+Looks after something	Keeps a space, a relationship or a record in good shape	Keep the team in the loop: decisions reach everyone they touch
+Repeats on a beat	Does the same thing on a rhythm	The monthly newsletter
+Examples
+PLAYBOOK	GOAL	KPI	SHADOW: HOW IT COULD MISLEAD
+Weekly article	A piece each week, in its author's voice, without chasing	Weeks with a piece published	Pieces nobody reads; watch readers' replies
+Paced outreach	The right people hear from us, relationship first	Messages sent and conversations booked	Volume over fit; watch who replies
+Commitments kept	Promises are kept, renegotiated or released, never silently dropped	Share done by the agreed date	Dates quietly moved later
+Who runs a playbook
+
+A lead agent, a senior agent, or a person; the organisation decides playbook by playbook.
+
+Tools come last
+
+A playbook names the kind of tool it needs ("a social channel"). Which product and which account are chosen when an organisation adopts it, which keeps the library shareable. The library will hold around a hundred playbooks; a first sweep has gathered a long list of 128 candidates to sort.
+
+EXAMPLE · THE TEAM'S COMMUNICATIONS PLAYBOOKS
+
+These are the five playbooks the invented team uses, whoever runs them: the communications lead with Quill's help, Herald on its own, or Beacon with Herald. Each is a library entry the team adopted and filled in.
+
+PLAYBOOK	KIND	GOAL	KPI	SHADOW	CYCLE	SKILLS IT USES
+Weekly article	Has stages	A piece each week, in its author's voice, without chasing	Weeks with a piece published	Pieces nobody reads	Weekly rotation	Interview an author; draft in the author's voice; check quotes; publish
+Social channels	Has stages	Each piece reaches people and starts conversations	Conversations started	Likes without replies	Weekly	Draft a post per channel; post; reply in the author's voice; spot a lead
+Monthly newsletter	Repeats on a beat	Partners and friends hear first	Replies to the newsletter	Opens nobody acts on	Monthly	Write the newsletter; send it
+Consent and quotes	Keeps watch	Nobody quoted or named without their yes	Pieces where everyone named said yes first	Quoting nobody, to be safe	Every piece	Check quotes with people; check for private material
+Learn what lands	Looks after something	The team sees what readers respond to and adjusts	Changes made from what we learned	Reports nobody reads	Monthly	Read channel analytics; summarise what landed
+
+Tools. The playbooks name kinds of tool: a website, two social channels, a mailing list and an analytics view. The team chose its own products when it adopted them.
+
+Gates. Publishing to the site, posting in someone's name and sending the newsletter need a person's yes, set in the accounts themselves.
+
+11
+Skills
+
+A skill is one bounded action, with a start, an end, and a check that it was done right. A skill contains what it does · its inputs and output · its steps · the check that it was done right · whether it is gated.
+
+SKILL	ITS CHECK	GATED?
+Draft in the author's voice	The author uses it with only light edits	No
+Check quotes with people	Everyone named has said yes before it goes further	No
+Write a gentle reminder	The person says it felt like help, not pressure	No
+Summarise a meeting	The people in it confirm the decisions and commitments	No
+Publish to the site	Live, correct, and approved by a named person	Yes
+Send a payment	Matches an approved invoice	Yes, always
+Used by every kind of agent
+
+An assistant agent does skills on request; a lead agent uses them inside its playbooks; a senior agent uses them itself or through its helpers. The same skill serves all three, which is what makes it worth writing once.
+
+Gated skills
+
+Some skills reach outside the team or cannot be undone. They need a person's yes, and the systems enforce it: the agent can prepare the payment or the post, but only a person's account can send it.
+
+Packaged the way agent tools already work
+
+Agent builders already package skills as small folders of instructions an agent loads when it needs them. The skill library uses that form, so a skill written here can run in the tools teams already use. The library will hold hundreds.
+
+EXAMPLE · THE TEAM'S COMMUNICATIONS SKILLS
+
+The same twelve skills serve all three designs. What changes is who uses them: Quill on request, Herald inside its playbooks, Beacon itself or through Herald.
+
+SKILL	ITS CHECK	USED IN	GATED
+Interview an author	The author says the notes capture what they meant	Weekly article	No
+Draft in the author's voice	The author uses it with only light edits	Weekly article	No
+Check quotes with people	Everyone named has said yes before it goes further	Weekly article; consent and quotes	No
+Check for private material	A review agent finds nothing private in the piece	Consent and quotes	No
+Publish to the site	Live, correct and approved by a named person	Weekly article	Yes
+Draft a post per channel	Fits each channel's length and tone	Social channels	No
+Post in someone's name	Posted from their account, after their tap	Social channels	Yes
+Reply in the author's voice	The author would have said it	Social channels	No
+Spot a lead	Sales agrees it is a real enquiry	Social channels	No
+Write the newsletter	Partners hear news before the public	Monthly newsletter	No
+Send the newsletter	Sent to the right list, approved by a person	Monthly newsletter	Yes
+Read channel analytics	The summary matches the platform's own numbers	Learn what lands	No
+
+Written once, used three ways. Because each skill has its own check, the team could start with Quill using them on request, move them inside Herald's playbooks, and later let Beacon decide which ones the team needs, without rewriting any of them.
+
+12
+Goal, KPI, cycle and plan
+
+Every charter, playbook and skill has the same four parts. Two say what success is; two say how time works.
+
+EXAMPLE · THE WEEKLY ARTICLE (A PLAYBOOK)
+
+Goal. A piece each week, in its author's voice, published without anyone chasing.
+
+KPI. Weeks with a piece published; days from draft to published.
+
+Cycle. Weekly, on the author rotation; reviewed with the communications lead each month.
+
+Plan. By the end of March: one piece a month comes from a customer story, with everyone's consent.
+
+The level decides which KPIs people review
+FOR AN…	PEOPLE REVIEW	THE REST IS WATCHED BY
+Assistant agent	The skills' checks: each result	The person who asked
+Lead agent	The playbooks' KPIs, each cycle	The agent itself and a review agent
+Senior agent	The charter's KPIs and buy-in	The agent, its helpers and review agents
+Goals and KPIs carry the weight
+Every goal is measurable, and "measure" is meant broadly: counts and rates, but also people's own words, judgements and stories.
+Each organisation picks its own KPIs from the library's menu, and sets its own targets.
+Every KPI has a shadow: how it could look good while things get worse. The shadow says what to watch beside it.
+
+A cycle is circular time: when we look again, and who looks. Each cycle can change a target, a playbook or the agent's level. A plan is linear time: what changes next, and by when. It is how a definition moves forward rather than only repeating.
+
+13
+Keeping it safe
+Gates are enforced by the systems, not by the agent
+
+Some actions are risky not because they are complicated but because of who bears the consequences, and because they cannot be undone: money going out, legal commitments, posting in the organisation's or a person's name, and access to private data. These are gates. They need a person's yes at every level, however senior the agent.
+
+A gate is never an instruction in the agent's prompt. It is a setting in the systems themselves: the payment needs a second signature in the bank, the public account's posting rights sit with a person, the private data store refuses what the agent has no grant for. An agent's understanding of its authority must never itself be the authority. Each organisation sets its own gates in its governance profile; the framework offers sensible defaults.
+
+Review agents check the detail
+
+As agents hold more, other agents can check their work continuously, so people review outcomes instead of every action. A review agent must differ from the agent it checks, because checkers favour work that looks like their own, and its own misses are counted and reviewed by a person.
+
+RULES OF THE ROAD
+Neutral on who answers for what. Whether a person or an agent may hold a charter, and at what level, varies by organisation. The framework records each organisation's rules; it does not set them.
+Measures about one person's work are sensitive, not forbidden. People often want data on their own work to plan and improve. Design it with care: say who sees it, why, and whether it compares people.
+Privacy lives in the information store. Each piece of information carries who it is about, where it came from, who may see it and what it may be used for, and the store enforces it.
+Personality never grants permission. A "discreet" or "careful" agent is still bound by its gates.
+PREVIOUS · 04–08
+Three kinds of agent · Organisational readiness
+NEXT · 14–15
+Coming next · Research notes
+01–03
+Reinventing organisations in the age of agents
+04–08
+Three kinds of agent · Organisational readiness
+09–13
+What agents hold
+14–15
+Coming next · Research notes
+AUDAX OS
+An organization OS for the agentic age.
+Join & Build the OS
+EXPLORE
+Why?
+Agents
+The Map
+Spheres
+Layers
+Modes
+Who For?
+Camp Audax
+Sorrel, the camp agent
+Let's Build the OS
+© 2026 · Audax OS is an open organization OS, stewarded by The Coherence Company.
+For humans and agents, in equal measure.

@@ -1,0 +1,521 @@
+AUDAX OS
+Why?
+Agents
+The Map
+Spheres
+Layers
+Modes
+Who For?
+Camp
+Join & Build the OS
+THREE MODES OF ORGANIZATIONAL COLLABORATION
+THE THREE MODES
+Who, or what, is
+collaborating now?
+
+For most of organizational history, collaboration meant humans working with other humans.
+
+That mode still matters. In fact, it matters more than ever. But the collaboration field has changed. Audax OS is designed for all three modes.
+
+3
+MODES
+HUMAN ↔ HUMAN
+HUMAN ↔ AGENT
+AGENT ↔ AGENT
+Explore the three modes
+Join to co-create
+02 · DEFINITION
+What is a mode?
+
+A mode is a pattern of collaboration. It describes who or what is working together and what kind of structure that collaboration requires.
+
+The same work may move through all three modes. A person frames a mission with another person. A human asks an agent to research it. That agent asks another agent to analyze the data. A third agent drafts a summary. The team reviews. A human makes the judgment. The system records the learning.
+
+If the modes are not designed, collaboration becomes fog.
+
+MODE I
+Human ↔ Human
+
+Needs trust, context, presence, meaning, conflict skills, shared language and commitments.
+
+MODE II
+Human ↔ Agent
+
+Needs context, instructions, permissions, boundaries, feedback and human accountability.
+
+MODE III
+Agent ↔ Agent
+
+Needs protocols, provenance, roles, limits, escalation, logs and human-readable summaries.
+
+04 · OVERVIEW
+What are the three modes of Audax OS?
+
+Audax OS holds three collaboration modes. Each mode has a different nature, different risks and different design needs.
+
+MODE I
+H ↔ H
+Human to Human
+
+How do people collaborate with trust, clarity, commitment and care?
+
+NEEDS
+· purpose
+· agreements
+· trust
+· communication
++ 5 more
+MODE II
+H ↔ A
+Human to Agent
+
+How do humans delegate to, collaborate with, guide and learn from AI agents?
+
+NEEDS
+· context
+· role clarity
+· permissions
+· boundaries
++ 5 more
+MODE III
+A ↔ A
+Agent to Agent
+
+How do agents coordinate with other agents without creating invisible bureaucracy?
+
+NEEDS
+· agent identity
+· capability registry
+· shared work ontology
+· delegation contracts
++ 5 more
+MODE I
+H ↔ H
+Human to Human
+MODE I
+H ↔ H · Human to Human
+How do humans collaborate better with other humans?
+
+Human to Human is the foundational mode of collaboration: people working with people through trust, conversation, commitment, conflict, shared meaning and mutual responsibility.
+
+Human-to-human collaboration is the original operating system of our species.
+
+Before organizations, before companies, before project boards, before agents, people gathered around shared needs and learned how to act together.
+
+This mode does not disappear in the agentic age. It becomes more important.
+
+Because the more powerful our tools become, the more carefully we need to protect the human field of trust, judgment, care, courage and meaning.
+
+Human-to-human collaboration is where purpose becomes felt. It is where trust is built. It is where conflict is repaired. It is where commitments become real because a person has made a promise to another person.
+
+AI agents can support this mode beautifully. They can help people prepare for conversations. They can summarize meetings. They can remember agreements. They can translate across languages. They can surface tensions early. They can help teams reflect.
+
+But they should not replace the relational field. An agent can remind us of the promise. It cannot make the promise for us.
+
+Human-to-human collaboration needs to become more intentional, especially in distributed and fractional work. Trust can no longer depend on being in the same room. Belonging can no longer be left to office osmosis. Shared meaning can no longer hide inside founder telepathy. It must be designed.
+
+WHAT AUDAX OS ADDS
+Human Collaboration Protocols
+
+Onboarding conversations, team agreements, decision norms, commitment rituals, check-ins, conflict pathways, repair practices, retrospectives, appreciation rituals, learning harvests. AI agents support these as memory-holders, meeting companions, translators, reflective guides and rhythm keepers. Design principle: use agents to make human collaboration more humane, not more managed.
+
+WHAT THIS MODE HOLDS
+trust-building
+shared purpose
+explicit agreements
+roles and expectations
+conversations that matter
+commitments
+conflict pathways
+feedback
+repair
+care and appreciation
+human judgment
+shared learning
+relational memory
+WHEN THIS MODE IS WEAK
+people talk but do not trust
+commitments become vague
+conflict hides in silence
+decisions become political
+distributed teams become lonely
+fractional contributors stay peripheral
+agents become substitutes for conversations people are avoiding
+culture becomes performance rather than relationship
+The goal is not to make humans more machine-like. It is to remove the avoidable friction that stops humans from doing deeply human work.
+MODE II
+H ↔ A
+Human to Agent
+MODE II
+H ↔ A · Human to Agent
+How do humans work well with AI agents?
+
+Human to Agent is the mode where people collaborate directly with AI agents as assistants, guides, researchers, drafters, coordinators, memory-holders and increasingly capable contributors.
+
+Human-to-agent collaboration is the new daily frontier.
+
+At first, this can look simple. Ask a question. Get an answer. Ask for a draft. Receive a draft. But inside organizations, this quickly becomes more serious.
+
+Agents may handle sensitive context. They may draft public communications. They may shape strategic options. They may summarize meetings. They may remember commitments. They may prepare decisions. They may influence what people see, know and prioritize.
+
+That means human-to-agent collaboration requires design.
+
+Agents need role clarity before autonomy. They need to know: what is the mission? What context matters? What sources may be used? What can be changed? What must not be touched? What requires human judgment? Who is accountable?
+
+The same clarity that helps an agent also helps a human contributor. If a mission is clear enough for an agent to support, it is usually clearer for a new team member too.
+
+This is the gift hidden inside the annoyance. AI agents force organizations to describe work, authority, context, purpose and boundaries more clearly than they could get away with before.
+
+The Audax framework turns role clarity into three levels an organization can choose between: assistant, lead and senior agents.
+
+WHAT AUDAX OS ADDS
+Agent-Ready Work Protocols
+
+The Agent-Ready Mission Canvas defines purpose, context, desired outcome, definition of done, available and forbidden sources, allowed and forbidden actions, output format, quality criteria, decision rights, human owner, escalation path and memory rules. Agent Role Cards clarify what the agent may access, do, suggest and never decide - including when it must ask a human.
+
+WHAT THIS MODE HOLDS
+agent role cards
+mission briefs
+context packets
+permissions
+boundaries
+decision rights
+memory rules
+output expectations
+quality criteria
+source requirements
+feedback loops
+escalation pathways
+human accountability
+audit trails
+WHEN THIS MODE IS WEAK
+agents produce plausible nonsense
+humans overtrust outputs
+private context leaks into the wrong place
+work is delegated without accountability
+agents imitate authority they do not have
+people use agents to avoid judgment
+quality becomes difficult to trace
+organizations accelerate confusion
+Agents need role clarity before autonomy.
+MODE III
+A ↔ A
+Agent to Agent
+MODE III
+A ↔ A · Agent to Agent
+How do agents collaborate without becoming invisible bureaucracy?
+
+Agent to Agent is the mode where AI agents coordinate with other AI agents across tasks, teams, workflows, memory, research, decisions, communication and learning.
+
+Agent-to-agent collaboration is the least mature mode. It may also become the most consequential.
+
+At this level, agents do not simply respond to human prompts. They coordinate with one another. One agent gathers research. Another analyzes it. Another checks sources. Another drafts a recommendation. Another updates a project context. Another notifies a team. Another notices a risk. Another asks a human to intervene.
+
+This could be powerful. It could also become a fog machine with APIs.
+
+The danger is not that agents collaborate. The danger is that agents create operational reality faster than humans can understand it.
+
+If agents pass work between each other, alter priorities, update records, prepare decisions, or trigger workflows, humans need to be able to inspect what happened. Who did what? Based on what evidence? Under what authority? With what uncertainty? What changed?
+
+Agent-to-agent collaboration needs protocols before autonomy.
+
+Without them, organizations risk creating a black-box bureaucracy: not command-and-control by managers, but command-and-control by invisible chains of automated delegation. We have enough bureaucracy already. No need to teach it to wear a neural cape.
+
+For how agents check one another, see review agents in the Audax framework.
+
+WHAT AUDAX OS ADDS
+Agent Collaboration Protocols
+
+Every agent-to-agent chain includes clear agent identity, role declaration, task contract, permission boundary, source trail, handoff format, quality gate, conflict detection, failure state, escalation rule, human review point and a narrative summary. Agents need machine-readable structures. Humans need human-readable decision stories. The principle: every important agent-to-agent chain should be able to say what happened, why, which agents were involved, what changed and what needs human attention.
+
+WHAT THIS MODE HOLDS
+agent identity
+agent roles
+capability registry
+shared ontology of work
+delegation contracts
+handoff packets
+source trails
+provenance
+audit logs
+conflict detection
+uncertainty reporting
+permission boundaries
+human escalation
+interruption points
+review cycles
+WHEN THIS MODE IS WEAK
+agents act beyond their mandate
+context moves without consent
+errors compound across chains
+nobody knows why a decision was prepared
+duplicated work multiplies
+humans lose inspectability
+accountability becomes diffuse
+agents optimize locally against the wider purpose
+the organization becomes fast but less wise
+Protocols before autonomy.
+08 · SYSTEMS BRIDGE
+How do the modes change each sphere?
+
+Each collaboration mode changes how the five spheres operate. The modes do not sit outside the spheres. They pass through them.
+
+Human-to-human asks how people recognize value, organize work, hold relationships, learn together and communicate clearly. Human-to-agent asks how people delegate, guide, review and learn with agents. Agent-to-agent asks how agents coordinate across value, work, purpose, learning and communication without becoming opaque.
+
+SPHERE	Human ↔ Human	Human ↔ Agent	Agent ↔ Agent
+Value Accounting	Human contribution and recognition	Human–agent attribution	Multi-agent value ledger
+Organization of Work	Missions, cells, commitments	Agent-ready mission canvas	Agent collaboration protocol
+Relationship & Purpose	Trust, feedback, repair	Values interface for agents	Purpose-governed agent constitution
+Development & Learning	Reflection and growth	Human–agent learning loop	Federated correction layer
+Communication	Context and meaning	Provenance and uncertainty	Human-readable decision story
+Same spheres. Three modes. One shared grammar.
+09 · SCALE
+How do the modes behave at different scales?
+
+The three modes also operate differently across the five layers. At the individual layer, human-to-agent collaboration may look like a personal coherence companion. At the ecosystem layer, it may help independent actors discover alignment and coordinate open missions.
+
+The same mode changes by scale. That is why Audax OS needs both layers and modes.
+
+LAYER	Human ↔ Human	Human ↔ Agent	Agent ↔ Agent
+Individual	Self-awareness, boundaries, personal relationships	Personal agent constitution	Personal agent council
+Team	Agreements, trust, commitments	Agent role cards and mission support	Team agent protocol
+Organization	Governance, culture, strategy	Organizational agent layer	Agent governance system
+Organization Family	Shared operating grammar	Portable contribution protocol	Federated agent network
+Ecosystem	Coherence journey and partnership	Ecosystem-facing agent interface	Inter-organizational agent protocols
+10 · PRINCIPLES
+What principles should govern all three modes?
+
+The three modes need different protocols, but they share a common ethic. Audax OS should help humans and agents collaborate in ways that are coherent, humane, transparent and accountable. The goal is not maximum automation. The goal is wiser collaboration.
+
+01
+Human agency over automation theatre
+Agents should extend human agency, not replace it with hidden control.
+02
+Coherence over speed
+Fast incoherence is still incoherence. It just arrives with better formatting.
+03
+Visibility over surveillance
+People and agents need transparent work trails, not covert monitoring.
+04
+Protocols before autonomy
+Autonomy without boundaries becomes operational fog.
+05
+Purpose before optimization
+Agents should not optimize locally against the soul of the whole.
+06
+Human judgment for irreversible consequences
+Important decisions require accountable human stewardship.
+07
+Consent by architecture
+Privacy, memory, data access and sharing should be designed explicitly, not handled by vibes and a checkbox.
+08
+Learning at every mode
+Humans learn. Agents learn. Teams learn. Systems learn. Every mode should generate feedback.
+09
+Interoperability over platform capture
+Audax OS should allow many tools, vendors, communities and organizations to build with it.
+10
+Care with teeth
+Humane does not mean vague. The system should protect dignity and still help people deliver.
+The point is not to automate the organization. The point is to make collaboration wiser.
+11 · PROTOCOLS
+What protocols do the modes require?
+
+Modes become real through protocols. Without protocols, the three modes remain concepts. With protocols, they become usable patterns for work. A small team should be able to use a simple version. A complex organization should be able to deepen it. The art is right-sized structure.
+
+H ↔ H
+Human to Human
+01
+Team Agreement
+02
+Commitment Ledger
+03
+Decision Log
+04
+Conflict Pathway
+05
+Repair Practice
+06
+Retrospective Ritual
+07
+Learning Harvest
+08
+Value Review
+H ↔ A
+Human to Agent
+01
+Agent Role Card
+02
+Agent-Ready Mission Canvas
+03
+Context Packet
+04
+Permission Profile
+05
+Memory Agreement
+06
+Escalation Rule
+07
+Output Review Pattern
+08
+Human Accountability Statement
+A ↔ A
+Agent to Agent
+01
+Agent Identity
+02
+Capability Registry
+03
+Delegation Contract
+04
+Handoff Packet
+05
+Provenance Trail
+06
+Quality Gate
+07
+Conflict Detection
+08
+Human Review Point
+09
+Decision Story
+A protocol is a promise made reusable.
+12 · DIAGNOSTICS
+How do we know if each mode is healthy?
+
+Each mode needs diagnostics. Not to score people. Not to monitor behavior. Not to create a dashboard panopticon with tasteful typography.
+
+Diagnostics should help organizations sense whether collaboration is healthy, legible, accountable and alive.
+
+MODE I · H ↔ H
+Human to Human
+→
+Do people understand the purpose of their collaboration?
+→
+Are commitments visible and realistic?
+→
+Is trust strong enough for truth?
+→
+Are conflict and repair possible?
+→
+Are contributions recognized fairly?
+→
+Are meetings creating clarity or fog?
+→
+Are people learning through the work?
+MODE II · H ↔ A
+Human to Agent
+→
+Does each agent have a clear role?
+→
+Are permissions explicit?
+→
+Is context sufficient and appropriate?
+→
+Does the agent communicate uncertainty?
+→
+Is there a human owner for the outcome?
+→
+Are outputs reviewed at the right level?
+→
+Does the agent know when to stop?
+MODE III · A ↔ A
+Agent to Agent
+→
+Are agent identities and roles clear?
+→
+Are handoffs traceable?
+→
+Is provenance visible?
+→
+Can humans inspect what happened?
+→
+Are escalation points defined?
+→
+Can humans interrupt the chain?
+→
+Does the chain serve the wider purpose?
+Healthy collaboration is not invisible. It leaves traces humans can understand.
+13 · RISKS
+What must Audax OS protect against?
+
+An operating system for agentic collaboration carries real risks. These are not hypothetical future risks. Several of them are already present in early deployments.
+
+Audax OS should help organizations move forward without becoming what they are trying to avoid.
+
+01
+Automation replacing human judgment
+
+Agents can produce confident-sounding outputs that have not been reviewed by anyone accountable. Speed becomes a substitute for wisdom. Decisions happen faster and less wisely.
+
+02
+Invisible agent authority
+
+Agents accumulate operational influence without explicit permission. They shape what people see, know and prioritize - without a declared role or a named human accountable for their outputs.
+
+03
+Context leaking across boundaries
+
+Information shared with an agent in one context appears in another context where it should not be. Privacy collapses not through one big breach but through a thousand small violations.
+
+04
+Surveillance dressed as visibility
+
+Diagnostics become monitoring. Health checks become performance scoring. The system that was supposed to make work more humane becomes another layer of hidden judgment.
+
+05
+Platform capture
+
+Audax OS becomes dependent on one vendor, one API, one set of terms. The open grammar becomes proprietary infrastructure. The commons becomes a product.
+
+06
+Accountability diffusion
+
+When agents collaborate with agents and agents are managed by other agents, the human who is actually accountable for an outcome becomes impossible to identify. Nobody is wrong. The system did it.
+
+07
+Optimizing locally against purpose
+
+Agents optimize for measurable proxies rather than the deeper mission. Work gets done faster. The organization becomes less coherent. The metrics improve while the meaning dissolves.
+
+08
+Using agents to avoid hard conversations
+
+People delegate conflict, feedback and difficult truths to agents. The agent says the hard thing. Nobody had the courage to say it. The relationship that needed repair gets a summary instead.
+
+Audax OS is not designed to be paranoid about agents. It is designed to be clear-eyed.
+
+The risks above do not require AI to be malicious. They only require organizations to be careless, rushed, or politically incentivized to avoid accountability.
+
+The antidote to these risks is not less AI. It is better organizational design.
+
+14 · THE NEXT PAGE
+Who is this
+OS for?
+
+Audax OS is designed for the people building, leading and inhabiting the next generation of organizations. Founders, practitioners, investors, agents.
+
+Explore Who For?
+Who?
+Help define the protocols
+for human–agent collaboration.
+
+If you work with agents, build agent infrastructure, or design organizations for the agentic age - the protocols are still being written.
+
+Join to co-create
+AUDAX OS
+An organization OS for the agentic age.
+Join & Build the OS
+EXPLORE
+Why?
+Agents
+The Map
+Spheres
+Layers
+Modes
+Who For?
+Camp Audax
+Sorrel, the camp agent
+Let's Build the OS
+© 2026 · Audax OS is an open organization OS, stewarded by The Coherence Company.
+For humans and agents, in equal measure.

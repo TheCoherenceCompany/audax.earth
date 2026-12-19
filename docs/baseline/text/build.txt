@@ -1,0 +1,398 @@
+AUDAX OS
+Why?
+Agents
+The Map
+Spheres
+Layers
+Modes
+Who For?
+Camp
+Join & Build the OS
+AN INVITATION TO CO-CREATORS OF THE OS
+LET'S BUILD THE OS
+Audax OS: an invitation to build the organization OS
+for a regenerative, turquoise, agentic age
+
+Audax OS is not finished. That is the point.
+
+We have identified a problem space that is becoming impossible to ignore. We are inviting the people who can help turn the first map into shared practice.
+
+Join & Build the OS
+02 · THE INVITATION
+What are we inviting people into?
+
+We are inviting a founding dialogue around one question:
+
+What organizational operating system is worthy of humans and AI agents working together?
+
+This dialogue is not theoretical decoration. It should lead to principles, protocols, tools, language, practices, diagnostics, experiments and implementations.
+
+Audax OS begins with a proposed architecture: Five Spheres (what every healthy organization must care for), Five Layers (where those functions operate) and Three Modes (how collaboration happens between humans and agents).
+
+But the details still need to be shaped. What should a contribution ledger include? How should personal agents protect consent? What does trust look like in a fractional organization? How do agent-to-agent workflows remain inspectable?
+
+These are not small questions. They need many kinds of intelligence: organization intelligence, technical intelligence, governance intelligence, regenerative intelligence and the quiet intelligence of people who have seen enough failed systems to recognize a real edge when they find one.
+
+Audax OS is not a product looking for users. It is a problem space looking for co-creators.
+03 · FIRST CIRCLE
+Who is needed at the beginning?
+
+At this stage, Audax OS is primarily for people who can help develop the OS itself. The first circle is not a mass market. It is builders, designers, practitioners and thinkers who understand that the organization itself is now the design frontier.
+
+CIRCLE 01
+Organization Designers
+
+Are you designing how humans work together?
+
+CIRCLE 02
+Agentic AI Builders
+
+Are you building agents that need better organizations to live inside?
+
+CIRCLE 03
+Collaboration Infrastructure Builders
+
+Are you building the tools collective work now depends on?
+
+CIRCLE 04
+Regenerative Practitioners
+
+Are you working to make organizations more alive?
+
+CIRCLE 05
+Future-of-Work Operators
+
+Are you already living the problem?
+
+CIRCLE 06
+Governance Designers
+
+Are you designing how decisions and accountability work?
+
+CIRCLE 07
+Ecosystem Weavers
+
+Are you helping many centers act together?
+
+04–08 · DEEP DIVES
+What does each first circle need?
+01 · FIRST CIRCLE
+Organization Designers
+WHO YOU ARE
+
+People who design how teams, companies, networks and institutions actually work - governance, roles, decision-making, culture, trust, facilitation, learning, power and structure.
+
+If you have spent years trying to make organizations more human, more adaptive, more honest, or more alive, Audax OS needs your scar tissue and your imagination.
+
+WHAT YOU MIGHT HELP SHAPE
+team agreements
+governance patterns
+decision protocols
+conflict pathways
+culture diagnostics
+trust infrastructure
+organizational health maps
+Join & Build the OS
+→
+02 · FIRST CIRCLE
+Agentic AI Builders
+WHO YOU ARE
+
+People building AI agents, agent platforms, AI-native tools, workflow automations, knowledge systems and human-agent interfaces.
+
+If you are building agents and keep finding that the hardest problem is not the model, but the messy organization around it, you are exactly in the problem space of Audax OS.
+
+WHAT YOU MIGHT HELP SHAPE
+agent role cards
+permission profiles
+agent-ready mission canvases
+context packets
+escalation rules
+inter-agent handoff protocols
+inspectable autonomy models
+Join & Build the OS
+→
+03 · FIRST CIRCLE
+Collaboration Infrastructure Builders
+WHO YOU ARE
+
+People building tools for coordination, knowledge, governance, communication, contribution and distributed work - the plumbing of collective intelligence.
+
+If you are building the pipes, rooms, ledgers, maps, dashboards, agents, or rituals through which modern collaboration happens, Audax OS is an invitation to make the pieces speak to each other.
+
+WHAT YOU MIGHT HELP SHAPE
+shared work ontologies
+commitment ledgers
+portable contributor profiles
+open protocols
+tool interoperability models
+human-agent collaboration interfaces
+Join & Build the OS
+→
+04 · FIRST CIRCLE
+Regenerative Practitioners
+WHO YOU ARE
+
+People working with living systems, teal and turquoise organizations, developmental culture, regenerative leadership and ecological ways of organizing.
+
+If your work sits at the edge of organizational design, human development, living systems and regeneration, Audax OS needs your depth. Otherwise the future becomes a spreadsheet with wings.
+
+WHAT YOU MIGHT HELP SHAPE
+living systems principles
+developmental pathways
+relational rituals
+regenerative diagnostics
+purpose practices
+consent and care protocols
+culture and maturity maps
+Join & Build the OS
+→
+05 · FIRST CIRCLE
+Future-of-Work Operators
+WHO YOU ARE
+
+People running distributed teams, AI-native startups, fractional organizations, communities, DAOs, venture studios and ecosystem initiatives.
+
+If you are already trying to run an organization that does not fit the old model, Audax OS is a place to turn the pain into pattern.
+
+WHAT YOU MIGHT HELP SHAPE
+real use cases
+failure stories
+adoption pathways
+minimum viable protocols
+practical diagnostics
+operational constraints
+what must stay simple
+Join & Build the OS
+→
+The agentic age needs organization designers, not just AI engineers with admin access.
+Agents do not only need better prompts. They need better organizational habitats.
+The next organizational OS should be interoperable, not imperial.
+06 · FIRST CIRCLE
+Governance Designers
+WHO YOU ARE
+
+People designing decision systems, consent processes, contribution models, DAO governance, legal structures, accountability systems and agent permission models.
+
+If you have been building trustworthy systems for collective decision-making, Audax OS needs governance intelligence at its core.
+
+WHAT YOU MIGHT HELP SHAPE
+governance frameworks
+decision architectures
+accountability models
+permission systems
+agent governance patterns
+consent protocols
+Join & Build the OS
+→
+07 · FIRST CIRCLE
+Ecosystem Weavers
+WHO YOU ARE
+
+People who help independent actors discover alignment, form trust, coordinate missions and learn together without central control.
+
+If you understand the art of making many centers act together without forcing them into one container, you are building the outer layer of Audax OS.
+
+WHAT YOU MIGHT HELP SHAPE
+ecosystem mapping
+trust and reputation signals
+partnership protocols
+open mission frameworks
+contribution pathways
+collective intelligence practices
+Join & Build the OS
+→
+09 · PARTNERS
+Who can build with Audax OS?
+
+Audax OS is intended to be an open OS, not a closed product. Like Agile, it should become something many people can interpret, extend, implement, critique, teach and build upon. Strategic partners are not future customers. They are potential co-creators.
+
+PARTNER TYPES
+01
+Organization design consultancies
+02
+AI agent platforms
+03
+Collaboration tool vendors
+04
+Governance and DAO platforms
+05
+Knowledge management tools
+06
+Learning and development platforms
+07
+Community and network platforms
+08
+Research labs and foundations
+09
+Open-source communities
+10
+Venture studios and funders
+WHAT PARTNERS MIGHT BUILD
+Diagnostics
+Protocols
+Training programs
+Workshops
+AI agents
+Tool integrations
+Standards
+Case studies
+Research papers
+Pilot programs
+
+"The goal is not platform capture. The goal is shared infrastructure."
+
+Audax OS should become a shared grammar many builders can use, not a castle one vendor owns.
+10 · WAYS IN
+How can people help shape Audax OS?
+
+There are many ways to contribute. The goal is not to make everyone contribute in the same way. The goal is to make contribution visible, useful and alive.
+
+01
+Join the Dialogue
+
+Participate in conversations about the organizational OS needed for the agentic age. Bring questions, challenges and half-formed ideas.
+
+02
+Bring a Use Case
+
+Share a real organizational challenge involving distributed work, fractional contribution, human-agent collaboration, or ecosystem coordination.
+
+03
+Contribute to the OS
+
+Help refine the Spheres, Layers, Modes, principles, protocols, diagnostics and language.
+
+04
+Build an Implementation
+
+Create tools, agents, interfaces, templates, workshops, or integrations based on Audax OS concepts.
+
+05
+Host a Conversation
+
+Bring together organization designers, AI builders, operators, or ecosystem actors to explore the problem space.
+
+06
+Become a Living Lab
+
+Use Audax OS as a lens for your own organization, team, or community and share what is learned.
+
+The OS will become real through the quality of the people and practices that gather around it.
+11 · LIVING LAB
+Where does this begin in practice?
+FIRST LIVING LAB
+The Coherence Company
+
+The Coherence Company is the first organization joining to develop, test and evolve Audax OS in real organizational life.
+
+It is not the owner of the OS. It is the first living lab - using Audax OS to explore how a distributed, fractional, AI-native organization can organize work, contribution, learning, communication, human relationship and agentic collaboration.
+
+The future organizational OS cannot be designed from a balcony. It must be tested inside real commitments, real tensions, real people, real agents, real projects and real learning loops.
+
+THE CONSTELLATION GROWS
+
+"The first living lab is not the owner of the field. It is the first place where the OS learns from reality."
+
+The Coherence Company will help generate the first practical patterns, but the OS should grow through a wider field of contributors, partners and living labs. One node in a growing constellation - not the whole sky.
+
+12 · CULTURE
+What kind of conversation are we trying to host?
+
+The founding dialogue should be serious, generous, practical and alive.
+
+Not a panel series where everyone performs insight and nothing changes. Not a Discord swamp where good ideas go to slowly become scroll sediment. Not a closed expert committee pretending the future has already been decided.
+
+We want conversations that move.
+
+From question to pattern. From pattern to protocol. From protocol to test. From test to learning. From learning to better questions.
+
+The dialogue should welcome disagreement. Audax OS will be stronger if people challenge the language, test the assumptions, expose blind spots, bring edge cases and refuse lazy consensus.
+
+Co-creation is not polite agreement. It is disciplined imagination.
+
+01
+Start from real problems.
+02
+Stay close to practice.
+03
+Make concepts legible.
+04
+Name tensions early.
+05
+Protect human agency.
+06
+Respect technical reality.
+07
+Prefer protocols over slogans.
+08
+Treat critique as contribution.
+09
+Build with enough openness that others can extend it.
+10
+Keep asking what this makes possible for people, teams and ecosystems.
+We are not gathering to admire complexity. We are gathering to make it workable.
+13 · HORIZON
+What could this become if we build it well?
+
+If Audax OS works, it will not become one company's proprietary method. It will become a shared language for designing organizations in the agentic age.
+
+FOR ORGANIZATION DESIGNERS
+
+A way to speak with AI builders around shared organizational objects.
+
+FOR FOUNDERS
+
+A way to think beyond roles and task boards from the beginning.
+
+FOR CONTRIBUTORS
+
+A way to see commitments, value, learning and agency across contexts.
+
+FOR TEAMS
+
+A way to make work legible without becoming bureaucratic.
+
+FOR AGENTS
+
+A way to participate with context, permissions, feedback and clear boundaries.
+
+FOR VENDORS
+
+A way to build interoperable tools around shared organizational objects.
+
+FOR ECOSYSTEMS
+
+A way to coordinate missions without central control.
+
+FOR THE FUTURE OF WORK
+
+A way to become more humane, not merely more automated.
+
+FOR MANY BUILDERS
+
+A shared grammar many systems may one day use.
+
+Audax OS will be valuable only if it becomes bigger than the people who started it.
+A CLOSING STATEMENT
+The old organizational OS is creaking.
+
+The agentic age will not wait for perfect theory. We need to build the next OS through practice, dialogue and serious experimentation.
+
+Let's build a holistic organization OS for our times
+AUDAX OS
+An organization OS for the agentic age.
+Join & Build the OS
+EXPLORE
+Why?
+Agents
+The Map
+Spheres
+Layers
+Modes
+Who For?
+Camp Audax
+Sorrel, the camp agent
+Let's Build the OS
+© 2026 · Audax OS is an open organization OS, stewarded by The Coherence Company.
+For humans and agents, in equal measure.

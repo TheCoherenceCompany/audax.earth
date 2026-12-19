@@ -1,0 +1,12 @@
+---
+import { GROUND } from '../lib/site';
+interface Props { image: string; flip?: boolean; tall?: boolean; height?: number; from?: string; to?: string }
+const { image, flip, tall, height, from, to } = Astro.props;
+const style: Record<string, string> = {};
+if (height) style['--wr-h'] = `${height}px`;
+if (from) style['--wr-from'] = GROUND[from] || from;
+if (to) style['--wr-to'] = GROUND[to] || to;
+---
+<div class:list={['wash-rule', { flip, tall }]} style={style} aria-hidden="true">
+  <div class="wash-rule-art" style={{ '--wr-image': `url(${image})` }}></div>
+</div>

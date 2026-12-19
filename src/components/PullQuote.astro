@@ -1,0 +1,6 @@
+---
+/* Deliberately has no art option: imagery goes beside or between text, never under it. */
+interface Props { html?: string }
+const { html } = Astro.props;
+---
+{html ? <blockquote class="pull-quote" set:html={html} /> : <blockquote class="pull-quote"><slot /></blockquote>}

@@ -1,0 +1,447 @@
+AUDAX OS
+Why?
+Agents
+The Map
+Spheres
+Layers
+Modes
+Who For?
+Camp
+Join & Build the OS
+WHO AUDAX OS IS DESIGNED TO SERVE
+WHO FOR?
+Who is Audax OS
+actually for?
+
+Any group of people and agents trying to coordinate around shared purpose, contribution, work, learning and value.
+
+Companies. Nonprofits. DAOs. Communities. Studios. Student groups. Research collectives. Ecosystem networks. Different forms - the same deeper coordination question.
+
+◆
+STARTUP
+✦
+NONPROFIT
+◇
+DAO
+◉
+COMMUNITY
+▲
+STUDIO
+○
+RESEARCH
+✺
+STUDENT
+✚
+CIVIC
+◑
+COOPERATIVE
+✣
+NETWORK
+✶
+MOVEMENT
+⬡
+LAB
+⬢
+VENTURE
+✱
+GUILD
+◐
+ALLIANCE
+✥
+FIELD
+Audax
+OS
+See who it serves
+Join the dialogue
+02 · META-CATEGORY
+What counts as an organization?
+
+An organization is any group trying to coordinate around shared purpose, activity and value. Most organizational tools were built around the company. The world is full of organizations that do not behave like one.
+
+The forms differ. The operating questions rhyme.
+
+FORMS
+SHARED OPERATING NEEDS
+Company
+Nonprofit
+DAO
+Community
+Studio
+Cooperative
+Network
+Movement
+PURPOSE
+AGREEMENTS
+WORK
+VALUE
+TRUST
+COMMUNICATION
+LEARNING
+DECISIONS
+BOUNDARIES
+MEMORY
+A legal form tells you what something is registered as. An operating system reveals how it actually lives.
+03 · CONVERGENCE
+Why are so many different groups facing the same problem?
+
+Three shifts are converging. Work has become distributed. Contribution has become fractional. Agents have entered the room.
+
+The old organizational model was already struggling. Remote work exposed the cracks. Fractional work widened them. AI agents now make redesign unavoidable.
+
+Distributed work
+OFFICE OSMOSIS IS GONE
+Fractional contribution
+ONE PERSON, MANY CONTEXTS
+Agentic collaborators
+AI INSIDE THE WORKFLOW
+need a new
+ORG OS
+THREE FORCES · ONE CONVERGENCE
+The future organization is not defined by its legal wrapper. It is defined by how humans and agents coordinate.
+04 · AUDIENCES
+Who would use Audax OS?
+
+Some will use it as a starter framework. Some as a diagnostic lens. Some as a redesign method. Some as a technical architecture. Some as a shared language across ecosystems.
+
+01 · REMOTE
+Remote-First Organizations
+
+Replacing office osmosis with intentional rhythm.
+
+first module · Communication Architecture
+02 · FRACTIONAL
+Fractional Collaborations
+
+People contributing across many contexts.
+
+first module · Contribution Ecology Ledger
+03 · AGENTIC
+Agentic Organizations
+
+AI as first-class collaborators, not browser-tab tools.
+
+first module · Agent Role Card
+04 · STARTING
+New Organization Starters
+
+Better defaults from day one.
+
+first module · Organization Starter Canvas
+05 · STARTUP
+Next-Generation Startups
+
+Dynamic contribution, agents, fractional founders.
+
+first module · Dynamic Contribution Ledger
+06 · MISSION
+Nonprofits & Purpose-Led
+
+Clearer without becoming corporate.
+
+first module · Mission & Stakeholder Map
+07 · COMMUNITY
+Communities & Grassroots
+
+Enough structure to act, not theatre.
+
+first module · Community Starter Canvas
+08 · STUDENT
+Student & Learning Groups
+
+Continuity through annual turnover.
+
+first module · Student Continuity Kit
+09 · DAO
+DAOs & Open Contribution
+
+Counting contribution without gaming.
+
+first module · Contribution Ecology Ledger
+10 · FAMILY
+Org Families & Studios
+
+Shared grammar without forced sameness.
+
+first module · Organization Family Map
+11 · BUILDER
+Tool & Agent Builders
+
+A grammar to design products around.
+
+first module · Audax Object Model
+12 · DESIGNER
+Consultants & Org Designers
+
+Implementation, not only inspiration.
+
+first module · Diagnostic Wheel
+05 · REMOTE-FIRST
+Are you remote-first but still running on office assumptions?
+
+A physical office used to provide hidden coordination: noticing who was stressed, context in corridors, trust through small encounters. Remote-first organizations do not get this for free. They need to design it.
+
+Without intentional structure, remote work becomes a strange soup of meetings, missing context, lonely contributors and hidden overload. That is not remote work failing. That is underdesigned organization.
+
+rhythm
+REMOTE TEAM · INTENTIONAL COORDINATION
+WHAT AUDAX OS HELPS REMOTE TEAMS SEE
+· what matters now
+· who is committed to what
+· where context lives
+· which decisions have been made
+· where people are overloaded
+· what agents can summarize & remember
+USEFUL MODULES
+Team Agreements
+Communication Architecture
+Commitment Ledger
+Decision Log
+Remote Onboarding Pathway
+Meeting & Async Rhythm
+Agent Meeting Memory
+Remote work does not remove the need for organization. It removes the illusion that organization happens automatically.
+06 · FRACTIONAL
+Are people contributing without belonging to one full-time box?
+
+One person may be a founder in one project, an advisor in another, a contributor in a third, a community member in a fourth and a curious observer in a fifth. The old model asks: what is your job title? The new model asks a much better - and heavier - question.
+
+Goodwill alone is a poor ledger. It works until money, ownership, pressure, or memory disagreements arrive wearing boots.
+
+JAN
+DEC
+Founding · Project A
+Advisory · Project B
+Contributor · Project C
+Community · Project D
+Steward · Project E
+one personal coherence layer
+Fractional work does not need less structure. It needs lighter, clearer, more humane structure.
+07 · AGENTIC
+Are AI agents becoming part of the work itself?
+
+A chatbot can survive a vague prompt. An organizational agent cannot. When agents support meetings, research, drafting, coordination, decisions, the organization needs a new level of clarity: roles, access, authority, memory, escalation, accountability.
+
+Humans hold judgment, meaning, care, ethics, imagination, responsibility. Agents extend memory, synthesis, coordination, patterns, translation, preparation.
+
+HUMAN DOMAIN
+AGENT DOMAIN
+Judgment
+Meaning
+Ethics
+Care
+Imagination
+Responsibility
+Memory
+Synthesis
+Coordination
+Patterns
+Translation
+Preparation
+PERMISSIONS · MEMORY · ESCALATION · ACCOUNTABILITY
+Agents need better organizational habitats, not just better prompts.
+08 · STARTING
+Are you starting something before the operating system exists?
+
+Most new organizations start with a name, a logo, a WhatsApp group, a shared drive, a half-written strategy and a faint hope that governance will somehow emerge politely after lunch. It usually does not.
+
+Audax OS helps new organization starters begin with better defaults. Not a giant system. A starter kit for organizational coherence.
+
+Spark
+STAGE 1
+Seed
+STAGE 2
+Sprout
+STAGE 3
+Sapling
+STAGE 4
+Starting an organization should not require heroic improvisation and three years of avoidable confusion.
+09 · STARTUPS
+Are you building a startup that does not look like a 20th-century company?
+
+Remote from day one. Fractional founders, advisors, contractors, AI agents. Pre-revenue. Dynamic contribution before conventional compensation is possible. The traditional startup stack handles product better than it handles contribution, agreements, learning, culture and value fairness.
+
+CLASSIC
+Product
+CLASSIC
+Capital
+CLASSIC
+Market
+CLASSIC
+Team
+NEW
+Contribution
+NEW
+Agents
+NEW
+Learning
+NEW
+Governance
+The next startup advantage may not be only product speed. It may be organizational coherence.
+10 · MISSION-LED
+Are you coordinating mission without enough infrastructure?
+
+Nonprofits and purpose-led organizations often carry complex work with fragile infrastructure: staff, volunteers, donors, boards, partners, communities, campaigns, funders, reporting. High emotional load. Limited budgets. Shifting funding cycles.
+
+Purpose-led work needs more than inspiration. It needs an operating system that protects the purpose from overload, drift and informal power.
+
+WHAT IT HELPS SEE
+· what the mission currently requires
+· who is carrying which responsibilities
+· where volunteer energy is fading
+· what funders need to understand
+· where purpose is being stretched thin
+USEFUL MODULES
+· Mission & Stakeholder Map
+· Volunteer Contribution Ledger
+· Program Mission Canvas
+· Board–Staff Agreement
+· Impact Learning Loop
+· Agent-Assisted Reporting
+Purpose does not remove the need for structure. It raises the ethical demand for better structure.
+11 · COMMUNITIES
+Are you a community that wants to do more than gather?
+
+Communities often begin with belonging. That is beautiful. But when a community wants to act, it needs structure - not corporate structure, not heavy governance theatre, just enough coherence to turn shared energy into shared action.
+
+Student groups especially need this. They are laboratories for the next generation of organizing. But they suffer from fast turnover, weak continuity, lost knowledge and structures that reset every year like organizational amnesia with merch.
+
+Belonging
+GATHER
+Contribution
+OFFER
+Decisions
+CHOOSE
+Action
+MOVE
+Community is not the opposite of organization. It is one of the oldest forms of it.
+12 · OPEN CONTRIBUTION
+Are you experimenting with tokens, bounties, or dynamic ownership?
+
+DAOs and crypto communities have already explored many of the problems Audax OS cares about: bounties, reputation, treasury allocation, retroactive funding, peer recognition, decentralized governance. Slicing Pie offers a useful logic for early teams where people contribute at-risk before normal compensation is possible.
+
+But these systems also reveal the hard truth: counting contribution is not enough. Someone must decide what counts. Someone must verify. Someone must handle disputes. Someone must prevent gaming. Someone must translate contribution into value without destroying trust.
+
+BOUNTIES
+PEER RECOGNITION
+RETROACTIVE FUNDING
+DYNAMIC EQUITY
+REPUTATION
+CONTRIBUTION ECOLOGY · MANY KINDS OF VALUE
+The future of contribution accounting is not only tokens or cap tables. It is trust made discussable.
+13 · LINEAGE
+What comes after Teal when agents enter the room?
+
+Audax OS sits in a lineage. Agile challenged rigid planning. Teal helped imagine self-management and evolutionary purpose. Deliberately Developmental Organizations placed human growth at the center. Regenerative leadership reframed organizations as living systems. Slicing Pie and DAOs experimented with contribution accounting and open coordination.
+
+Audax OS should not discard the earlier wisdom. It should compost it.
+
+AGILE
+TEAL
+DELIBERATELY DEVELOPMENTAL
+REGENERATIVE LEADERSHIP
+SLICING PIE · DYNAMIC EQUITY
+DAOS · OPEN CONTRIBUTION
+Audax
+OS
+COMPOSTING WISDOM · NOT REJECTING IT
+Audax OS is not a rejection of Teal. It is one possible evolution of Teal for the agentic, fractional, distributed age.
+14 · CONSTELLATIONS
+Are you coordinating across more than one organization?
+
+Some users of Audax OS will not be single organizations. They will be organization families: a venture studio with several startups. A foundation supporting multiple initiatives. A regenerative network connecting land projects, communities, funders. A federation of local chapters. A field-building ecosystem.
+
+The question shifts from how does our team work? to how do multiple organizations share learning, talent, capital, infrastructure, trust and agents while maintaining autonomy?
+
+you
+INDIVIDUAL
+TEAM
+ORGANIZATION
+FAMILY
+ECOSYSTEM
+The future may belong less to isolated companies and more to coherent constellations.
+15 · BUILDERS
+Are you building tools for the new organization?
+
+The problem is not tool scarcity. It is fragmentation. Tools do not share enough language around contribution, commitments, missions, decisions, learning, value, roles, permissions and agents. Audax OS can give builders a shared grammar to design around.
+
+MANY TOOLS
+Chat
+Docs
+Tasks
+CRM
+Calendar
+Agents
+Governance
+Knowledge
+one shared grammar
+MISSIONS · COMMITMENTS · CONTRIBUTION · DECISIONS · AGENTS
+INFRASTRUCTURE · NOT PLATFORM CAPTURE
+Audax OS should become infrastructure others can build with, not a castle others must move into.
+16 · PRACTITIONERS
+Are you helping organizations redesign themselves?
+
+Audax OS is for consultants, facilitators, organization designers, coaches, governance practitioners and regenerative leadership practitioners. It gives a map across five spheres, five layers and three modes - and practical objects to design with.
+
+This helps practitioners move beyond inspiration into implementation. Not because inspiration is bad - but because inspiration without structure becomes expensive incense.
+
+STAGE 01
+Diagnose
+Diagnostic Wheel
+Spheres × Layers Assessment
+Modes Mapping
+STAGE 02
+Design
+Starter Kit
+Contribution Accounting
+Agent Governance Workshop
+STAGE 03
+Implement
+Remote & Fractional Audit
+Ecosystem Coherence Mapping
+Tool Implementation
+The next organization design practice must understand humans, agents, value, learning, governance and tools as one field.
+17 · THE CONTRIBUTOR
+What about the individual?
+
+Audax OS is also for people trying to live inside the new world of work without becoming a scattered pile of obligations with a nice LinkedIn headline.
+
+In fractional work, one person may hold commitments across many teams. They need visibility: what have I promised, where am I over capacity, what is paid, what is speculative, where am I under-recognized, where do I need to renegotiate before trust breaks.
+
+This is not productivity optimization. It is livelihood clarity.
+
+PERSONAL COHERENCE
+CAPACITY · 73%
+Project A
+FOUNDING
+Project B
+ADVISORY
+Project C
+CONTRIBUTOR
+Community
+STEWARD
+Research
+OBSERVER
+Project A is approaching capacity. Renegotiate before trust breaks.
+People do not need to become more productive machines. They need clearer ways to live inside many commitments.
+Help build the OS
+for the organizations that come next.
+
+If you recognize yourself in any of these - come help write the protocols. The grammar is still being shaped.
+
+Join & Build the OS
+AUDAX OS
+An organization OS for the agentic age.
+Join & Build the OS
+EXPLORE
+Why?
+Agents
+The Map
+Spheres
+Layers
+Modes
+Who For?
+Camp Audax
+Sorrel, the camp agent
+Let's Build the OS
+© 2026 · Audax OS is an open organization OS, stewarded by The Coherence Company.
+For humans and agents, in equal measure.
