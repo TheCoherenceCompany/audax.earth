@@ -1,0 +1,154 @@
+AUDAX OS
+Why?
+Agents
+The Map
+Spheres
+Layers
+Modes
+Who For?
+Camp
+Join & Build the OS
+THE AUDAX FRAMEWORK · VERSION 0.01 · TENTATIVE
+Three kinds of agent
+
+Assistant, lead and senior. A framework for designing AI agents as team members, by their level of autonomy and responsibility.
+
+Vorski Imagineering, with Claude · 19 December 2026
+
+Download the PDF
+日本語版
+THE FRAMEWORK AT A GLANCE
+
+We propose three kinds of agent. An assistant agent does skills when asked. A lead agent runs playbooks, the repeatable areas of work. A senior agent holds a charter, a purpose, and decides how to pursue it. Each has more autonomy and more responsibility than the last, and each asks more structure and discipline of the organisation around it.
+
+An agent is not a scheduled job with a name. It is a colleague, and we design it as one.
+
+THE AUDAX FRAMEWORK
+
+A design report from a working session, with an appendix of research notes. Everything here is a first version, to be tested with teams from January 2027.
+
+01
+Reinventing organisations in the age of agents
+
+This is the opportunity of our time. The organisations that succeed will be those that can organise their work so that they can give agents more and more responsibility, and enable them to work effectively alongside people.
+
+That requires us to redesign and reinvent our organisations: not only how they are run, but how they are defined. Goals, areas of work, decisions and reviews all have to be written down, measured and kept current. It takes far more discipline and far more thorough organisation than most organisations have ever managed.
+
+Until now there was little reason to. It was hard, and it was not necessary: people can work with great amounts of ambiguity, filling the gaps with conversation and judgement. Agents cannot, at least not across hundreds of decisions a week. Now the discipline is no longer optional. Bringing in agents is as much an organisational redesign project as an agent project, and often more.
+
+An agent is not a tool you switch on
+
+That story holds for an assistant that drafts a letter when asked. It breaks the moment an agent is trusted to run an area of work or hold a purpose. From then on it needs what any senior colleague needs: clear goals, a defined area, a say in some decisions and not in others, someone to answer to, regular reviews, access to the information that matters, and colleagues who know how to work with it.
+
+Most organisations keep these things in people's heads
+
+Goals live in a founder's mind, processes in habits, decisions in meetings, and who may decide what in a shared sense that nobody wrote down. People cope with this. They ask, infer, negotiate and fill the gaps. Agents act on what is explicit, and they make hundreds of decisions a week, so every gap is multiplied. An agent dropped into an unclear organisation does not clarify it; it amplifies the confusion.
+
+So the organisation has to change first, or at the same time
+
+Working well with agents means making the organisation legible: goals that are written and measured, work written down as repeatable playbooks, rhythms of review that really happen, decision rights that are explicit, and safeguards built into systems rather than left to good intentions. That is a redesign of how the organisation works, not a feature of the agent. Put simply, our job is to give agents the chance to do their best work, as we would for any talented new colleague.
+
+WHAT THIS MEANS IN PRACTICE
+Plan and budget the organisational redesign alongside the agents, not after them.
+The people who run the business must do the redesign; it cannot be handed to a vendor or to the agent.
+It pays off even without agents. Clear goals, written processes and honest reviews help people work better too.
+Agents can help with the redesign itself: drafting playbooks, keeping the records, running the reviews and measuring what happens. The framework is built for doing both at once.
+02
+More autonomy means more structure and discipline
+
+It is tempting to go straight to senior agents: an agent that "runs our marketing" or "leads our growth" sounds exciting, and many products promise it. But the more autonomy and responsibility an agent holds, the more disciplined, structured and organised the business around it has to be. Very few organisations are there today.
+
+This report describes three kinds of agent. An assistant agent does tasks when asked. A lead agent runs an area of work. A senior agent holds a purpose and decides how to pursue it. Each step up asks more of the organisation.
+
+Why senior agents will fail in an undisciplined business
+
+Senior agents are barely in use yet outside small experiments, but we can already see why they will fail without discipline. A senior agent decides what to do from the organisation's goals and is judged against them. Take away the discipline and each part of its job breaks:
+
+Vague goals will give it nothing to steer by, so its decisions will be vague or simply wrong.
+No baselines will mean nobody can tell whether it is helping.
+Unwritten decision rights will leave it two bad choices: overstep, or ask about everything until people stop reading its questions.
+Disconnected data will make it guess where it should know.
+No review rhythm will let it drift for months before anyone notices.
+No practice of buy-in will mean its direction is ignored, however good it is.
+
+Only as smart as what we give them. Today's models are remarkably capable, but in practice they are only as good as the information, context and structure we give them. Where the structure is missing, they fill the gaps with guesses, and most of those guesses will be wrong.
+
+THE AUDAX FRAMEWORK
+What each level asks of the organisation
+TO WORK WELL, A…	…NEEDS THE ORGANISATION TO HAVE	WHAT CHANGES IN THE BUSINESS
+Assistant agent	Someone who knows what they want and can judge the result. A few written skills; a voice or style guide.	Very little. People work as before, with help.
+Lead agent	Each area run as a written process: steps, owners, KPIs with targets, a review that happens. The agent can read the work. Gates set in the systems.	Areas of work become explicit and measured. Habits become playbooks.
+Senior agent	A written purpose and strategy; organisation goals linked to its area, with baselines; data from across the business; written decision rights; a quarterly review of direction the team takes part in; review agents.	The business is run on explicit goals. For most organisations, a redesign of how they work.
+03
+What coding agents have taught us
+
+The most ambitious work with agents so far has been in software. What made it work there is the clearest guide we have for the rest of the organisation.
+
+In five years software went from code completion (2021), to coding agents that plan, edit and test on their own (2024–25), to many agents working in parallel (2026): in one public experiment, sixteen agents built a C compiler together, and a few small teams now say no person writes or reviews their code, so-called "dark factories".
+
+It worked because of structure, not only intelligence
+
+The people behind the most autonomous results say most of their effort went into designing the environment around the model, not into the model. A large industry survey found that AI acts as an amplifier: it magnifies an organisation's existing strengths and weaknesses. When coding agents fail to finish properly, the usual reason is that they had no way to check their own work.
+
+The practices with the best evidence, and where they sit in this framework
+WHAT SOFTWARE TEAMS LEARNED TO DO	ITS EQUIVALENT HERE
+Give the agent a check it can run, such as tests, as the definition of done	Goals with KPIs, and a check on every skill
+Keep the checker separate from the agent doing the work	Review agents that differ from the agents they check
+Write the project's knowledge down where the agent can read it	Charters and playbooks
+Curate the context and give each agent a clear brief	One charter or playbook per agent, with its purpose and limits
+Work in sandboxes, with hard limits on what the agent may touch	Gates enforced by the systems
+People did not disappear; their work moved
+
+Even in the most automated teams, people write the specifications, decide what good means and watch the scores: the same move from approving actions to setting goals and reviewing outcomes that this framework describes.
+
+What is not proven yet
+
+"Dark factories" are new, rare and mostly self-reported. The productivity evidence is mixed: in one careful 2025 trial, experienced developers were 19% slower with AI while believing they were faster. And little evidence yet shows these lessons carry over to the rest of the business.
+
+THAT GAP IS WHAT THIS FRAMEWORK SETS OUT TO CLOSE
+
+To give agents in communications, sales, operations and every other area what coding agents were given, namely clear goals, a definition of done they can check, written context, a separate reviewer and hard limits. In short, the chance to do their best work.
+
+READ ON
+The rest of the framework
+
+This framework is the first working piece of Audax OS. The Modes page asks how people and agents should work together; three kinds of agent, and the charters, playbooks and skills they hold, are a first answer for the second and third modes, Human to Agent and Agent to Agent. It is version 0.01, and it will be tested with teams from January 2027.
+
+04–08
+Three kinds of agent · Organisational readiness
+04 Three levels of autonomy and responsibility
+05 The assistant agent
+06 The lead agent
+07 The senior agent
+08 Are we ready? Questions to ask first
+Read
+09–13
+What agents hold
+09 Charters
+10 Playbooks
+11 Skills
+12 Goal, KPI, cycle and plan
+13 Keeping it safe
+Read
+14–15
+Coming next · Research notes
+14 Other work in agent definition
+15 Research notes
+Read
+Help test it with your team
+AUDAX OS
+An organization OS for the agentic age.
+Join & Build the OS
+EXPLORE
+Why?
+Agents
+The Map
+Spheres
+Layers
+Modes
+Who For?
+Camp Audax
+Sorrel, the camp agent
+Let's Build the OS
+© 2026 · Audax OS is an open organization OS, stewarded by The Coherence Company.
+For humans and agents, in equal measure.

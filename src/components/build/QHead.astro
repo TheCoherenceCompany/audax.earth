@@ -1,0 +1,7 @@
+---
+/* Numbered question heading. Was <h1 class="q-h1"> in page-build.jsx; every one but the
+   hero's is an <h2 class="q-h1"> now, so the page has one <h1>. */
+interface Props { num: string; html: string }
+const { num, html } = Astro.props;
+---
+<h2 class="q-h1"><span class="num">{num}</span><Fragment set:html={html} /></h2>

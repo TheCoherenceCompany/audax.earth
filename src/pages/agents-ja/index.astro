@@ -1,0 +1,28 @@
+---
+/* The Japanese edition, whole, on one page. Ported from PageAgentsJa. The old useEffect
+   set <html lang="ja">; the layout now does that from routes.ts, so no script is needed. */
+import Base from '../../layouts/Base.astro';
+import AgHero from '../../components/agents/AgHero.astro';
+import AgFlow from '../../components/agents/AgFlow.astro';
+import { AGENTS_REPORT_JA as R } from '../../data/agents-report-ja';
+import { href } from '../../lib/routes';
+const sections = R.blocks.filter(b => b.t === 'h2');
+---
+<Base page="agents-ja">
+  <div lang="ja" class="ag-page ag-ja">
+    <AgHero meta={R.meta} ja />
+    <section class="ag-toc-sec">
+      <div class="container">
+        <nav class="ag-toc" aria-label="目次">
+          <div class="ag-note-title">目次</div>
+          <ol>
+            {sections.map(s => (
+              <li><a href={href('agents-ja', `s${s.num}`)}><span>{s.num}</span> {s.text}</a></li>
+            ))}
+          </ol>
+        </nav>
+      </div>
+    </section>
+    <AgFlow blocks={R.blocks} />
+  </div>
+</Base>

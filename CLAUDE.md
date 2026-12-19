@@ -1,5 +1,14 @@
 # Audax OS site
 
+> **Migration to Astro (December 2026).** The site is being rebuilt with Astro: every page is
+> complete HTML at `/<key>/`, built into `dist/` and deployed by `.github/workflows/deploy.yml`.
+> Pages live in `src/pages/`, the page registry in `src/lib/routes.ts`, the shared head in
+> `src/layouts/Base.astro`. Work with `npm run dev` (localhost:4321) and check with
+> `npm run build && node tools/astro/check-dist.mjs`. Bundled CSS is fingerprinted, so the
+> `?v=N` rule below does not apply to the Astro build. Patterns and decisions:
+> `docs/plans/astro-pilot-notes.md`. Until GitHub Pages is switched to the Actions deploy, the
+> live site is still the React build described below.
+
 Static site: React 18 loaded in the browser, no server. The `.jsx` files are the source. **Edit them, then run the build before you commit**:
 
 ```

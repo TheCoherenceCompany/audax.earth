@@ -1,0 +1,27 @@
+/* Astro pilot: rules the port needs on top of site.css, kept apart so site.css stays
+   byte-identical with the live site until the switch-over.
+
+   The old site drew nav entries, the mobile sheet and every CTA as <button>s with
+   onClick handlers. They are now <a href> links (crawlable, work with JS off), which
+   picks up the base `a` rule in colors_and_type.css: a forest underline and a
+   forest-800 hover colour. These undo that for the elements that were buttons. */
+a.nav-brand, a.nav-brand:hover { border-bottom: 0; }
+a.nav-cta, a.nav-cta:hover, a.msheet-join, a.msheet-join:hover {
+  border-bottom: 0; color: var(--fg-on-ember); text-align: center; text-decoration: none;
+}
+a.nav-link:not(.active), a.nav-link:not(.active):hover { border-bottom-color: transparent; }
+a.msheet-it, a.msheet-it:hover { border-bottom-color: var(--border-2); color: var(--ink-700); }
+a.msheet-it.active, a.msheet-it.active:hover { color: var(--forest-700); }
+a.btn:not(.btn-secondary), a.btn:not(.btn-secondary):hover { border-bottom-color: transparent; }
+a.btn-join:hover { color: var(--fg-on-ember); }
+a.btn-primary:hover { color: #fff; }
+a.btn-accent:hover { color: var(--forest-900); }
+a.btn-secondary:hover { color: var(--ink-900); }
+/* A <button> sets line-height: normal; an <a> inherits the body's 1.6, which made the
+   nav row 4px taller. Restore the button metrics. */
+a.nav-link, a.nav-cta, a.msheet-it, a.msheet-join { line-height: normal; }
+/* .nav-link sets only padding-bottom, so as a <button> it kept the browser's default
+   1px 6px padding, which spaces the menu. Keep that spacing. */
+a.nav-link { padding: 1px 6px 2px; }
+/* Not carried over on purpose: as a <button>, the brand's "AUDAX OS" fell back to the
+   browser's button font (Arial); as a link it now inherits Hanken Grotesk like the rest. */

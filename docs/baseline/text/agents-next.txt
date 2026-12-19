@@ -1,0 +1,166 @@
+AUDAX OS
+Why?
+Agents
+The Map
+Spheres
+Layers
+Modes
+Who For?
+Camp
+Join & Build the OS
+THE AUDAX FRAMEWORK · VERSION 0.01 · TENTATIVE
+
+Three kinds of agent
+PDF
+
+01–03
+Reinventing organisations in the age of agents
+04–08
+Three kinds of agent · Organisational readiness
+09–13
+What agents hold
+14–15
+Coming next · Research notes
+Coming next · Research notes
+IV
+Coming next
+14
+Other work in agent definition
+
+This report is about what an agent is responsible for: its level, what it holds, and how its work is measured. That is one part of defining an agent as a real member of a team. Here is the other work under way in AudaxOS.
+
+Personality and voice
+
+An agent that only completes tasks is a scheduled job with a name. A colleague has a character: how much it pushes back, how it resists flattery, whether it researches or answers from what it knows, how it speaks in each place it works. We are designing a way to write an agent's personality as a few behaviours with examples and tests, so it can be agreed, checked and kept from drifting.
+
+Empathy and relationships
+
+Agents that work with people over months need to remember them well, build trust, and be warm without pretending to be human. The research is clear that this helps and that it can go wrong. We are working on how an agent's relationships are designed, measured and kept healthy.
+
+Image and identity
+
+People work better with agents they can recognise. Each agent gets a name and an image that says what it does, drawn so that no one mistakes it for a person. We are building a visual language for agents and the teams they work in.
+
+Memory, privacy and consent
+
+What an agent keeps, what it forgets, and what it may share decide whether people can trust it, above all when it talks to partners, customers or the public. We are designing memory with sources and dates, and privacy that lives in the information store rather than in the agent's good behaviour.
+
+Agents reading each other
+
+When every agent has a definition in the same form, agents can read each other's: who holds what, who to hand work to, who to ask. We are exploring how that makes teams of people and agents easier to join and to run.
+
+From definition to working agent
+
+A definition is also a specification. We are working on how coding agents take a definition and build, update and test the agent it describes, so that the document and the running agent never drift apart.
+
+An agent's life over time
+
+Agents join teams, change level, are reviewed, and are retired. We are designing how each of those moments works, so that changing an agent is as deliberate as changing a person's role.
+
+V
+Research notes
+15
+Research notes
+
+Every piece of research behind AudaxOS is saved as a report in the repository's research folder, with its date, method and sources, and each claim marked as confirmed (read on the source) or reported (secondary). Most were written by AI research runs and are only as good as their sources; each has a note on how far to trust it. Below, the reports are grouped into eight streams, with the conclusions that matter for this framework.
+
+A. How work is structured and named
+
+There is no single model of an organisation, and trying to build one is probably a mistake. The 2026 survey of world models argues for several layers with different kinds of truth: what exists, what work is happening, who coordinates, who knows what, who has authority, and what the systems actually permit. Its key principle runs through this framework: an agent's understanding of its authority must never itself be the authority. Almost every serious model separates the definition of a piece of work, the slot it fills, the binding of a holder to it, and the holder, and AudaxOS follows that split.
+
+On words, the business-architecture survey found that the middle and bottom layers are settled in business ("process", "task") but the top has no shared word, and the platform survey found that "skill" and "capability" are already taken by agent builders. No agent platform yet models the commitment an agent holds, with targets, shadows and a review; that gap is where AudaxOS adds something. A blind review by a fresh AI reviewer, given the options without anyone's preference, rejected "capability" and kept "skill", which this framework follows.
+
+Trust: surveys of primary sources where readable; standards behind logins are reported. The ranking of words by how well readers understand them is judgement, not a survey.
+
+Reports: World models for organisations (11 Oct) · Role and responsibility modelling (17 Nov) · Agent definition frameworks (17 Nov) · Business architecture levels (19 Dec) · Agent platform vocabulary (19 Dec) · Blind review of the levels (19 Dec)
+
+B. Autonomy, oversight and lessons from software
+
+Levels of autonomy are well defined for self-driving cars, and the standard behind them makes a useful distinction: the level (who does the driving) is set separately from the domain where it applies (motorways, daytime). Levels attach to a feature, not a whole vehicle, and are explicitly not a ladder of quality. The danger zone is the hand-over: a person left only to watch loses practice and attention. Agent research agrees that autonomy is a deliberate choice by people, not something capability decides, which is why seniority here is chosen by the organisation.
+
+On approval fatigue, the evidence is strong: attention drops after a few repeats of a warning, hospital drug alerts are overridden most of the time, and experienced users of coding agents move from approving actions to reviewing outcomes. But "more autonomy" is only half the answer. The best-supported fixes are a few hard stops for the worst actions, sandboxes, and structural controls such as separation of duties. That is why gates live in systems, and why checkers must differ from the agents they check and have their misses counted.
+
+Coding agents show the same pattern at scale. Teams got the most from them by building structure around the model: a check the agent can run, a separate checker, written project knowledge, curated context and hard limits. People's work moved to specifying and verifying rather than disappearing. Whether these lessons carry over to the rest of the business is not yet shown; that is what this framework proposes to test.
+
+Trust: the car standard and the main agent papers were read; the only figures on AI-coding approvals come from the vendor itself.
+
+Reports: Levels of autonomy (19 Dec) · Approval fatigue and scaling oversight (19 Dec) · Lessons from coding agents (19 Dec)
+
+C. What every organisation needs
+
+"Every digital business is the same" turns out to be half true. An industry sweep of process taxonomies, vendor agent catalogues and metric guides gathered about 105 pieces of work every organisation does, from sales and outreach to communications, team coordination, finance and people, each with a menu of metrics and a counter-measure. Combined with sweeps of the teams' own meetings, working sessions and agent records, about 480 candidates were merged into a long list of 128. Only six of the 128 came from industry sources alone: vendor catalogues miss most of what small, collaborative organisations actually need, such as events, community, partnerships and wellbeing, and none of them names who owns or reviews an agent. The long list is the seed of the playbook library.
+
+Trust: the industry sweep is almost all reported (search summaries). The other sweeps quote private meetings and stay private.
+
+Reports: Business capabilities and metrics (18 Dec) · the capability sweep and long list (private)
+
+D. Personality, voice and relationships
+
+For agents meant to be collaborators, not scheduled jobs with a name, character matters, but not the way one might expect. Social behaviour (natural language, responsiveness, empathy, continuity) affects trust and rapport more reliably than looking human, and reliability matters more than personality. People sometimes disclose more to an AI because it is not human. Close relationships can create real attachment and real loss, and heavy companion use is not a wellbeing strategy. The best-supported approach is selective: strong identity, clear role and warmth where useful; low simulated humanity where neutrality or authority matter.
+
+On defining personality, questionnaires are weak: a persona prompt changes what a model says about itself more than what it does. Personality is better written as a few behavioural components, such as candour and pushback, resistance to flattery, epistemic style, initiative and warmth, each with anchored examples and scenario tests. Flattery (sycophancy) is the central risk, and user ratings reward it, so it needs its own measure. Character also drifts over long work and needs re-anchoring. For relationships, no product yet keeps a memory of people in which every fact is dated, sourced and confirmed by the person it is about.
+
+Trust: the relational-agents review cites meta-analyses; the personality pass mixes read abstracts with reported findings; the bibliography's quotations are search summaries.
+
+Reports: Personality specification references (1 Nov) · Anthropomorphic and relational agents (2 Nov) · Personal relationship agents (20 Nov) · Agent personality definition (18 Dec)
+
+E. Memory
+
+Agent memory is changing category: from "retrieve relevant old text" to a managed system with several kinds of memory (evidence, episodes, consolidated claims, relationships, procedures, commitments), each with its own trust level, provenance and life cycle. High recall scores no longer prove useful memory; what counts is whether memory is used correctly. Shared memory exists, but genuine collective learning between agents barely does. Time matters: a fact has a period when it was true. And persistent memory turns a prompt-injection attack from a passing incident into a lasting compromise, so what enters memory needs guarding.
+
+Trust: a broad deep-research report; product claims are often the vendors' own.
+
+Reports: Agent memory, state of the art (11 Oct)
+
+F. The landscape of agents
+
+Many directories, marketplaces and registries list AI agents, some with thousands of entries, but none describes an agent as a team member: who it answers to, what it decides, how it is measured, how it collaborates. That gap shaped a decision: rather than build a directory, AudaxOS will publish a periodic report on the state of agents for teams, describing outside agents in its own standard format, with every data point dated.
+
+Trust: most listings read directly on the sites; a few pages were blocked.
+
+Reports: Agent directories (18 Dec)
+
+G. Workshops and the wider framework
+
+The workshops in which teams design their agents borrow from established facilitation methods and management frameworks; a working bibliography lists them, to be read at source before anything is relied on. A separate corpus maps the wider Audax OS inquiry, an open meta-framework for how people and agents organise together, onto AudaxOS as its semantic and enforceable layer: the framework proposes, labs test, and what is learned becomes shared practice.
+
+Trust: the bibliography is search summaries only; the corpus is a design proposal, not a description of what is built.
+
+Reports: Workshop design methods (3 Nov) · Audax OS expansion corpus (3 Nov)
+
+H. Look and play
+
+AudaxOS wants designing an agent to feel more like making a character in a game than filling in a form. Game interfaces offer the patterns: character creators, guided builders, rosters, limited slots, clear feedback, and motivation without points or ranks. Browsers now give much of the needed "wow" for free: page transitions, anchored labels and scroll-driven animation work in every major browser, with 3D as an optional extra. No ready-made skill exists for game-like web interfaces, so a small stack of design skills is recommended. From a related project, the most valuable idea is an agent feed: planned work written once and drawn as posts in each agent's own voice.
+
+Trust: visual references were seen directly; browser features read on primary sources; game-pattern quotations are search summaries.
+
+Reports: Game UI patterns (2 Nov) · Game UI visual references (3 Nov) · Browser UI (19 Dec) · UI and game design skills (19 Dec) · The agent feed, pulled in from a related project (19 Dec)
+
+All reports, with a row each saying how far to trust it: github.com/Vorski-Imagineering/AudaxOS/blob/main/research/README.md. The words used in this report are defined in the glossary.
+
+PREVIOUS · 09–13
+What agents hold
+01–03
+Reinventing organisations in the age of agents
+04–08
+Three kinds of agent · Organisational readiness
+09–13
+What agents hold
+14–15
+Coming next · Research notes
+AUDAX OS
+An organization OS for the agentic age.
+Join & Build the OS
+EXPLORE
+Why?
+Agents
+The Map
+Spheres
+Layers
+Modes
+Who For?
+Camp Audax
+Sorrel, the camp agent
+Let's Build the OS
+© 2026 · Audax OS is an open organization OS, stewarded by The Coherence Company.
+For humans and agents, in equal measure.

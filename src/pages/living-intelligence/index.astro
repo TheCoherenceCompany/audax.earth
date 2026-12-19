@@ -1,0 +1,37 @@
+---
+/* Living Intelligence. Ported from page-living.jsx with its kit (li-kit.jsx, li-extras.jsx,
+   li-canvas.jsx) as one React island: the page is stateful almost everywhere (two living
+   canvases, a typed rotating headline, a persona slider, a sticky diptych, a zoomable triad,
+   signposts that follow the scroll, a copy-to-clipboard prompt), so it is server-rendered
+   whole and hydrated on load. The route has chrome: false; the page draws its own nav and
+   footer. Its 1200×630 share card is set in routes.ts. See docs/plans/pilot-notes/living.md. */
+import Base from '../../layouts/Base.astro';
+import PageLiving from '../../react/living/PageLiving.jsx';
+
+/* Without JavaScript nothing arms or plays the reveals, the hero's clause is never typed and the
+   photographs that load on approach never load: show everything in its end state. */
+const shots = ['canopy', 'carpet', 'trail', 'meadow', 'hummingbird', 'reading', 'forest-circle'];
+const noJsCss = `
+      .cph-obs, .cph-rise, .cph-c, .cph-cascade > *, .cph-spoken .cph-word { opacity: 1 !important; transform: none !important; translate: none !important; }
+      .cph-kick .cph-kick-t { clip-path: none !important; }
+      .cph-kick .cph-kick-t::after { transform: scaleX(1) !important; }
+      .cph-spoken .pull-quote::before { transform: none !important; }
+      .li-tri .lbl { opacity: 1 !important; transform: none !important; }
+      .li-tri .li-tri-c .fill { opacity: 0.17 !important; }
+      .li-tri .li-tri-c .ring { stroke-dashoffset: 0 !important; }
+      .li-tri .li-tri-orbit { opacity: 1 !important; }
+      /* The rotating clause is typed by the script; show the settled one (.cph-sr) in its place. */
+      .cph-hero h1 .cph-rot { display: none !important; }
+      .cph-hero h1 .cph-sr {
+        position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto; white-space: normal;
+        display: block; font-style: italic; color: var(--lichen-300); font-size: 0.86em; min-height: 2.08em;
+      }
+      /* The bands and the diptych load their photographs from a script when they come near; set them here. */
+    ` + shots.map((s) => `[data-shot="${s}"] { background-image: url(/assets/photos/${s}.webp); }`).join('\n');
+---
+<Base page="living-intelligence">
+  <Fragment slot="head">
+    <noscript><style is:inline set:html={noJsCss}></style></noscript>
+  </Fragment>
+  <PageLiving client:load />
+</Base>

@@ -1,0 +1,25 @@
+---
+/* One audience deep-dive row ("aud-row"). The sign-up CTA was a <a href="#"> with a
+   window.open handler; it is now a real link to JOIN_URL in a new tab. */
+import { JOIN_URL } from '../../lib/site';
+interface Props { n: string; name: string; who: string; invite: string; bring: string[]; paddingTop?: string }
+const { n, name, who, invite, bring, paddingTop } = Astro.props;
+---
+<div class="aud-row" style={paddingTop ? `padding-top:${paddingTop}` : undefined}>
+  <div>
+    <h6>{n} · First circle</h6>
+    <h3>{name}</h3>
+  </div>
+  <div class="who-grid">
+    <div>
+      <h6>Who you are</h6>
+      <p style="font-size:15px;font-weight:300;line-height:1.6;color:var(--ink-700);margin:0 0 24px">{who}</p>
+      <p style="font-family:var(--font-display);font-size:17px;font-weight:400;letter-spacing:-0.01em;line-height:1.35;color:var(--forest-900);font-style:italic;background:var(--forest-050);border:1px solid var(--forest-200);border-radius:12px;padding:16px 18px;margin:0">{invite}</p>
+    </div>
+    <div>
+      <h6>What you might help shape</h6>
+      <ul>{bring.map((x) => <li>{x}</li>)}</ul>
+      <a href={JOIN_URL} target="_blank" rel="noopener" class="aud-cta">Join &amp; Build the OS <span style="font-size:16px">&rarr;</span></a>
+    </div>
+  </div>
+</div>

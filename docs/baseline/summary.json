@@ -1,0 +1,184 @@
+{
+  "base": "https://audax.earth",
+  "mode": "hash",
+  "reducedMotion": true,
+  "capturedAt": "2026-12-19T21:42:18.710Z",
+  "routes": [
+    {
+      "key": "why",
+      "url": "https://audax.earth/#why",
+      "status": 200,
+      "rawBytes": 4231,
+      "desktopHeight": 8798,
+      "title": "Why? - Audax OS",
+      "textChars": 6323,
+      "h1": 5,
+      "mobileHeight": 10955
+    },
+    {
+      "key": "agents",
+      "url": "https://audax.earth/#agents",
+      "status": 200,
+      "rawBytes": 4231,
+      "desktopHeight": 9407,
+      "title": "Three kinds of agent - Audax OS",
+      "textChars": 10136,
+      "h1": 1,
+      "mobileHeight": 12346
+    },
+    {
+      "key": "agents-kinds",
+      "url": "https://audax.earth/#agents-kinds",
+      "status": 200,
+      "rawBytes": 4231,
+      "desktopHeight": 15766,
+      "title": "Three kinds of agent: assistant, lead and senior - Audax OS",
+      "textChars": 16346,
+      "h1": 1,
+      "mobileHeight": 19465
+    },
+    {
+      "key": "agents-hold",
+      "url": "https://audax.earth/#agents-hold",
+      "status": 200,
+      "rawBytes": 4231,
+      "desktopHeight": 11976,
+      "title": "What agents hold: charters, playbooks and skills - Audax OS",
+      "textChars": 14257,
+      "h1": 1,
+      "mobileHeight": 14639
+    },
+    {
+      "key": "agents-next",
+      "url": "https://audax.earth/#agents-next",
+      "status": 200,
+      "rawBytes": 4231,
+      "desktopHeight": 9185,
+      "title": "Agents: coming next and research notes - Audax OS",
+      "textChars": 13021,
+      "h1": 1,
+      "mobileHeight": 12591
+    },
+    {
+      "key": "agents-ja",
+      "url": "https://audax.earth/#agents-ja",
+      "status": 200,
+      "rawBytes": 4231,
+      "desktopHeight": 47419,
+      "title": "3種類のエージェント - Audax OS",
+      "textChars": 26742,
+      "h1": 1,
+      "mobileHeight": 61693
+    },
+    {
+      "key": "map",
+      "url": "https://audax.earth/#map",
+      "status": 200,
+      "rawBytes": 4231,
+      "desktopHeight": 10696,
+      "title": "The Map - Audax OS",
+      "textChars": 6922,
+      "h1": 7,
+      "mobileHeight": 13232
+    },
+    {
+      "key": "spheres",
+      "url": "https://audax.earth/#spheres",
+      "status": 200,
+      "rawBytes": 4231,
+      "desktopHeight": 24772,
+      "title": "Spheres - Audax OS",
+      "textChars": 19839,
+      "h1": 13,
+      "mobileHeight": 30970
+    },
+    {
+      "key": "layers",
+      "url": "https://audax.earth/#layers",
+      "status": 200,
+      "rawBytes": 4231,
+      "desktopHeight": 26795,
+      "title": "Layers - Audax OS",
+      "textChars": 23606,
+      "h1": 14,
+      "mobileHeight": 33906
+    },
+    {
+      "key": "modes",
+      "url": "https://audax.earth/#modes",
+      "status": 200,
+      "rawBytes": 4231,
+      "desktopHeight": 21181,
+      "title": "Modes - Audax OS",
+      "textChars": 19145,
+      "h1": 12,
+      "mobileHeight": 28777
+    },
+    {
+      "key": "whofor",
+      "url": "https://audax.earth/#whofor",
+      "status": 200,
+      "rawBytes": 4231,
+      "desktopHeight": 25221,
+      "title": "Who For? - Audax OS",
+      "textChars": 14023,
+      "h1": 17,
+      "mobileHeight": 24960
+    },
+    {
+      "key": "camp",
+      "url": "https://audax.earth/#camp",
+      "status": 200,
+      "rawBytes": 4231,
+      "desktopHeight": 33065,
+      "title": "Camp Audax - 15–18 October 2026, Camp Navarro, California",
+      "textChars": 29341,
+      "h1": 7,
+      "mobileHeight": 40950
+    },
+    {
+      "key": "living-intelligence",
+      "url": "https://audax.earth/#living-intelligence",
+      "status": 200,
+      "rawBytes": 4231,
+      "desktopHeight": 21572,
+      "title": "Living Intelligence - Coevolution for a Regenerative Future",
+      "textChars": 19604,
+      "h1": 10,
+      "mobileHeight": 26438
+    },
+    {
+      "key": "sorrel",
+      "url": "https://audax.earth/#sorrel",
+      "status": 200,
+      "rawBytes": 4231,
+      "desktopHeight": 5437,
+      "title": "Sorrel, the camp agent - Camp Audax",
+      "textChars": 4421,
+      "h1": 1,
+      "mobileHeight": 6813
+    },
+    {
+      "key": "build",
+      "url": "https://audax.earth/#build",
+      "status": 200,
+      "rawBytes": 4231,
+      "desktopHeight": 15579,
+      "title": "Let's Build the OS - Audax OS",
+      "textChars": 12725,
+      "h1": 9,
+      "mobileHeight": 21961
+    },
+    {
+      "key": "join",
+      "url": "https://audax.earth/#join",
+      "status": 200,
+      "rawBytes": 4231,
+      "desktopHeight": 6083,
+      "title": "Join - Audax OS",
+      "textChars": 2758,
+      "h1": 1,
+      "mobileHeight": 7874
+    }
+  ]
+}

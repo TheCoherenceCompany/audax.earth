@@ -1,0 +1,20 @@
+---
+/* A Lucide icon inlined as SVG at build time. Replaces the old site's
+   <i data-lucide="name"> + the 0.5 MB lucide UMD script that swapped them at runtime:
+   the markup is the same <svg class="lucide lucide-name ..."> that script produced, so
+   site.css's `.lucide` rules apply unchanged. */
+import fs from 'node:fs';
+import { createRequire } from 'node:module';
+import path from 'node:path';
+
+interface Props { name: string; class?: string }
+const { name, class: extra } = Astro.props;
+const require = createRequire(import.meta.url);
+const dir = path.join(path.dirname(require.resolve('lucide-static/package.json')), 'icons');
+const raw = fs.readFileSync(path.join(dir, `${name}.svg`), 'utf8')
+  .replace(/<!--[\s\S]*?-->/, '')
+  .replace(/\s*\n\s*/g, ' ')
+  .trim();
+const svg = raw.replace(/class="([^"]*)"/, (_m, c) => `class="${c}${extra ? ` ${extra}` : ''}" aria-hidden="true"`);
+---
+<Fragment set:html={svg} />

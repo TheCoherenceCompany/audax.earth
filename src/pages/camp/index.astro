@@ -1,0 +1,32 @@
+---
+/* Camp Audax (was #camp). page-camp.jsx is deeply stateful (hero rotation, sticky
+   diptych, persona slider, signposts with scroll-spy, live team roster), so it is one
+   React island rather than a rewrite: Astro renders PageCamp to HTML at build time (the
+   whole text is in the raw HTML) and the client hydrates it. Source:
+   src/react/camp/camp.jsx. The route has chrome: false; the page draws its own nav and
+   footer.
+
+   Team roster: fetched here at build time as well as by the client. The build-time copy
+   goes into the HTML, so crawlers and no-JS readers see the team; the client refreshes
+   it on mount (the roster lives on The Gathering's server and changes without a
+   rebuild). If the API is unreachable at build time the HTML carries the page's own
+   "Team roster unavailable right now." line and the client-only fetch tries again. */
+import Base from '../../layouts/Base.astro';
+import { PageCamp, fetchCampTeam } from '../../react/camp/camp.jsx';
+import '../../styles/shims-camp.css';
+
+let initialTeam = null;
+let initialTeamError = false;
+try {
+  initialTeam = await fetchCampTeam((url: RequestInfo | URL) => fetch(url, { signal: AbortSignal.timeout(15000) }));
+} catch (e) {
+  initialTeamError = true;
+  console.warn(`[camp] team roster not fetched at build time, client-only: ${(e as Error).message}`);
+}
+---
+<Base page="camp">
+  <script is:inline slot="head">document.documentElement.classList.add('cph-js');</script>
+  {/* The first hero photograph is the page's largest paint: fetch it first. */}
+  <link slot="head" rel="preload" as="image" href="/assets/photos/feast.webp" fetchpriority="high" />
+  <PageCamp client:load initialTeam={initialTeam} initialTeamError={initialTeamError} />
+</Base>

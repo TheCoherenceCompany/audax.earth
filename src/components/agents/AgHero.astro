@@ -1,0 +1,20 @@
+---
+import Eyebrow from '../Eyebrow.astro';
+import AgDownloads from './AgDownloads.astro';
+import { artOf } from './report';
+import { ART } from '../../lib/site';
+interface Props { meta: Record<string, string>; ja?: boolean }
+const { meta, ja } = Astro.props;
+---
+<section class="hero-small ag-hero" style={{ '--hero-image': `url(${artOf(meta.cover) || ART.wave})` }}>
+  <div class="hero-wash"></div>
+  <div class="container">
+    <div class="hero-inner">
+      <Eyebrow>{meta.overline}</Eyebrow>
+      <h1 class="display" set:html={meta.title}></h1>
+      <p class="lede" set:html={meta.subtitle}></p>
+      <p class="ag-byline">{meta.author} · {meta.date}</p>
+      <AgDownloads ja={ja} />
+    </div>
+  </div>
+</section>

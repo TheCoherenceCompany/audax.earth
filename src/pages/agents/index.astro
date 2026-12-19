@@ -1,0 +1,55 @@
+---
+/* Agents hub, ported from PageAgents in page-agents.jsx. */
+import Base from '../../layouts/Base.astro';
+import Icon from '../../components/Icon.astro';
+import Button from '../../components/Button.astro';
+import WashRule from '../../components/WashRule.astro';
+import AgHero from '../../components/agents/AgHero.astro';
+import AgFlow from '../../components/agents/AgFlow.astro';
+import { agSplit } from '../../components/agents/report';
+import { AGENTS_REPORT_EN as R } from '../../data/agents-report-en';
+import { ART } from '../../lib/site';
+import { href } from '../../lib/routes';
+const parts = agSplit(R.blocks);
+---
+<Base page="agents">
+  <div lang="en-GB" class="ag-page">
+    <AgHero meta={R.meta} />
+    <AgFlow blocks={parts[0].blocks} />
+
+    {/* Site copy, not the report's: US spelling, as the rest of the site. */}
+    <WashRule image={ART.spray} />
+    <section class="section ag-sec ag-next" lang="en-US">
+      <div class="container">
+        <h2 class="q-h1 ag-h2">
+          <span class="num">Read on</span>
+          <span>The rest of the <em>framework</em></span>
+        </h2>
+        <div class="q-body ag-body">
+          <p>
+            This framework is the first working piece of Audax OS. The <a href={href('modes', 'h2a')}>Modes</a> page
+            asks how people and agents should work together; three kinds of agent, and the charters,
+            playbooks and skills they hold, are a first answer for the second and third modes,
+            Human to Agent and Agent to Agent. It is version 0.01, and it will be tested with teams
+            from January 2027.
+          </p>
+        </div>
+        <div class="ag-cards">
+          {parts.slice(1).map(p => (
+            <a href={href(p.key as any)} class="ag-card">
+              <span class="ag-card-n">{p.range}</span>
+              <span class="ag-card-t">{p.label}</span>
+              <ul>
+                {p.sections.map(s => <li><span>{s.num}</span> {s.text}</li>)}
+              </ul>
+              <span class="ag-card-go">Read <Icon name="arrow-right" /></span>
+            </a>
+          ))}
+        </div>
+        <div class="hero-ctas ag-test">
+          <Button variant="join" icon="arrow-right" href={href('build')}>Help test it with your team</Button>
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>

@@ -1,0 +1,10 @@
+---
+interface Props { size?: number; variant?: 'white' }
+const { size = 30, variant } = Astro.props;
+const src = variant === 'white'
+  ? '/assets/audax-os-logo-white-512.png'
+  : size <= 32 ? '/assets/audax-os-logo-128.png'
+  : size <= 64 ? '/assets/audax-os-logo-256.png'
+  : '/assets/audax-os-logo-512.png';
+---
+<img src={src} width={size} height={size} alt="Audax OS" style="display:block" />

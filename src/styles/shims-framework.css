@@ -1,0 +1,7 @@
+/* Spheres, Layers and Map: the overview cards were <article role="button"> and are now
+   links, so undo the base `a` rule's underline border and hover colour. The card sets its
+   own border on all four sides, so only the colour needs restating. */
+a.sphere-overview-card, a.sphere-overview-card:hover { color: inherit; }
+/* Diagram nodes are SVG links; the base `a` rule's transition and colour mean nothing on
+   SVG, but keep the focus ring off as .diagram-node does for the old <g>. */
+a.diagram-node { border-bottom: 0; }

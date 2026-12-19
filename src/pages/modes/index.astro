@@ -1,0 +1,523 @@
+---
+/* Modes. Ported from page-modes.jsx: same markup, classes and text. Differences:
+   - the 13 question headings were <h1>; now <h2 class="q-h1"> (one <h1>, the hero's);
+   - buttons that navigated or opened the sign-up page are links; the overview cards and
+     the hero diagram's rows link to /modes/#h2h etc.;
+   - React inline style numbers are written with units. */
+import Base from '../../layouts/Base.astro';
+import Eyebrow from '../../components/Eyebrow.astro';
+import Button from '../../components/Button.astro';
+import ChapterBand from '../../components/ChapterBand.astro';
+import PullQuote from '../../components/PullQuote.astro';
+import WashRule from '../../components/WashRule.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import ModesDiagram from '../../components/modes/ModesDiagram.astro';
+import ModeSection from '../../components/modes/ModeSection.astro';
+import { ART, JOIN_URL } from '../../lib/site';
+import { href } from '../../lib/routes';
+import '../../styles/shims-modes.css';
+
+const HERO_MOD = ART.wave;
+// Chapter-band backgrounds (kept distinct from the page hero). Not the thicket scan: see CLAUDE.md.
+const BAND_MODE_1 = ART.crest;
+const BAND_MODE_2 = ART.ribbons;
+const BAND_MODE_3 = ART.spray;
+
+const MODES_META = [
+  {
+    n: 'I', key: 'h2h', glyph: 'H ↔ H', name: 'Human to Human',
+    coreQ: 'How do people collaborate with trust, clarity, commitment and care?',
+    needs: ['purpose', 'agreements', 'trust', 'communication', 'conflict pathways', 'visible commitments', 'value recognition', 'learning loops', 'human presence'],
+    art: ART.ensoOpen,
+  },
+  {
+    n: 'II', key: 'h2a', glyph: 'H ↔ A', name: 'Human to Agent',
+    coreQ: 'How do humans delegate to, collaborate with, guide and learn from AI agents?',
+    needs: ['context', 'role clarity', 'permissions', 'boundaries', 'decision rights', 'memory visibility', 'feedback loops', 'escalation rules', 'human accountability'],
+    art: ART.groveDark,
+  },
+  {
+    n: 'III', key: 'a2a', glyph: 'A ↔ A', name: 'Agent to Agent',
+    coreQ: 'How do agents coordinate with other agents without creating invisible bureaucracy?',
+    needs: ['agent identity', 'capability registry', 'shared work ontology', 'delegation contracts', 'provenance', 'audit trails', 'conflict detection', 'interruption points', 'human-readable summaries'],
+    art: ART.orbCanopy,
+  },
+];
+
+const DEEP = [
+  {
+    q: 'How do humans <em>collaborate better</em> with other humans?',
+    shortDef: 'Human to Human is the foundational mode of collaboration: people working with people through trust, conversation, commitment, conflict, shared meaning and mutual responsibility.',
+    body: [
+      'Human-to-human collaboration is the original operating system of our species.',
+      'Before organizations, before companies, before project boards, before agents, people gathered around shared needs and learned how to act together.',
+      'This mode does not disappear in the agentic age. It becomes more important.',
+      'Because the more powerful our tools become, the more carefully we need to protect the human field of trust, judgment, care, courage and meaning.',
+      'Human-to-human collaboration is where purpose becomes felt. It is where trust is built. It is where conflict is repaired. It is where commitments become real because a person has made a promise to another person.',
+      'AI agents can support this mode beautifully. They can help people prepare for conversations. They can summarize meetings. They can remember agreements. They can translate across languages. They can surface tensions early. They can help teams reflect.',
+      'But they should not replace the relational field. An agent can remind us of the promise. <strong>It cannot make the promise for us.</strong>',
+      'Human-to-human collaboration needs to become more intentional, especially in distributed and fractional work. Trust can no longer depend on being in the same room. Belonging can no longer be left to office osmosis. Shared meaning can no longer hide inside founder telepathy. <em>It must be designed.</em>',
+    ],
+    holds: ['trust-building', 'shared purpose', 'explicit agreements', 'roles and expectations', 'conversations that matter', 'commitments', 'conflict pathways', 'feedback', 'repair', 'care and appreciation', 'human judgment', 'shared learning', 'relational memory'],
+    weak: ['people talk but do not trust', 'commitments become vague', 'conflict hides in silence', 'decisions become political', 'distributed teams become lonely', 'fractional contributors stay peripheral', 'agents become substitutes for conversations people are avoiding', 'culture becomes performance rather than relationship'],
+    adds: {
+      name: 'Human Collaboration Protocols',
+      body: 'Onboarding conversations, team agreements, decision norms, commitment rituals, check-ins, conflict pathways, repair practices, retrospectives, appreciation rituals, learning harvests. AI agents support these as memory-holders, meeting companions, translators, reflective guides and rhythm keepers. Design principle: use agents to make human collaboration more humane, not more managed.',
+    },
+    pullQuote: 'The goal is not to make humans more machine-like. <em>It is to remove the avoidable friction that stops humans from doing deeply human work.</em>',
+  },
+  {
+    bg: 'var(--surface-paper)',
+    q: 'How do humans <em>work well</em> with AI agents?',
+    shortDef: 'Human to Agent is the mode where people collaborate directly with AI agents as assistants, guides, researchers, drafters, coordinators, memory-holders and increasingly capable contributors.',
+    body: [
+      'Human-to-agent collaboration is the new daily frontier.',
+      'At first, this can look simple. Ask a question. Get an answer. Ask for a draft. Receive a draft. But inside organizations, this quickly becomes more serious.',
+      'Agents may handle sensitive context. They may draft public communications. They may shape strategic options. They may summarize meetings. They may remember commitments. They may prepare decisions. They may influence what people see, know and prioritize.',
+      'That means human-to-agent collaboration requires design.',
+      'Agents need role clarity before autonomy. They need to know: what is the mission? What context matters? What sources may be used? What can be changed? What must not be touched? What requires human judgment? Who is accountable?',
+      'The same clarity that helps an agent also helps a human contributor. If a mission is clear enough for an agent to support, it is usually clearer for a new team member too.',
+      '<strong>This is the gift hidden inside the annoyance.</strong> AI agents force organizations to describe work, authority, context, purpose and boundaries more clearly than they could get away with before.',
+      `The Audax framework turns role clarity into three levels an organization can choose between: <a href="${href('agents-kinds')}">assistant, lead and senior agents</a>.`,
+    ],
+    holds: ['agent role cards', 'mission briefs', 'context packets', 'permissions', 'boundaries', 'decision rights', 'memory rules', 'output expectations', 'quality criteria', 'source requirements', 'feedback loops', 'escalation pathways', 'human accountability', 'audit trails'],
+    weak: ['agents produce plausible nonsense', 'humans overtrust outputs', 'private context leaks into the wrong place', 'work is delegated without accountability', 'agents imitate authority they do not have', 'people use agents to avoid judgment', 'quality becomes difficult to trace', 'organizations accelerate confusion'],
+    adds: {
+      name: 'Agent-Ready Work Protocols',
+      body: 'The Agent-Ready Mission Canvas defines purpose, context, desired outcome, definition of done, available and forbidden sources, allowed and forbidden actions, output format, quality criteria, decision rights, human owner, escalation path and memory rules. Agent Role Cards clarify what the agent may access, do, suggest and never decide - including when it must ask a human.',
+    },
+    pullQuote: 'Agents need role clarity before autonomy.',
+  },
+  {
+    q: 'How do agents collaborate <em>without becoming invisible bureaucracy?</em>',
+    shortDef: 'Agent to Agent is the mode where AI agents coordinate with other AI agents across tasks, teams, workflows, memory, research, decisions, communication and learning.',
+    body: [
+      'Agent-to-agent collaboration is the least mature mode. It may also become the most consequential.',
+      'At this level, agents do not simply respond to human prompts. They coordinate with one another. One agent gathers research. Another analyzes it. Another checks sources. Another drafts a recommendation. Another updates a project context. Another notifies a team. Another notices a risk. Another asks a human to intervene.',
+      'This could be powerful. It could also become a fog machine with APIs.',
+      'The danger is not that agents collaborate. The danger is that agents create operational reality faster than humans can understand it.',
+      'If agents pass work between each other, alter priorities, update records, prepare decisions, or trigger workflows, humans need to be able to inspect what happened. Who did what? Based on what evidence? Under what authority? With what uncertainty? What changed?',
+      'Agent-to-agent collaboration needs protocols before autonomy.',
+      'Without them, organizations risk creating a black-box bureaucracy: not command-and-control by managers, but command-and-control by invisible chains of automated delegation. <strong>We have enough bureaucracy already. No need to teach it to wear a neural cape.</strong>',
+      `For how agents check one another, see <a href="${href('agents-hold', 's13')}">review agents</a> in the Audax framework.`,
+    ],
+    holds: ['agent identity', 'agent roles', 'capability registry', 'shared ontology of work', 'delegation contracts', 'handoff packets', 'source trails', 'provenance', 'audit logs', 'conflict detection', 'uncertainty reporting', 'permission boundaries', 'human escalation', 'interruption points', 'review cycles'],
+    weak: ['agents act beyond their mandate', 'context moves without consent', 'errors compound across chains', 'nobody knows why a decision was prepared', 'duplicated work multiplies', 'humans lose inspectability', 'accountability becomes diffuse', 'agents optimize locally against the wider purpose', 'the organization becomes fast but less wise'],
+    adds: {
+      name: 'Agent Collaboration Protocols',
+      body: 'Every agent-to-agent chain includes clear agent identity, role declaration, task contract, permission boundary, source trail, handoff format, quality gate, conflict detection, failure state, escalation rule, human review point and a narrative summary. Agents need machine-readable structures. Humans need human-readable decision stories. The principle: every important agent-to-agent chain should be able to say what happened, why, which agents were involved, what changed and what needs human attention.',
+    },
+    pullQuote: 'Protocols before autonomy.',
+  },
+];
+
+const PRINCIPLES = [
+  { n: '01', head: 'Human agency over automation theatre', body: 'Agents should extend human agency, not replace it with hidden control.' },
+  { n: '02', head: 'Coherence over speed', body: 'Fast incoherence is still incoherence. It just arrives with better formatting.' },
+  { n: '03', head: 'Visibility over surveillance', body: 'People and agents need transparent work trails, not covert monitoring.' },
+  { n: '04', head: 'Protocols before autonomy', body: 'Autonomy without boundaries becomes operational fog.' },
+  { n: '05', head: 'Purpose before optimization', body: 'Agents should not optimize locally against the soul of the whole.' },
+  { n: '06', head: 'Human judgment for irreversible consequences', body: 'Important decisions require accountable human stewardship.' },
+  { n: '07', head: 'Consent by architecture', body: 'Privacy, memory, data access and sharing should be designed explicitly, not handled by vibes and a checkbox.' },
+  { n: '08', head: 'Learning at every mode', body: 'Humans learn. Agents learn. Teams learn. Systems learn. Every mode should generate feedback.' },
+  { n: '09', head: 'Interoperability over platform capture', body: 'Audax OS should allow many tools, vendors, communities and organizations to build with it.' },
+  { n: '10', head: 'Care with teeth', body: 'Humane does not mean vague. The system should protect dignity and still help people deliver.' },
+];
+
+const PROTOCOLS = [
+  { mode: 'Human to Human', glyph: 'H ↔ H', items: ['Team Agreement', 'Commitment Ledger', 'Decision Log', 'Conflict Pathway', 'Repair Practice', 'Retrospective Ritual', 'Learning Harvest', 'Value Review'] },
+  { mode: 'Human to Agent', glyph: 'H ↔ A', items: ['Agent Role Card', 'Agent-Ready Mission Canvas', 'Context Packet', 'Permission Profile', 'Memory Agreement', 'Escalation Rule', 'Output Review Pattern', 'Human Accountability Statement'] },
+  { mode: 'Agent to Agent', glyph: 'A ↔ A', items: ['Agent Identity', 'Capability Registry', 'Delegation Contract', 'Handoff Packet', 'Provenance Trail', 'Quality Gate', 'Conflict Detection', 'Human Review Point', 'Decision Story'] },
+];
+
+const DIAGNOSTICS = [
+  { mode: 'Human to Human', glyph: 'H ↔ H', n: 'I', questions: ['Do people understand the purpose of their collaboration?', 'Are commitments visible and realistic?', 'Is trust strong enough for truth?', 'Are conflict and repair possible?', 'Are contributions recognized fairly?', 'Are meetings creating clarity or fog?', 'Are people learning through the work?'] },
+  { mode: 'Human to Agent', glyph: 'H ↔ A', n: 'II', questions: ['Does each agent have a clear role?', 'Are permissions explicit?', 'Is context sufficient and appropriate?', 'Does the agent communicate uncertainty?', 'Is there a human owner for the outcome?', 'Are outputs reviewed at the right level?', 'Does the agent know when to stop?'] },
+  { mode: 'Agent to Agent', glyph: 'A ↔ A', n: 'III', questions: ['Are agent identities and roles clear?', 'Are handoffs traceable?', 'Is provenance visible?', 'Can humans inspect what happened?', 'Are escalation points defined?', 'Can humans interrupt the chain?', 'Does the chain serve the wider purpose?'] },
+];
+
+const RISKS = [
+  { risk: 'Automation replacing human judgment', desc: 'Agents can produce confident-sounding outputs that have not been reviewed by anyone accountable. Speed becomes a substitute for wisdom. Decisions happen faster and less wisely.' },
+  { risk: 'Invisible agent authority', desc: 'Agents accumulate operational influence without explicit permission. They shape what people see, know and prioritize - without a declared role or a named human accountable for their outputs.' },
+  { risk: 'Context leaking across boundaries', desc: 'Information shared with an agent in one context appears in another context where it should not be. Privacy collapses not through one big breach but through a thousand small violations.' },
+  { risk: 'Surveillance dressed as visibility', desc: 'Diagnostics become monitoring. Health checks become performance scoring. The system that was supposed to make work more humane becomes another layer of hidden judgment.' },
+  { risk: 'Platform capture', desc: 'Audax OS becomes dependent on one vendor, one API, one set of terms. The open grammar becomes proprietary infrastructure. The commons becomes a product.' },
+  { risk: 'Accountability diffusion', desc: 'When agents collaborate with agents and agents are managed by other agents, the human who is actually accountable for an outcome becomes impossible to identify. Nobody is wrong. The system did it.' },
+  { risk: 'Optimizing locally against purpose', desc: 'Agents optimize for measurable proxies rather than the deeper mission. Work gets done faster. The organization becomes less coherent. The metrics improve while the meaning dissolves.' },
+  { risk: 'Using agents to avoid hard conversations', desc: 'People delegate conflict, feedback and difficult truths to agents. The agent says the hard thing. Nobody had the courage to say it. The relationship that needed repair gets a summary instead.' },
+];
+---
+<Base page="modes">
+
+  {/* 1 · HERO */}
+  <section class="hero" style={`--hero-image:url(${HERO_MOD});min-height:92vh;align-items:center`}>
+    <div class="hero-wash"></div>
+    <div class="hero-fade"></div>
+    <div class="hero-vertical"><span>Three modes of organizational collaboration</span></div>
+    <div class="container">
+      <div class="hero-inner" style="max-width:920px">
+        <Eyebrow>The three modes</Eyebrow>
+        <h1 class="display lg">
+          Who, or what, is<br /><em>collaborating now?</em>
+        </h1>
+        <p class="lede" style="max-width:720px">
+          For most of organizational history, collaboration meant humans working with other humans.
+        </p>
+        <p class="lede" style="max-width:720px;margin-top:16px">
+          That mode still matters. In fact, it matters more than ever. But the collaboration field has changed. Audax OS is designed for all three modes.
+        </p>
+        <ModesDiagram />
+        <div class="hero-ctas">
+          <Button size="lg" icon="arrow-down" href="#modes-intro">Explore the three modes</Button>
+          <Button size="lg" variant="join" href={JOIN_URL} external>Join to co-create</Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* 2 · WHAT IS A MODE? */}
+  <section id="modes-intro" class="section manifesto">
+    <div class="container">
+      <h2 class="q-h1">
+        <span class="num">02 · Definition</span>
+        What is a <em>mode?</em>
+      </h2>
+      <div class="q-body">
+        <p>A mode is a pattern of collaboration. It describes who or what is working together and what kind of structure that collaboration requires.</p>
+        <p>The same work may move through all three modes. A person frames a mission with another person. A human asks an agent to research it. That agent asks another agent to analyze the data. A third agent drafts a summary. The team reviews. A human makes the judgment. The system records the learning.</p>
+        <p class="lead">If the modes are not designed, <em>collaboration becomes fog.</em></p>
+
+        <div class="def-split" style="grid-template-columns:1fr 1fr 1fr">
+          <div class="def-block">
+            <h6>Mode I</h6>
+            <h3>Human ↔ Human</h3>
+            <p>Needs trust, context, presence, meaning, conflict skills, shared language and commitments.</p>
+          </div>
+          <div class="def-block layer">
+            <h6>Mode II</h6>
+            <h3>Human ↔ Agent</h3>
+            <p>Needs context, instructions, permissions, boundaries, feedback and human accountability.</p>
+          </div>
+          <div class="def-block" style="background:var(--ink-050)">
+            <h6 style="color:var(--ink-600)">Mode III</h6>
+            <h3>Agent ↔ Agent</h3>
+            <p>Needs protocols, provenance, roles, limits, escalation, logs and human-readable summaries.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {/* 4 · THREE MODES OVERVIEW */}
+  <section class="section" style="background:var(--surface-paper)">
+    <div class="container">
+      <h2 class="q-h1">
+        <span class="num">04 · Overview</span>
+        What are the <em>three modes</em> of Audax OS?
+      </h2>
+      <p class="lede" style="margin-bottom:56px;max-width:760px">
+        Audax OS holds three collaboration modes. Each mode has a different nature, different risks and different design needs.
+      </p>
+      <div class="sphere-overview" style="grid-template-columns:repeat(3, 1fr)">
+        {MODES_META.map((m) => (
+          <a class="sphere-overview-card clickable" style="min-height:280px" href={href('modes', m.key)} aria-label={`Read more about ${m.name}`}>
+            <div class="roman">MODE {m.n}</div>
+            <div style="font-family:var(--font-mono);font-size:20px;font-weight:500;color:var(--forest-700);letter-spacing:0.04em;margin-bottom:12px;line-height:1">{m.glyph}</div>
+            <h4>{m.name}</h4>
+            <p class="q">{m.coreQ}</p>
+            <div class="visible">Needs</div>
+            <ul style="list-style:none;padding:0;margin:10px 0 0;font-size:12px;color:var(--ink-700);line-height:1.6">
+              {m.needs.slice(0, 4).map((v) => <li>· {v}</li>)}
+              <li style="color:var(--ink-400)">+ {m.needs.length - 4} more</li>
+            </ul>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* 5 · MODE I */}
+  <ChapterBand image={BAND_MODE_1} kicker="Mode I" numeral="H ↔ H" label="Human to Human" tint="forest" />
+  <ModeSection mode={MODES_META[0]} deep={DEEP[0]} />
+
+  {/* 6 · MODE II */}
+  <ChapterBand image={BAND_MODE_2} kicker="Mode II" numeral="H ↔ A" label="Human to Agent" tint="paper" />
+  <ModeSection mode={MODES_META[1]} deep={DEEP[1]} />
+
+  {/* 7 · MODE III */}
+  <ChapterBand image={BAND_MODE_3} kicker="Mode III" numeral="A ↔ A" label="Agent to Agent" tint="deep" />
+  <ModeSection mode={MODES_META[2]} deep={DEEP[2]} />
+
+  {/* 8 · MODES × SPHERES MATRIX */}
+  <section class="section" style="background:var(--surface-paper)">
+    <div class="container">
+      <h2 class="q-h1">
+        <span class="num">08 · Systems bridge</span>
+        How do the modes <em>change each sphere?</em>
+      </h2>
+      <div class="q-body" style="max-width:760px;margin-bottom:40px">
+        <p>Each collaboration mode changes how the five spheres operate. The modes do not sit outside the spheres. They pass through them.</p>
+        <p>Human-to-human asks how people recognize value, organize work, hold relationships, learn together and communicate clearly. Human-to-agent asks how people delegate, guide, review and learn with agents. Agent-to-agent asks how agents coordinate across value, work, purpose, learning and communication without becoming opaque.</p>
+      </div>
+      <table class="mini-matrix">
+        <thead>
+          <tr>
+            <th>Sphere</th>
+            <th>Human ↔ Human</th>
+            <th>Human ↔ Agent</th>
+            <th>Agent ↔ Agent</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>Value Accounting</th>
+            <td>Human contribution and recognition</td>
+            <td>Human–agent <em>attribution</em></td>
+            <td>Multi-agent value ledger</td>
+          </tr>
+          <tr>
+            <th>Organization of Work</th>
+            <td>Missions, cells, commitments</td>
+            <td>Agent-ready <em>mission canvas</em></td>
+            <td>Agent collaboration protocol</td>
+          </tr>
+          <tr>
+            <th>Relationship &amp; Purpose</th>
+            <td>Trust, feedback, repair</td>
+            <td>Values interface <em>for agents</em></td>
+            <td>Purpose-governed agent constitution</td>
+          </tr>
+          <tr>
+            <th>Development &amp; Learning</th>
+            <td>Reflection and growth</td>
+            <td>Human–agent <em>learning loop</em></td>
+            <td>Federated correction layer</td>
+          </tr>
+          <tr>
+            <th>Communication</th>
+            <td>Context and meaning</td>
+            <td>Provenance and <em>uncertainty</em></td>
+            <td>Human-readable decision story</td>
+          </tr>
+        </tbody>
+      </table>
+      <PullQuote>Same spheres. <em>Three modes.</em> One shared grammar.</PullQuote>
+    </div>
+  </section>
+
+  {/* 9 · MODES × LAYERS MATRIX (wave, not tide: see the note on visible ink in CLAUDE.md) */}
+  <WashRule image={ART.wave} from="paper" to="parchment" />
+
+  <section class="section">
+    <div class="container">
+      <h2 class="q-h1">
+        <span class="num">09 · Scale</span>
+        How do the modes behave <em>at different scales?</em>
+      </h2>
+      <div class="q-body" style="max-width:760px;margin-bottom:40px">
+        <p>The three modes also operate differently across the five layers. At the individual layer, human-to-agent collaboration may look like a personal coherence companion. At the ecosystem layer, it may help independent actors discover alignment and coordinate open missions.</p>
+        <p>The same mode changes by scale. That is why Audax OS needs both layers and modes.</p>
+      </div>
+      <table class="mini-matrix">
+        <thead>
+          <tr>
+            <th>Layer</th>
+            <th>Human ↔ Human</th>
+            <th>Human ↔ Agent</th>
+            <th>Agent ↔ Agent</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th>Individual</th>
+            <td>Self-awareness, boundaries, personal relationships</td>
+            <td>Personal agent <em>constitution</em></td>
+            <td>Personal agent council</td>
+          </tr>
+          <tr>
+            <th>Team</th>
+            <td>Agreements, trust, commitments</td>
+            <td>Agent role cards and <em>mission support</em></td>
+            <td>Team agent protocol</td>
+          </tr>
+          <tr>
+            <th>Organization</th>
+            <td>Governance, culture, strategy</td>
+            <td>Organizational <em>agent layer</em></td>
+            <td>Agent governance system</td>
+          </tr>
+          <tr>
+            <th>Organization Family</th>
+            <td>Shared operating grammar</td>
+            <td>Portable contribution <em>protocol</em></td>
+            <td>Federated agent network</td>
+          </tr>
+          <tr>
+            <th>Ecosystem</th>
+            <td>Coherence journey and partnership</td>
+            <td>Ecosystem-facing <em>agent interface</em></td>
+            <td>Inter-organizational agent protocols</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  {/* 10 · CORE DESIGN PRINCIPLES */}
+  <section class="section manifesto">
+    <div class="container">
+      <h2 class="q-h1">
+        <span class="num">10 · Principles</span>
+        What principles should <em>govern all three modes?</em>
+      </h2>
+      <div class="q-body" style="max-width:760px;margin-bottom:56px">
+        <p>The three modes need different protocols, but they share a common ethic. Audax OS should help humans and agents collaborate in ways that are coherent, humane, transparent and accountable. The goal is not maximum automation. The goal is wiser collaboration.</p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 64px">
+        {PRINCIPLES.map((p) => (
+          <div style="padding:28px 0;border-bottom:1px solid var(--border-2);display:flex;gap:24px;align-items:flex-start">
+            <span style="font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:0.04em;color:var(--forest-700);flex-shrink:0;min-width:28px;padding-top:6px">{p.n}</span>
+            <div>
+              <div style="font-family:var(--font-display);font-size:22px;font-weight:400;letter-spacing:-0.015em;color:var(--ink-900);line-height:1.15;margin-bottom:6px">{p.head}</div>
+              <div style="font-size:14px;font-weight:300;line-height:1.55;color:var(--ink-600)">
+                {p.body}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <PullQuote>The point is not to automate the organization. <em>The point is to make collaboration wiser.</em></PullQuote>
+    </div>
+  </section>
+
+  {/* 11 · THE PROTOCOL STACK */}
+  <WashRule image={ART.burst} from="white" to="paper" />
+
+  <section class="section" style="background:var(--surface-paper)">
+    <div class="container">
+      <h2 class="q-h1">
+        <span class="num">11 · Protocols</span>
+        What protocols do <em>the modes require?</em>
+      </h2>
+      <div class="q-body" style="max-width:760px;margin-bottom:56px">
+        <p>Modes become real through protocols. Without protocols, the three modes remain concepts. With protocols, they become usable patterns for work. A small team should be able to use a simple version. A complex organization should be able to deepen it. The art is right-sized structure.</p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:20px">
+        {PROTOCOLS.map((col, i) => (
+          <div style={`background:${i === 0 ? 'var(--surface-white)' : i === 1 ? 'var(--forest-050)' : 'var(--ink-050)'};border:1px solid ${i === 1 ? 'var(--forest-200)' : 'var(--border-1)'};border-radius:16px;padding:32px 28px`}>
+            <div style={`font-family:var(--font-mono);font-size:14px;font-weight:500;color:${i === 1 ? 'var(--forest-700)' : 'var(--ink-500)'};letter-spacing:0.04em;margin-bottom:6px`}>{col.glyph}</div>
+            <h4 style="font-family:var(--font-display);font-size:22px;font-weight:400;letter-spacing:-0.02em;color:var(--ink-900);line-height:1.1;margin:0 0 24px">{col.mode}</h4>
+            <ul style="list-style:none;padding:0;margin:0">
+              {col.items.map((item, j) => (
+                <li style="font-size:14px;font-weight:400;color:var(--ink-800);padding:9px 0;border-bottom:1px solid var(--border-2);display:flex;align-items:baseline;gap:10px">
+                  <span style={`font-family:var(--font-mono);font-size:9px;font-weight:500;color:${i === 1 ? 'var(--forest-600)' : 'var(--ink-400)'};letter-spacing:0.04em;flex-shrink:0`}>{String(j + 1).padStart(2, '0')}</span>
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      <PullQuote>A protocol is a promise <em>made reusable.</em></PullQuote>
+    </div>
+  </section>
+
+  {/* 12 · DIAGNOSTICS BY MODE */}
+  <section class="section">
+    <div class="container">
+      <h2 class="q-h1">
+        <span class="num">12 · Diagnostics</span>
+        How do we know if <em>each mode is healthy?</em>
+      </h2>
+      <div class="q-body" style="max-width:760px;margin-bottom:56px">
+        <p>Each mode needs diagnostics. Not to score people. Not to monitor behavior. Not to create a dashboard panopticon with tasteful typography.</p>
+        <p>Diagnostics should help organizations sense whether collaboration is healthy, legible, accountable and alive.</p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:20px">
+        {DIAGNOSTICS.map((card) => (
+          <div class="diag-card" style="padding:32px 28px">
+            <div class="roman">MODE {card.n} · {card.glyph}</div>
+            <h5 style="font-size:20px;margin-bottom:20px">{card.mode}</h5>
+            <ul style="list-style:none;padding:0;margin:0">
+              {card.questions.map((q) => (
+                <li style="font-size:13px;font-weight:300;color:var(--ink-700);padding:8px 0;border-bottom:1px solid var(--border-2);line-height:1.45;display:flex;gap:10px;align-items:flex-start">
+                  <span style="font-family:var(--font-mono);font-size:9px;font-weight:500;color:var(--forest-600);letter-spacing:0.04em;flex-shrink:0;padding-top:2px">→</span>
+                  {q}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+
+      <PullQuote>Healthy collaboration is not invisible. <em>It leaves traces humans can understand.</em></PullQuote>
+    </div>
+  </section>
+
+  {/* 13 · WHAT MUST AUDAX OS PROTECT AGAINST? */}
+  <WashRule image={ART.spray} flip from="parchment" to="paper" />
+
+  <section class="section" style="background:var(--surface-paper)">
+    <div class="container">
+      <h2 class="q-h1">
+        <span class="num">13 · Risks</span>
+        What must Audax OS <em>protect against?</em>
+      </h2>
+      <div class="q-body" style="max-width:760px">
+        <p>An operating system for agentic collaboration carries real risks. These are not hypothetical future risks. Several of them are already present in early deployments.</p>
+        <p class="lead">Audax OS should help organizations move forward <em>without becoming what they are trying to avoid.</em></p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:48px 0">
+        {RISKS.map((r, i) => (
+          <div style="background:var(--surface-white);border:1px solid var(--border-1);border-radius:14px;padding:28px 28px;display:flex;gap:20px">
+            <span style="font-family:var(--font-mono);font-size:11px;font-weight:500;color:var(--danger);letter-spacing:0.04em;flex-shrink:0;padding-top:4px">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <div style="font-family:var(--font-display);font-size:20px;font-weight:400;letter-spacing:-0.015em;color:var(--ink-900);line-height:1.15;margin-bottom:8px">{r.risk}</div>
+              <p style="font-size:13px;font-weight:300;line-height:1.55;color:var(--ink-600);margin:0">
+                {r.desc}
+              </p>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="q-body" style="max-width:760px">
+        <p>Audax OS is not designed to be paranoid about agents. It is designed to be clear-eyed.</p>
+        <p>The risks above do not require AI to be malicious. They only require organizations to be careless, rushed, or politically incentivized to avoid accountability.</p>
+        <p class="lead">The antidote to these risks is not less AI. <em>It is better organizational design.</em></p>
+      </div>
+    </div>
+  </section>
+
+  {/* 14 · TRANSITION → WHO FOR? */}
+  <section class="section">
+    <div class="container">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:56px 64px;background:var(--surface-white);border:1px solid var(--border-1);border-radius:20px">
+        <div>
+          <div style="font-family:var(--font-mono);font-size:11px;font-weight:500;letter-spacing:0.22em;text-transform:uppercase;color:var(--ink-500);margin-bottom:12px">14 · THE NEXT PAGE</div>
+          <h2 style="font-family:var(--font-display);font-size:clamp(32px, 4vw, 52px);font-weight:400;letter-spacing:-0.025em;line-height:1.05;color:var(--ink-900);margin:0 0 16px">
+            Who is this<br /><em style="color:var(--forest-700)">OS for?</em>
+          </h2>
+          <p style="font-size:17px;font-weight:300;line-height:1.5;color:var(--ink-600);margin:0 0 32px;max-width:480px">
+            Audax OS is designed for the people building, leading and inhabiting the next generation of organizations. Founders, practitioners, investors, agents.
+          </p>
+          <Button size="lg" icon="arrow-right" href={href('whofor')}>Explore Who For?</Button>
+        </div>
+        <div style="width:200px;height:200px;flex-shrink:0;background:var(--forest-050);border:1px solid var(--forest-200);border-radius:50%;display:flex;align-items:center;justify-content:center">
+          <div style="text-align:center;font-family:var(--font-display);font-size:56px;font-weight:400;letter-spacing:-0.025em;line-height:1;color:var(--forest-700);font-style:italic">Who?</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand
+    title="Help define the protocols<br />for <em>human–agent collaboration.</em>"
+    body="If you work with agents, build agent infrastructure, or design organizations for the agentic age - the protocols are still being written."
+  />
+</Base>

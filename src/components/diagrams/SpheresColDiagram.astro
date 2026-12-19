@@ -1,0 +1,21 @@
+---
+/* Five spheres on a pentagon (page-map.jsx's column diagram; from diagrams.jsx). */
+const MONO = 'JetBrains Mono, monospace';
+const sphereNames = ['Value', 'Work', 'Relationship', 'Learning', 'Communication'];
+const sphereTints = ['#1F4D2E', '#2D6B41', '#3F8657', '#6BA37C', '#9CBFA3'];
+const cx = 140, cy = 120, R = 70, r = 22;
+const pts = sphereTints.map((_, i) => {
+  const a = -Math.PI / 2 + i * 2 * Math.PI / 5;
+  return [cx + R * Math.cos(a), cy + R * Math.sin(a), a];
+});
+const labels = pts.map((p, i) => {
+  const dx = Math.cos(p[2]), dy = Math.sin(p[2]);
+  const anchor = dx > 0.3 ? 'start' : dx < -0.3 ? 'end' : 'middle';
+  return { x: cx + (R + r + 8) * dx, y: cy + (R + r + 8) * dy + 3, anchor, text: sphereNames[i] };
+});
+---
+<svg viewBox="0 0 280 210" preserveAspectRatio="xMidYMid meet" style="width:100%;display:block">
+  <polygon points={pts.map(p => `${p[0]},${p[1]}`).join(' ')} fill="none" stroke="#9CBFA3" stroke-width="1" opacity="0.4" />
+  {pts.map((p, i) => <circle cx={p[0]} cy={p[1]} r={r} fill={sphereTints[i]} opacity="0.9" />)}
+  {labels.map((l) => <text x={l.x} y={l.y} font-family={MONO} font-size="9" fill="#3A3830" text-anchor={l.anchor} letter-spacing="0.02em">{l.text}</text>)}
+</svg>

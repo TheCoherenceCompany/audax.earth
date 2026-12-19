@@ -1,0 +1,28 @@
+---
+import { MONO, SERIF, FOREST, FOREST_MID, LICHEN, INK, MUTED } from './consts';
+const stages = [
+  { x: 80,  r: 8,  label: 'Spark' },
+  { x: 220, r: 18, label: 'Seed' },
+  { x: 380, r: 34, label: 'Sprout' },
+  { x: 560, r: 58, label: 'Sapling' }
+];
+---
+<svg viewBox="0 0 720 260" preserveAspectRatio="xMidYMid meet" style="width:100%;display:block">
+  <line x1="60" y1="160" x2="680" y2="160" stroke={LICHEN} stroke-dasharray="2 6" />
+  {stages.map((s, i) => (
+    <g>
+      <circle cx={s.x} cy="160" r={s.r} fill="#FBFAF3" stroke={FOREST} stroke-width="1.2" />
+      <circle cx={s.x} cy="160" r={s.r * 0.4} fill={FOREST} />
+      <text x={s.x} y="220" text-anchor="middle" font-family={SERIF} font-size="15" fill={INK}>{s.label}</text>
+      <text x={s.x} y="240" text-anchor="middle" font-family={MONO} font-size="9" letter-spacing="0.18em" fill={MUTED}>STAGE {i + 1}</text>
+    </g>
+  ))}
+  {stages.slice(0, -1).map((s, i) => (
+    <path d={`M ${s.x + s.r + 4} 160 L ${stages[i+1].x - stages[i+1].r - 4} 160`} stroke={FOREST_MID} stroke-width="1" marker-end="url(#ss-arr)" />
+  ))}
+  <defs>
+    <marker id="ss-arr" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M1 1 L7 4 L1 7" fill="none" stroke={FOREST_MID} stroke-width="1.4" />
+    </marker>
+  </defs>
+</svg>

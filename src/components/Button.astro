@@ -1,0 +1,13 @@
+---
+/* The old <Button> was a <button> with an onClick that navigated or opened a window.
+   Every one of those was a link, so here it is an <a>: crawlable, middle-clickable,
+   works with JavaScript off. `external` opens in a new tab, as window.open did. */
+import Icon from './Icon.astro';
+interface Props { href: string; variant?: string; size?: 'lg'; icon?: string; external?: boolean }
+const { href, variant = 'primary', size, icon, external } = Astro.props;
+---
+<a href={href} class:list={['btn', `btn-${variant}`, { 'btn-lg': size === 'lg' }]}
+   {...(external ? { target: '_blank', rel: 'noopener' } : {})}>
+  <span><slot /></span>
+  {icon && <Icon name={icon} />}
+</a>

@@ -1,0 +1,54 @@
+---
+/* One chapter of the Spheres page or the Layers page: header, question, definition, body,
+   what it holds / when weak, the art, what Audax OS adds and a pull quote. It is the old
+   SphereSection (page-spheres.jsx) and LayerSection (page-layers.jsx), which differed only
+   in the word on the label and a margin on the heading. The heading was <h1>; it is
+   <h2 class="q-h1">, as on the Why page. */
+import PullQuote from '../PullQuote.astro';
+interface Item {
+  n: string; key: string; name: string; art: string;
+  deep: { bg?: string; q: string; shortDef: string; body: string[]; holds: string[]; weak: string[]; adds: { name: string; body: string }; pullQuote: string };
+}
+interface Props { item: Item; kind: 'sphere' | 'layer' }
+const { item, kind } = Astro.props;
+const { deep } = item;
+const word = kind === 'sphere' ? 'sphere' : 'layer';
+---
+<section id={item.key} class="section" style={deep.bg ? { background: deep.bg } : undefined}>
+  <div class="container">
+    <div class="sphere-header">
+      <span class="roman">{word.toUpperCase()} {item.n}</span>
+      <h2 class="name">{item.name}</h2>
+    </div>
+    <h2 class="q-h1" style={kind === 'sphere' ? 'margin-bottom:28px' : undefined}>
+      <span set:html={deep.q} />
+    </h2>
+    <p class="lede" style="margin-bottom:24px;max-width:760px;font-style:italic;font-weight:400;color:var(--forest-800)">
+      {deep.shortDef}
+    </p>
+    <div class="q-body" style="max-width:760px">
+      {deep.body.map(p => <p set:html={p} />)}
+    </div>
+
+    <div class="sphere-deep">
+      <div class="col">
+        <h6 class="holds">What this {word} holds</h6>
+        <ul>{deep.holds.map(x => <li>{x}</li>)}</ul>
+        <h6 class="weak">When this {word} is weak</h6>
+        <ul>{deep.weak.map(x => <li>{x}</li>)}</ul>
+      </div>
+      <div class="col">
+        <div style={`aspect-ratio:4/3;background:url(${item.art}) center/cover no-repeat;border-radius:16px;border:1px solid var(--border-1);margin-bottom:16px`}></div>
+        <div class="adds">
+          <h6>What Audax OS adds</h6>
+          <div class="name">{deep.adds.name}</div>
+          <p>{deep.adds.body}</p>
+        </div>
+      </div>
+    </div>
+
+    <PullQuote>
+      <span set:html={deep.pullQuote} />
+    </PullQuote>
+  </div>
+</section>

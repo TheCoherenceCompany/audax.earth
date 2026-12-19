@@ -1,0 +1,17 @@
+---
+/* Sorrel, the camp agent (was #sorrel). Rendered from the camp page's React parts
+   (src/react/camp/sorrel.jsx) with no client directive: static HTML, no React shipped.
+   The little behaviour those parts had (the nav's scrolled state, the section reveals)
+   is a plain script, src/scripts/camp/sorrel.ts. The route has chrome: false. */
+import Base from '../../layouts/Base.astro';
+import { PageSorrel } from '../../react/camp/sorrel.jsx';
+import '../../styles/shims-camp.css';
+---
+<Base page="sorrel">
+  <script is:inline slot="head">document.documentElement.classList.add('cph-js');</script>
+  <PageSorrel />
+</Base>
+<script>
+  import { startSorrel } from '../../scripts/camp/sorrel';
+  startSorrel();
+</script>

@@ -1,0 +1,46 @@
+/* Camp and Sorrel pages (Astro port): rules on top of site.css and astro-shims.css.
+
+   1. With JavaScript off. site.css hides several things until a script reveals them
+      (the hero photographs until .cph-lit, the cascades, kickers and reveals until
+      .cph-in) and leaves the hero's rotating clause empty for the script to type. On the
+      old SPA nothing rendered without JS, so that never showed; now the HTML is the page.
+      An inline script in the head adds .cph-js to <html>, so these apply only when no
+      script runs. */
+html:not(.cph-js) .cph-hero .cph-stage { opacity: 1; }
+html:not(.cph-js) .cph-obs,
+html:not(.cph-js) .cph-cascade > * { opacity: 1; translate: none; transform: none; }
+html:not(.cph-js) .cph-kick .cph-kick-t { clip-path: none; }
+html:not(.cph-js) .cph-kick .cph-kick-t::after { transform: scaleX(1); }
+html:not(.cph-js) .cph-plate-live .cph-plate-win { clip-path: none; opacity: 1; }
+/* The settled headline (.cph-sr, screen-reader only with JS) stands in for the typed
+   clause, styled as the clause. */
+html:not(.cph-js) .cph-hero h1 .cph-rot { display: none; }
+html:not(.cph-js) .cph-hero h1 .cph-sr {
+  position: static; width: auto; height: auto; margin: 0; overflow: visible; clip: auto;
+  white-space: normal; display: block; font-style: italic; color: var(--lichen-300);
+  font-size: 0.83em; min-height: 2.08em;
+}
+/* The script steps the clause's size down until the longest phrase fits two lines at the
+   actual width; these two values are what it settles on at 1440px (0.83em) and 390px
+   (0.56em), so the no-JS hero is the same height there. Approximate in between. */
+@media (max-width: 640px) {
+  html:not(.cph-js) .cph-hero h1 .cph-sr { font-size: 0.56em; }
+}
+
+/* 2. Buttons that opened the sign-up page are links now (see astro-shims.css for the
+      shared nav and .btn cases). The drawer's CTA was a <button>: restore its metrics. */
+a.cph-sp-drawer-cta, a.cph-sp-drawer-cta:hover {
+  border-bottom: 0; color: var(--fg-on-ember); text-decoration: none;
+  font-size: 13.3333px; line-height: normal;
+}
+
+/* The hero photograph faced in only when the island had hydrated (the script adds
+   .cph-lit), which on a slow phone left the largest paint waiting on ~230 KB of JS while
+   five megabytes of photographs competed for the line (Lighthouse mobile LCP 17 s, live
+   7 s). Fade the stage in from first paint instead, with the same 1.2 s ease; .cph-lit
+   then holds it at full opacity as before. Reduced motion: present at once. */
+@keyframes cph-stage-in { from { opacity: 0; } to { opacity: 1; } }
+html.cph-js .cph-hero .cph-stage { animation: cph-stage-in 1200ms var(--ease-out) both; }
+@media (prefers-reduced-motion: reduce) {
+  html.cph-js .cph-hero .cph-stage { animation: none; opacity: 1; }
+}

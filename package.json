@@ -1,0 +1,32 @@
+{
+  "name": "audax-earth",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "sync-assets": "node tools/astro/sync-assets.mjs",
+    "dev": "npm run sync-assets && astro dev",
+    "build": "npm run sync-assets && astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "baseline": "node tools/astro/baseline.mjs"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/react": "^18.3.33",
+    "@types/react-dom": "^18.3.7",
+    "astro": "^7.5.2",
+    "lighthouse": "^13.9.1",
+    "lucide-static": "^1.94.0",
+    "pixelmatch": "^8.0.0",
+    "playwright": "^1.66.1",
+    "pngjs": "^7.0.0",
+    "typescript": "^6.0.3"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.1.10",
+    "@astrojs/sitemap": "^3.7.8",
+    "lucide-react": "^1.94.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}

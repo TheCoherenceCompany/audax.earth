@@ -1,0 +1,40 @@
+---
+/* Branded not-found page. GitHub Pages serves dist/404.html with status 404 for any
+   path that does not exist. Old /#key links never reach here (the fragment stays in the
+   browser), and the home page forwards them; this covers mistyped and retired paths. */
+import Base from '../layouts/Base.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import Button from '../components/Button.astro';
+import { navPages, href, ROUTE_KEYS } from '../lib/routes';
+import { JOIN_URL } from '../lib/site';
+---
+<Base title="Page not found - Audax OS" description="This page does not exist on audax.earth." noindex>
+  <section class="section">
+    <div class="container-narrow">
+      <h1 class="q-h1">
+        <span class="num">404 · Not found</span>
+        <span>This path leads <em>nowhere yet.</em></span>
+      </h1>
+      <div class="q-body">
+        <p class="lead">The page you were looking for is not here. It may have moved when the site gained real addresses for each page.</p>
+        <Eyebrow>Where to go instead</Eyebrow>
+        <ul style="list-style:none;padding:0;margin:16px 0 40px">
+          {navPages().map((p) => (
+            <li style="padding:12px 0;border-bottom:1px solid var(--border-2);font-size:17px">
+              <a href={href(p.key)}>{p.label}</a>
+            </li>
+          ))}
+        </ul>
+        <div style="display:flex;gap:12px;flex-wrap:wrap">
+          <Button variant="primary" href="/" icon="arrow-right">Back to the start</Button>
+          <Button variant="join" href={JOIN_URL} external>Join &amp; Build the OS</Button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <script is:inline define:vars={{ keys: ROUTE_KEYS }}>
+    // An old /#key link that ended up on a missing path (e.g. /foo/#camp): send it home,
+    // where the forwarder takes it to /camp/. Other fragments are left alone.
+    if (keys.indexOf(location.hash.slice(1).split('/')[0]) >= 0) location.replace('/' + location.hash);
+  </script>
+</Base>

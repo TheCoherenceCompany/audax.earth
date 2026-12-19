@@ -1,0 +1,46 @@
+---
+/* The hero's three-modes diagram (ModesDiagram in diagrams.jsx). Each row was an SVG
+   <g role="button" onClick> that jumped to a section; it is now an SVG <a> to /modes/#key. */
+import { href } from '../../lib/routes';
+const MONO = 'JetBrains Mono, monospace';
+const SERIF = 'Instrument Serif, serif';
+const humanColor = '#1F4D2E', agentColor = '#3F8657';
+const rows = [
+  { key: 'h2h', left: 'h', right: 'h', label: 'HUMAN ↔ HUMAN', lineColor: '#2A6B3C' },
+  { key: 'h2a', left: 'h', right: 'a', label: 'HUMAN ↔ AGENT', lineColor: '#5C5A50' },
+  { key: 'a2a', left: 'a', right: 'a', label: 'AGENT ↔ AGENT', lineColor: '#3A3830' },
+];
+const lx = 130, rx = 470, rowH = 140, startY = 240;
+---
+<div class="diagram-axes" style="max-width:700px;margin:48px auto">
+  <svg viewBox="0 0 600 660" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Three modes of collaboration">
+    <text x={300} y={90} font-family={SERIF} font-size="68" fill="#0E2419" text-anchor="middle">3</text>
+    <text x={300} y={128} font-family={MONO} font-size="12" fill="#807D72" letter-spacing="0.24em" text-anchor="middle">MODES</text>
+    {rows.map((r, i) => {
+      const cy = startY + i * rowH;
+      return (
+        <a class="diagram-node" href={href('modes', r.key)} aria-label={`Jump to ${r.label}`}>
+          <line x1={lx + 42} y1={cy} x2={rx - 42} y2={cy} stroke={r.lineColor} stroke-width="1.6" stroke-dasharray="6 5" />
+          {([[r.left, lx], [r.right, rx]] as const).map(([kind, cx]) => kind === 'h' ? (
+            <g fill={humanColor}>
+              <circle cx={cx} cy={cy - 22} r={17} />
+              <path d={`M ${cx - 30} ${cy + 28} a 30 30 0 0 1 60 0 Z`} />
+            </g>
+          ) : (
+            <g fill={agentColor}>
+              <line x1={cx} y1={cy - 26} x2={cx} y2={cy - 40} stroke={agentColor} stroke-width={5} />
+              <circle cx={cx} cy={cy - 42} r={6} />
+              <rect x={cx - 10} y={cy - 12} width={7} height={20} rx={3.5} />
+              <rect x={cx + 3} y={cy - 12} width={7} height={20} rx={3.5} />
+              <rect x={cx - 28} y={cy - 28} width={56} height={50} rx={12} />
+              <circle cx={cx - 12} cy={cy - 5} r={6} fill="#fff" />
+              <circle cx={cx + 12} cy={cy - 5} r={6} fill="#fff" />
+              <rect x={cx - 14} y={cy + 11} width={28} height={6} rx={3} fill="#fff" />
+            </g>
+          ))}
+          <text x={300} y={cy + 66} font-family={MONO} font-size="12" fill="#5C5A50" letter-spacing="0.22em" text-anchor="middle">{r.label}</text>
+        </a>
+      );
+    })}
+  </svg>
+</div>

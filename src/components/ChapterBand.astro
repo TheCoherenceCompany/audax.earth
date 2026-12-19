@@ -1,0 +1,13 @@
+---
+interface Props { image: string; numeral: string; label: string; kicker?: string; tint?: string }
+const { image, numeral, label, kicker, tint = 'forest' } = Astro.props;
+---
+<aside class={`chapter-band tint-${tint}`} style={{ '--band-image': `url(${image})` }} aria-hidden="false">
+  <div class="chapter-band-art"></div>
+  <div class="chapter-band-grain"></div>
+  <div class="chapter-band-inner">
+    {kicker && <span class="chapter-kicker">{kicker}</span>}
+    <span class="chapter-numeral">{numeral}</span>
+    <span class="chapter-label">{label}</span>
+  </div>
+</aside>

@@ -1,0 +1,17 @@
+---
+import Button from './Button.astro';
+import { ART, JOIN_URL } from '../lib/site';
+interface Props { title: string; body?: string; primary?: string; primaryHref?: string; secondary?: string; secondaryHref?: string }
+const { title, body, primary = 'Join to co-create', primaryHref = JOIN_URL, secondary, secondaryHref } = Astro.props;
+---
+<section class="cta-band" style={{ '--cta-image': `url(${ART.wave})` }}>
+  <div class="wash"></div>
+  <div class="cta-band-inner">
+    <h2 set:html={title} />
+    {body && <p>{body}</p>}
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+      <Button variant="join" href={primaryHref} external={primaryHref.startsWith('http')} icon="arrow-right">{primary}</Button>
+      {secondary && secondaryHref && <Button variant="ghost" href={secondaryHref}>{secondary}</Button>}
+    </div>
+  </div>
+</section>

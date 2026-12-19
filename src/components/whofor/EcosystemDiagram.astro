@@ -1,0 +1,117 @@
+---
+/* Hero diagram: an animated ecosystem of organizational species. The old component kept
+   elapsed time `t` in React state and re-rendered every frame. Here the markup is the t = 0
+   render (so the no-JS HTML is complete) and a plain script moves the nodes with the same
+   maths. The script does nothing under prefers-reduced-motion, and pauses off-screen. */
+import { MONO, SERIF, FOREST, FOREST_MID, LICHEN, INK, MUTED } from './consts';
+const species = [
+  { label: 'Startup',    glyph: '◆', ring: 0, ang: 0.00 },
+  { label: 'Nonprofit',  glyph: '✦', ring: 0, ang: 0.33 },
+  { label: 'DAO',        glyph: '◇', ring: 0, ang: 0.66 },
+  { label: 'Community',  glyph: '◉', ring: 1, ang: 0.08 },
+  { label: 'Studio',     glyph: '▲', ring: 1, ang: 0.25 },
+  { label: 'Research',   glyph: '○', ring: 1, ang: 0.42 },
+  { label: 'Student',    glyph: '✺', ring: 1, ang: 0.59 },
+  { label: 'Civic',      glyph: '✚', ring: 1, ang: 0.76 },
+  { label: 'Cooperative',glyph: '◑', ring: 1, ang: 0.93 },
+  { label: 'Network',    glyph: '✣', ring: 2, ang: 0.05 },
+  { label: 'Movement',   glyph: '✶', ring: 2, ang: 0.20 },
+  { label: 'Lab',        glyph: '⬡', ring: 2, ang: 0.35 },
+  { label: 'Venture',    glyph: '⬢', ring: 2, ang: 0.50 },
+  { label: 'Guild',      glyph: '✱', ring: 2, ang: 0.65 },
+  { label: 'Alliance',   glyph: '◐', ring: 2, ang: 0.80 },
+  { label: 'Field',      glyph: '✥', ring: 2, ang: 0.95 },
+];
+const ringR = [110, 195, 280];
+const ringSpeed = [0.06, -0.035, 0.022];
+const t = 0;
+const pos = (s: (typeof species)[number]) => {
+  const a = (s.ang + t * ringSpeed[s.ring]) * Math.PI * 2;
+  const r = ringR[s.ring];
+  return [Math.cos(a) * r, Math.sin(a) * r];
+};
+const links = species.filter((s) => s.ring < 2);
+---
+<div class="diagram-axes" style="max-width:720px;margin:40px auto 0" data-wf-ecosystem data-ring-r={ringR.join(',')} data-ring-speed={ringSpeed.join(',')}>
+  <svg viewBox="-340 -340 680 680" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Ecosystem of organizational species around Audax OS">
+    <defs>
+      <radialGradient id="wf-glow" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#E2EBDD" stop-opacity="0.55" />
+        <stop offset="100%" stop-color="#E2EBDD" stop-opacity="0" />
+      </radialGradient>
+      <radialGradient id="wf-core" cx="40%" cy="35%" r="65%">
+        <stop offset="0%" stop-color="#4A9E63" />
+        <stop offset="100%" stop-color="#1F4D2E" />
+      </radialGradient>
+    </defs>
+
+    <circle cx="0" cy="0" r="320" fill="url(#wf-glow)" />
+
+    {/* orbit rings */}
+    {ringR.map((r, i) => (
+      <circle cx="0" cy="0" r={r} fill="none" stroke={LICHEN} stroke-width="0.8" opacity="0.4" stroke-dasharray={i === 2 ? '3 5' : 'none'} />
+    ))}
+
+    {/* mycelial connections from core to ring 0 and 1 species */}
+    <g stroke={FOREST_MID} stroke-width="0.5" fill="none" opacity="0.35">
+      {links.map((s) => {
+        const [x, y] = pos(s);
+        return <path data-link={species.indexOf(s)} d={`M 0 0 Q ${x * 0.4} ${y * 0.4 - 20} ${x} ${y}`} />;
+      })}
+    </g>
+
+    {/* species nodes */}
+    {species.map((s, i) => {
+      const [x, y] = pos(s);
+      const nodeR = s.ring === 0 ? 30 : s.ring === 1 ? 24 : 18;
+      const fillCol = s.ring === 0 ? '#FFFFFF' : s.ring === 1 ? '#FBFAF3' : '#F0F4EC';
+      const labelOpacity = s.ring === 2 ? 0.5 : 1;
+      return (
+        <g data-node={i} data-ring={s.ring} data-ang={s.ang} transform={`translate(${x} ${y})`} opacity={labelOpacity}>
+          <circle cx="0" cy="0" r={nodeR} fill={fillCol} stroke={FOREST} stroke-width="1.1" />
+          <text x="0" y="2" text-anchor="middle" font-family={SERIF} font-size={s.ring === 0 ? 18 : 14} fill={INK}>{s.glyph}</text>
+          <text x="0" y={nodeR + 14} text-anchor="middle" font-family={MONO} font-size={s.ring === 2 ? 8 : 9} letter-spacing="0.14em" fill={MUTED}>
+            {s.label.toUpperCase()}
+          </text>
+        </g>
+      );
+    })}
+
+    {/* core */}
+    <g>
+      <circle cx="0" cy="0" r="62" fill="url(#wf-core)" />
+      <text x="0" y="-4" text-anchor="middle" font-family={SERIF} font-size="22" fill="#fff" font-style="italic">Audax</text>
+      <text x="0" y="18" text-anchor="middle" font-family={MONO} font-size="9" letter-spacing="0.28em" fill="#A8CDB0">OS</text>
+    </g>
+  </svg>
+</div>
+
+<script>
+  /* Same maths as the React version: angle = (ang + t * ringSpeed[ring]) * 2π, t in seconds. */
+  const root = document.querySelector<HTMLElement>('[data-wf-ecosystem]');
+  if (root && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const ringR = root.dataset.ringR!.split(',').map(Number);
+    const ringSpeed = root.dataset.ringSpeed!.split(',').map(Number);
+    const nodes = [...root.querySelectorAll<SVGGElement>('[data-node]')].map((g) => ({
+      g, ring: Number(g.dataset.ring), ang: Number(g.dataset.ang),
+      link: root.querySelector<SVGPathElement>(`[data-link="${g.dataset.node}"]`),
+    }));
+    let t = 0, last = performance.now(), raf = 0, visible = true;
+    const tick = (now: number) => {
+      t += (now - last) / 1000; last = now;
+      for (const n of nodes) {
+        const a = (n.ang + t * ringSpeed[n.ring]) * Math.PI * 2;
+        const r = ringR[n.ring];
+        const x = Math.cos(a) * r, y = Math.sin(a) * r;
+        n.g.setAttribute('transform', `translate(${x} ${y})`);
+        n.link?.setAttribute('d', `M 0 0 Q ${x * 0.4} ${y * 0.4 - 20} ${x} ${y}`);
+      }
+      raf = visible ? requestAnimationFrame(tick) : 0;
+    };
+    raf = requestAnimationFrame(tick);
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+    }).observe(root);
+  }
+</script>

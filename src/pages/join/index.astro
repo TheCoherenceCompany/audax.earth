@@ -1,0 +1,196 @@
+---
+/* Join. Ported from page-join.jsx. The form is static markup; the small script in
+   src/scripts/join/form.ts does what the React state did: on submit it shows the
+   "Thank you" toast for 5 s and clears the text fields (the role radio keeps its value).
+   NOTE: as before, the form sends nothing anywhere. */
+import Base from '../../layouts/Base.astro';
+import Eyebrow from '../../components/Eyebrow.astro';
+import SectionHead from '../../components/SectionHead.astro';
+import WashRule from '../../components/WashRule.astro';
+import Icon from '../../components/Icon.astro';
+import { ART } from '../../lib/site';
+import '../../styles/shims-join.css';
+
+const ROLES = [
+  'Organization designer', 'Agentic AI builder', 'Collaboration tool builder', 'Researcher',
+  'Regenerative practitioner', 'Founder / operator', 'Strategic partner', 'Other',
+];
+const DEFAULT_ROLE = ROLES[0];
+const ways = [
+  ['01', 'Join a dialogue', 'For people exploring the core question. Closed-room conversations with practitioners across the field.'],
+  ['02', 'Contribute to the OS', 'For organization designers, researchers and practitioners shaping spheres, layers and modes.'],
+  ['03', 'Build an implementation', 'For AI builders, toolmakers, vendors and open-source teams. Build with the OS. Ship something real.'],
+  ['04', 'Bring a use case', 'For organizations experimenting with agentic, distributed, or fractional work. Be a case study.'],
+  ['05', 'Strategic partner', 'For aligned organizations, labs, networks and funders willing to steward the OS.'],
+];
+const areas = [
+  'Principles', 'Spheres', 'Layers', 'Modes',
+  'Protocols', 'Diagnostics', 'Agent roles', 'Mission canvases',
+  'Contribution ledgers', 'Case studies', 'Tool implementations', 'Field rituals',
+];
+---
+<Base page="join">
+  <section class="hero-small" style={`--hero-image:url(${ART.drift})`}>
+    <div class="hero-wash"></div>
+    <div class="hero-fade"></div>
+    <div class="container">
+      <div class="hero-inner reveal">
+        <Eyebrow>Join</Eyebrow>
+        <h1 class="display">
+          Join to co-create.<br /><em>Help shape</em> Audax OS.
+        </h1>
+        <p class="lede">
+          We are convening organization designers, agentic AI builders and future-facing practitioners to explore the company OS needed for humans and agents working together.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {/* THE FOUNDING QUESTION */}
+  <section class="section">
+    <div class="container-narrow">
+      <Eyebrow>The founding question</Eyebrow>
+      <h2 class="display" style="margin-bottom:48px">
+        What organizational OS is <em>worthy</em><br />of humans and AI agents working together?
+      </h2>
+      <ol class="q-list">
+        <li>How should humans and agents coordinate around purpose?</li>
+        <li>How should contribution and value be recognized?</li>
+        <li>How should agents participate without becoming supervisors?</li>
+        <li>How should organizations learn continuously?</li>
+        <li>How should multiple vendors build around a shared OS?</li>
+        <li>What protocols are needed for human–human, human–agent and agent–agent collaboration?</li>
+        <li>How do we make humane organizations that still deliver?</li>
+      </ol>
+    </div>
+  </section>
+
+  {/* WAYS TO JOIN */}
+  <WashRule image={ART.wave} from="parchment" to="paper" />
+
+  <section class="section" style="background:var(--surface-paper)">
+    <div class="container">
+      <SectionHead
+        eyebrow="Five ways"
+        title="<em>Different</em> entries to the same field."
+        sub="Pick the one that fits - or write your own in the form below."
+      />
+      <div class="join-grid">
+        {ways.map(([n, h, p]) => (
+          <article class="join-card">
+            <div class="num">{n}</div>
+            <h4>{h}</h4>
+            <p>{p}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* WHAT WE'RE BUILDING */}
+  <section class="section">
+    <div class="container">
+      <SectionHead eyebrow="Areas of contribution" title="What we are <em>building together.</em>" />
+      <div style="display:grid;grid-template-columns:repeat(4, 1fr);gap:12px">
+        {areas.map((c, i) => (
+          <div style={`padding:24px 22px;background:${i % 5 === 0 ? 'var(--forest-050)' : 'var(--surface-white)'};border:1px solid var(--border-1);border-radius:12px;font-family:var(--font-display);font-size:18px;font-weight:400;letter-spacing:-0.015em;color:var(--ink-900)`}>
+            {c}
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* APPLICATION FORM */}
+  <WashRule image={ART.crest} flip from="parchment" to="paper" />
+
+  <section class="section" style="background:var(--surface-paper)">
+    <div class="container-narrow">
+      <Eyebrow>The form</Eyebrow>
+      <h2 class="display" style="font-size:clamp(36px, 4vw, 56px);margin-bottom:16px">
+        Tell us <em>what you carry.</em>
+      </h2>
+      <p class="body-p" style="margin-bottom:48px;max-width:560px">
+        We read every application. Replies usually within a week. There is no scoring rubric, just a conversation.
+      </p>
+      <form id="join-form" style="background:var(--surface-white);border:1px solid var(--border-1);border-radius:16px;padding:40px">
+        <div class="form-grid">
+          <div class="field">
+            <label>Name</label>
+            <input name="name" placeholder="Your name" />
+          </div>
+          <div class="field">
+            <label>Email</label>
+            <input name="email" type="email" placeholder="you@org.com" />
+          </div>
+          <div class="field">
+            <label>Organization</label>
+            <input name="org" placeholder="Where you work / belong" />
+          </div>
+          <div class="field">
+            <label>Website / LinkedIn</label>
+            <input name="site" placeholder="A link we should read" />
+          </div>
+          <div class="field full">
+            <label>Which best describes you?</label>
+            <div class="field-radios">
+              {ROLES.map((r) => (
+                <label class={r === DEFAULT_ROLE ? 'checked' : undefined}>
+                  <input type="radio" name="role" value={r} checked={r === DEFAULT_ROLE} />
+                  <span>{r}</span>
+                </label>
+              ))}
+            </div>
+          </div>
+          <div class="field full">
+            <label>What question are you carrying?</label>
+            <textarea name="question" rows="3" placeholder="Lorem ipsum dolor sit amet - the question that brought you to this page."></textarea>
+          </div>
+          <div class="field full">
+            <label>How would you like to contribute?</label>
+            <textarea name="contribute" rows="3" placeholder="Dialogue, OS development, implementation, use case, partnership."></textarea>
+          </div>
+          <div class="field full">
+            <label>What relevant work should we look at?</label>
+            <textarea name="work" rows="2" placeholder="Links, papers, prototypes, writing."></textarea>
+          </div>
+          <div class="field full">
+            <label>Anything else?</label>
+            <textarea name="other" rows="2" placeholder="Optional. One thing you'd want us to know."></textarea>
+          </div>
+        </div>
+        <div style="margin-top:32px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+          <button type="button" id="join-submit" class="btn btn-primary btn-lg">
+            <span>Join to co-create</span>
+            <Icon name="arrow-right" />
+          </button>
+          <span style="font-size:13px;color:var(--ink-500)">We reply to every application. Usually within a week.</span>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  {/* FINAL MANIFESTO CTA */}
+  <section class="section" style="background:var(--bg-deep);color:#fff;position:relative;overflow:hidden">
+    <div style="position:absolute;inset:0;background:var(--grad-deep);opacity:1;pointer-events:none"></div>
+    <div class="container-narrow" style="position:relative;z-index:2;text-align:center">
+      <Eyebrow color="var(--lichen-300)">A closing statement</Eyebrow>
+      <h2 class="display" style="color:#fff;font-size:clamp(40px, 5vw, 72px);margin-bottom:32px">
+        The old organizational OS is <em>creaking.</em>
+      </h2>
+      <p style="font-size:19px;font-weight:300;line-height:1.55;color:rgba(255,255,255,0.78);max-width:620px;margin:0 auto 40px">
+        The agentic age will not wait for perfect theory. We need to build the next OS through practice, dialogue and serious experimentation.
+      </p>
+    </div>
+  </section>
+
+  {/* Submitted toast: hidden until the form script shows it */}
+  <div id="join-toast" class="join-toast" role="status" style="display:none">
+    <Icon name="check" />
+    <span>Thank you. We'll be in touch.</span>
+  </div>
+</Base>
+
+<script>
+  import '../../scripts/join/form';
+</script>

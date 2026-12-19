@@ -1,0 +1,3 @@
+/* Modes page: the overview cards were <article role=button>; they are links now, so undo
+   the base `a` rule (underline border, forest hover colour) for them. */
+a.sphere-overview-card, a.sphere-overview-card:hover { color: inherit; text-decoration: none; }

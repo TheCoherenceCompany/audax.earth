@@ -1,0 +1,282 @@
+AUDAX OS
+Why?
+Agents
+The Map
+Spheres
+Layers
+Modes
+Who For?
+Camp
+Join & Build the OS
+THE AUDAX FRAMEWORK · VERSION 0.01 · TENTATIVE
+
+Three kinds of agent
+PDF
+
+01–03
+Reinventing organisations in the age of agents
+04–08
+Three kinds of agent · Organisational readiness
+09–13
+What agents hold
+14–15
+Coming next · Research notes
+Three kinds of agent · Organisational readiness
+I
+Three kinds of agent
+04
+Three levels of autonomy and responsibility
+ABOUT THE EXAMPLES
+
+Throughout this report we use communications as the example, because almost every organisation has to communicate. Example pages are marked Example; the team, its agents and its numbers are invented.
+
+When a team designs an agent, the first question is not which tools it uses but how much it is trusted to hold. We propose three kinds of agent, each with more autonomy and more responsibility than the last, and each needing the organisation to give it more structure in which to do its best work.
+
+KIND	HOLDS	DECIDES	PEOPLE REVIEW	TYPICAL VOLUME
+Assistant agent	Skills	How to do each task it is given	Each result, or a sample	Tens of requests a week
+Lead agent	Playbooks and their skills	What to do within each area of work, and when	Its KPIs, each cycle	About a hundred decisions a week
+Senior agent	A charter, its playbooks and skills	Which playbooks matter, and when to bring people in	Direction and buy-in, each quarter	Hundreds of decisions a week
+The organisation chooses the level. It is a design decision, like deciding the level of a role before hiring for it. It is not something the agent climbs on its own, and it can be changed.
+Autonomy and responsibility rise together. An agent that holds more makes more decisions than people can approve one by one, and approval of everything turns into rubber-stamping. So each level changes what people review, never whether they review.
+Some things never change with the level. Money, legal commitments, posting in someone's name and private data need a person's yes, enforced by the systems.
+
+Each kind is described next, with a communications example. What they hold, charters, playbooks and skills, follows.
+
+05
+The assistant agent
+
+Does skills. A person runs the work.
+
+What it holds	Skills: bounded tasks with a start, an end and a check. The areas of work and their purpose stay with a person.
+What it decides	How to do each task it is given: the wording of a draft, the order of a summary, the shape of a post.
+What people do	Decide what needs doing and when, ask for each piece of work, and use or correct the result.
+What people review	Each result as it comes, or a sample once trust is built. KPIs: share of results used with light edits; time saved.
+How busy it is	Tens of requests a week: few enough for a person to check each one properly.
+Choose it when
+The team is new to working with agents, or the work itself is still being worked out.
+Each piece of work carries high stakes and deserves a person's eye.
+Someone wants help with their own work rather than a new area run for them.
+Like
+
+A capable assistant who takes clear requests and does them well. You do not ask them to decide what the team should be doing.
+
+Goals at this level
+
+Output goals: each piece of work is done well and on time. "A draft the author can use with light edits, the same day."
+
+KPIs it might use
+Share of results used with light edits
+Turnaround time per request
+Errors the person had to catch
+Time saved for the person each week
+What the organisation needs in place
+
+Little: someone who knows what they want, can judge the result, and has time to check it. A short guide to the house voice helps. How the business is run does not have to change.
+
+WATCH FOR
+
+Volume creeping up. When requests run into the dozens a day, checking each result turns into clicking yes. That is the sign to design the work as a lead agent, with KPIs to review instead.
+
+EXAMPLE · QUILL, A COMMUNICATIONS ASSISTANT AGENT
+
+Helps the communications lead with the writing. The lead runs everything else.
+
+An invented team of six publishes a weekly article and runs two social channels. The communications lead, a person, decides what is written, edits and publishes. Quill helps on request. It holds five skills: interview an author, draft in the author's voice, check quotes with people, draft a post per channel, and write the newsletter draft.
+
+GOAL	KPI	TARGET
+Drafts the author can use	Share of drafts used with light edits	8 in 10
+Nobody is quoted without their yes	Quotes checked before the piece goes to the lead	All of them
+Fast help	Drafts returned the same day	9 in 10
+The lead gets time back	Hours saved each week, in the lead's own estimate	About four
+
+Cycle. Each result is checked as it arrives. Once a month the lead looks at the share used with light edits and says what to change.
+
+Plan. January: learn the new voice guide. February: add a skill that checks drafts for private material before they reach the lead.
+
+A week. Monday, the lead sends interview notes and asks for the week's article. Tuesday, Quill checks two quotes with the people named. Wednesday, three posts for the channels. Thursday, a first draft of the newsletter. The lead edits and publishes each one.
+
+What the team needed. A voice guide and a lead with time to check every result. Nothing about how the team works had to change.
+
+QUILL
+
+the article draft is ready. i checked both quotes with the people named, and they said yes. would you like the three posts today or tomorrow?
+
+The team, its numbers and its plans are invented for illustration.
+
+06
+The lead agent
+
+Runs playbooks. People own the direction.
+
+What it holds	One or more playbooks, each a repeatable way of running an area of work, with the skills they use. The purpose those areas serve stays with a person.
+What it decides	What to do within each playbook, and when: whose turn it is, when to remind, what to post where, how to reply, what to pass on.
+What people do	Set the direction and the targets, own their own contributions, and say yes at the gates.
+What people review	The playbooks' KPIs, each week or month, not each action. A review agent checks the detail first.
+How busy it is	About a hundred small decisions a week: too many to approve one by one, which is why its KPIs matter.
+Choose it when
+The work is clear and repeats, and the team wants its rhythm kept without anyone chasing.
+People want to spend their time on direction and on their own contributions, not on running the process.
+Like
+
+A team lead who runs an area to agreed targets and reports on them. It leads work, not people: nobody reports to it.
+
+Goals at this level
+
+Performance goals for an area of work over a cycle: its rhythm, speed, quality and reach. "An article every week, without anyone chasing."
+
+KPIs it might use
+Rhythm: weeks the playbook ran on time
+Speed: days from start to done
+Quality: share approved with light edits
+Reach: replies and conversations started
+What the organisation needs in place
+
+A process, not habits. Each playbook written down with its steps and who does what; KPIs agreed with targets; a review that actually happens each cycle; the agent able to read the work (the board, the pipeline, the calendar); gates set in the systems.
+
+WATCH FOR
+
+The wrong KPI. At this level the KPIs are almost the only thing people look at, so a KPI that rises while things get worse (pieces published that nobody reads) steers the agent wrong without anyone noticing. Each KPI needs its shadow watched.
+
+EXAMPLE · HERALD, A COMMUNICATIONS LEAD AGENT
+
+Runs the team's communications playbooks. The communications lead owns the story.
+
+The same invented team, six months on. Herald now runs five playbooks end to end; the communications lead sets each quarter's story and reviews the KPIs monthly. One person says yes to each publish.
+
+PLAYBOOK	GOAL	KPI	TARGET	CYCLE
+Weekly article	A piece each week, without chasing	Weeks with a piece published	12 of 13 a quarter	Weekly rotation
+Social channels	Each piece starts conversations	Replies and conversations started	20 a month	Weekly
+Monthly newsletter	Partners hear first	Replies to the newsletter	5 a month	Monthly
+Consent and quotes	Nobody named without their yes	Pieces where everyone named said yes first	All	Every piece
+Learn what lands	We adjust from what readers respond to	Changes made from what we learned	One a month	Monthly
+
+Who reviews what. The lead reviews these KPIs monthly. A review agent reads every piece for private material before the person who approves it. Herald watches its own rhythm weekly and flags misses.
+
+Plan. January: approval becomes a process, not a name. February: try one new channel for a month and keep it only if it starts conversations.
+
+A week. Herald reminds this week's author on Monday, drafts with them, checks quotes, sends the piece to the approver, posts it once approved, replies to comments in the author's voice, passes two leads to sales, and records what got replies. Around a hundred small decisions, none of which needed a person's yes except the publish.
+
+What the team needed. The author rotation agreed; each playbook written down; KPIs agreed with targets; a monthly review that really happens; posting rights set so only the approver can publish. Communications became a process the team could see.
+
+HERALD
+
+this week's article is with its author. two posts went out and started four conversations. one reader asked about a workshop, so i passed it to sales. the newsletter is a day behind; i will send it on friday.
+
+07
+The senior agent
+
+Holds a charter. Brings people with it.
+
+What it holds	A charter: a purpose and the outcomes that show it is met. With it, the playbooks and skills below, which it runs itself or hands to other agents or to people.
+What it decides	Which playbooks matter: starting one, dropping one, proposing the next quarter's direction; and when and how to bring people in.
+What people do	Agree or change the direction it proposes; contribute their own work; say yes at the gates. A named person answers for the agent.
+What people review	Direction and buy-in each quarter; the charter's KPIs each month.
+How busy it is	Hundreds of decisions a week, most made by the agent or by the agents it hands work to.
+Does the work below it, or hands it on
+
+Seniority is the highest level an agent holds, not the only one it works at. In a small team it may run every playbook itself; in a larger one it hands some to lead agents, assistant agents or people.
+
+Bringing people along is part of the job
+
+A direction people have not bought into will not be followed, so knowing who to involve, when and how, is part of what makes an agent fit for this level, and its KPIs measure it.
+
+Goals at this level
+
+Outcome goals for the organisation over a quarter or a year, plus the team's buy-in. "The people we serve find us through what we publish, and the team says the story is theirs."
+
+KPIs it might use
+Outcomes: enquiries or customers that came from the area's work
+Buy-in: the team says the direction is theirs, in their own words
+Judgement: playbooks started or stopped on evidence
+Health of the agents and people it hands work to
+What the organisation needs in place
+
+A business run on explicit goals: a written purpose and strategy, organisation goals that link down to the charter, baselines for its outcomes, data from across the business the agent can read, written decision rights, and a quarterly rhythm for reviewing direction. For most organisations, that is a redesign of how they work in itself (see "More autonomy means more structure and discipline").
+
+WATCH FOR
+
+Direction without buy-in. It fails slowly: a team drifts before anyone notices. The quarterly review of direction, and a buy-in KPI people answer in their own words, are the safety net.
+
+EXAMPLE · BEACON, A COMMUNICATIONS SENIOR AGENT
+
+Holds the team's public voice, and brings the team with it.
+
+The same team, a year on. Beacon holds the "Public voice" charter and answers to a named co-founder. It runs some playbooks itself and has handed the social channels to Herald.
+
+GOAL	KPI	BASELINE	TARGET BY JUNE
+The people we serve find us through what we publish	Enquiries that mention something we published	4 a month	10 a month
+What we publish helps sales	First conversations where the customer had read us	1 in 5	1 in 2
+The story is the team's own	Team members who say so in the quarterly ask	3 of 6	5 of 6
+Nothing private reaches the public	Private material found in public	None	None
+
+Cycle. Charter KPIs reviewed with the co-founder each month. Direction and buy-in reviewed with the whole team each quarter. Review agents check Herald's work continuously.
+
+Plan. This quarter: a customer story every month, and a three-month video trial. Next quarter: decide on video from the evidence.
+
+A quarter. Beacon sees that the newsletter gets almost no replies while short videos are shared, and proposes dropping one and trialling the other. It interviews each team member about the story for the next quarter, brings a direction to the quarterly review, and adjusts it after the team's objections. It hands the social channels to Herald and keeps the weekly article itself.
+
+What the team needed. Company goals written down, with "grow our customers" linked to this charter; a baseline for enquiries and where each one came from, recorded in the sales records; analytics the agent can read; written decision rights saying what it may start or stop; and a quarterly review of direction the team takes part in. Getting here took months of work on how the business itself is run.
+
+BEACON
+
+before the quarterly review i spoke with each of you. four of six think the story is ours; two feel it leaves out the community work. i have changed the proposal to include it. shall we look at it together on thursday?
+
+II
+Organisational readiness
+08
+Are we ready? Questions to ask first
+
+Before designing an agent at a level, an organisation can check itself. If the answers are mostly no, the work to do first is on the organisation, not the agent.
+
+Ready for a lead agent?
+Is the area's process written down, with who does what?
+Do we know what good looks like, in numbers and in people's words?
+Is there a review in the calendar that actually happens?
+Can the agent read the work: the board, the pipeline, the calendar?
+Are the risky actions gated in our systems, not just in instructions?
+Ready for a senior agent?
+Is our purpose written down, and does the team agree with it?
+Are our organisation's goals linked to this area, with baselines?
+Is it written down what the agent may decide, and what it may not?
+Do we review direction each quarter, with the team taking part?
+Can it see the data that shows whether it is working?
+Has a named person agreed to answer for it?
+Goal-setting is the foundation
+
+Every level rests on goals and KPIs, and the senior level rests on them entirely. An organisation that wants senior agents has to get good at saying what outcome it wants, for whom, how it will know, and when it will look again. Few organisations do this well today, for any area, let alone all of them.
+
+A path, not a purchase
+Start with assistant agents where the work is still being worked out. Learn how the team works with them.
+Write the playbooks for the areas that repeat, agree their KPIs and hold the reviews. Then design lead agents to run them.
+Write the goals the whole organisation works towards, link them to charters, and build the data and the rhythm to review them. Then design senior agents to hold them.
+
+The framework helps at every step: shared libraries of playbooks and charters with KPI menus, and an agent designer that works through them with the team. But the discipline is the organisation's own. No agent can supply it. That is the real work: giving agents, and the people beside them, the chance to do their best work.
+
+PREVIOUS · 01–03
+Reinventing organisations in the age of agents
+NEXT · 09–13
+What agents hold
+01–03
+Reinventing organisations in the age of agents
+04–08
+Three kinds of agent · Organisational readiness
+09–13
+What agents hold
+14–15
+Coming next · Research notes
+AUDAX OS
+An organization OS for the agentic age.
+Join & Build the OS
+EXPLORE
+Why?
+Agents
+The Map
+Spheres
+Layers
+Modes
+Who For?
+Camp Audax
+Sorrel, the camp agent
+Let's Build the OS
+© 2026 · Audax OS is an open organization OS, stewarded by The Coherence Company.
+For humans and agents, in equal measure.
