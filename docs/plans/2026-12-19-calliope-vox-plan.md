@@ -86,6 +86,18 @@ Imagineering runs projects; calliope-vox covers outward communication. Recommend
 
 Extra cost for the communication layer on top of the web plan: about 2–5M tokens (aligning two token schemas, generalising five or six skills and two Python tools). Guess; the token-schema alignment is the uncertain part.
 
+## Print: `report-pdf` for all brands (added 2026-12-19)
+
+Built and merged in audax.earth (#14): `tools/make_pdf.py` turns Markdown with front matter and short markers (`::: chapter`, `::: wash`, `::: aside`, `::: stats`, `::: note`, `::: agent`, `::: photo`, pull quotes) into an A4 PDF via headless Chrome, styled by `brand/report/report.css`. `brand/report/example.pdf` is the Audax kit on paper. Today it is Audax-only in three places: the script loads Audax's CSS, fonts, logo and the `ART` map in `components.jsx`; `report.css` names Audax tokens (`--forest-700`, `--surface-parchment`); and the art devices assume a sumi-e library.
+
+### Work
+
+1. **Generalise the engine (phase 2).** Move `make_pdf.py` into `plugins/calliope-vox/tools/`. Each brand gets `brand/templates/report/theme.json` (CSS and font files, logo, art map, footer wordmark, domain) and a short `theme.css` that sets semantic report variables (ground, ink 1–3, accent, rule, display/body/label fonts). `report.css` uses only those variables. A report picks its brand from front matter (`brand: gathering`) or from the repo it sits in. Move Audax's theme from `brand/report/` to `brand/templates/report/`, per the brand contract. **Check:** Audax `example.pdf` renders the same page for page, by comparing page images before and after.
+2. **the-gathering.earth theme (phase 3).** Canvas `#F6F7EE`, deep forest `#192F2B`, olive `#989B4B` accent; Newsreader titles, Red Hat Text body, Red Hat Display labels, Red Hat Mono tags; ink washes from `brand/kit/` and `style/`. Its own devices: hexagon-cut photos and asides (height = 1.1255 × width) and `edition: portugal` (etc.) swapping in the edition lockup and accent. Orange at most once, probably never in reports. Check values against the live view.the-gathering.earth/brand/, since the repo copy is a snapshot. Example PDF plus a note in its `brand/README.md`.
+3. **coherence.tv theme (phase 4).** White ground, teal `#4BDBDB` only accent, Instrument Serif + Lexend Light, `assets/coherence-logo.svg`. No painted art, so chapter bands and washes fall back to its teal-to-white gradient, and asides take a photo or nothing. Check its fonts are self-hosted (its print page loads Google Fonts, which can fail when Chrome renders offline). Example PDF plus a reports section in its `SKILL.md`.
+
+Each theme ships as its own PR with its example PDF checked page by page (`pdftoppm -r 50`): no near-empty pages and no table row stranded on a page. Cost: about 0.5–1M tokens for step 1, 1–2M for the Gathering theme (hexagons and editions), 0.5–1M for Coherence. Guesses; already counted in the communication-layer estimate above.
+
 ## How sharing works
 
 One public repository, `Vorski-Imagineering/calliope-vox`, with four delivery channels. Each site repo stays independent and pulls from it.
