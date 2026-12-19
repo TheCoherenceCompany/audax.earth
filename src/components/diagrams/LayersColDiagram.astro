@@ -1,0 +1,20 @@
+---
+/* Five stacked diamonds, individual at the base (from diagrams.jsx). */
+const MONO = 'JetBrains Mono, monospace';
+const cx = 140, cyBase = 195, hw = 90, hh = 22, step = 38;
+const layerNames = ['Individual', 'Team', 'Organization', 'Family', 'Ecosystem'];
+const layerTints = ['#9CBFA3', '#AECFB5', '#C0D9C4', '#D4E7D7', '#E8F2E9'];
+---
+<svg viewBox="0 0 280 215" preserveAspectRatio="xMidYMid meet" style="width:100%;display:block">
+  {[4, 3, 2, 1, 0].map(i => {
+    const cy = cyBase - i * step;
+    const pts = `${cx},${cy - hh} ${cx + hw},${cy} ${cx},${cy + hh} ${cx - hw},${cy}`;
+    return (
+      <g>
+        <polygon points={pts} fill={layerTints[i]} stroke="#6BA37C" stroke-width="1" />
+        <text x={cx} y={cy + 4} font-family={MONO} font-size="10" font-weight="500" text-anchor="middle" fill="#0E2419"
+              stroke="#FBFAF3" stroke-width="3" stroke-linejoin="round" paint-order="stroke">{layerNames[i]}</text>
+      </g>
+    );
+  })}
+</svg>

@@ -1,0 +1,42 @@
+---
+/* Three rows of human/agent pairs (from diagrams.jsx). `human` and `agent` returned JSX in
+   the old file; here they are the figures' geometry, drawn by the template. */
+const MONO = 'JetBrains Mono, monospace';
+const s = 1.25;
+const humanColor = '#1F4D2E', agentColor = '#3F8657';
+const rows = [
+  { left: 'h', right: 'h', label: 'HUMAN ↔ HUMAN', lc: '#2A6B3C' },
+  { left: 'h', right: 'a', label: 'HUMAN ↔ AGENT', lc: '#5C5A50' },
+  { left: 'a', right: 'a', label: 'AGENT ↔ AGENT', lc: '#3A3830' },
+];
+const lx = 44, rx = 236, rowH = 66, startY = 40;
+const figures = rows.map((r, i) => {
+  const cy = startY + i * rowH;
+  return { r, cy, ends: [[r.left, lx], [r.right, rx]] as [string, number][] };
+});
+---
+<svg viewBox="0 0 280 255" preserveAspectRatio="xMidYMid meet" style="width:100%;display:block">
+  {figures.map(({ r, cy, ends }) => (
+    <g>
+      <line x1={lx + 20} y1={cy} x2={rx - 20} y2={cy} stroke={r.lc} stroke-width="1.2" stroke-dasharray="4 3" />
+      {ends.map(([kind, cx]) => kind === 'h' ? (
+        <g fill={humanColor}>
+          <circle cx={cx} cy={cy - 8 * s} r={6 * s} />
+          <path d={`M ${cx - 12 * s} ${cy + 12 * s} a ${12 * s} ${12 * s} 0 0 1 ${24 * s} 0 Z`} />
+        </g>
+      ) : (
+        <g fill={agentColor}>
+          <line x1={cx} y1={cy - 10 * s} x2={cx} y2={cy - 17 * s} stroke={agentColor} stroke-width={1.8 * s} />
+          <circle cx={cx} cy={cy - 18 * s} r={2.5 * s} />
+          <rect x={cx - 14 * s} y={cy - 4 * s} width={3 * s} height={8 * s} rx={1.5 * s} />
+          <rect x={cx + 11 * s} y={cy - 4 * s} width={3 * s} height={8 * s} rx={1.5 * s} />
+          <rect x={cx - 11 * s} y={cy - 10 * s} width={22 * s} height={20 * s} rx={5 * s} />
+          <circle cx={cx - 5 * s} cy={cy - 2 * s} r={2.5 * s} fill="#fff" />
+          <circle cx={cx + 5 * s} cy={cy - 2 * s} r={2.5 * s} fill="#fff" />
+          <rect x={cx - 5.5 * s} y={cy + 4 * s} width={11 * s} height={2.2 * s} rx={1.1 * s} fill="#fff" />
+        </g>
+      ))}
+      <text x={140} y={cy + 32} font-family={MONO} font-size="9" fill="#807D72" letter-spacing="0.18em" text-anchor="middle">{r.label}</text>
+    </g>
+  ))}
+</svg>
