@@ -1,21 +1,22 @@
 ---
-/* Join. Ported from page-join.jsx. The form is static markup; the small script in
-   src/scripts/join/form.ts does what the React state did: on submit it shows the
-   "Thank you" toast for 5 s and clears the text fields (the role radio keeps its value).
-   NOTE: as before, the form sends nothing anywhere. */
+/* Join. Ported from page-join.jsx. The old form said "Thank you" and sent nothing (the site
+   has no backend), so since 2026-12-29 the page asks for an email instead; the points below
+   are what the form asked. */
 import Base from '../../layouts/Base.astro';
 import Eyebrow from '../../components/Eyebrow.astro';
 import SectionHead from '../../components/SectionHead.astro';
 import WashRule from '../../components/WashRule.astro';
-import Icon from '../../components/Icon.astro';
-import { ART } from '../../lib/site';
-import '../../styles/shims-join.css';
+import Button from '../../components/Button.astro';
+import { ART, CONTACT_EMAIL } from '../../lib/site';
 
-const ROLES = [
-  'Organization designer', 'Agentic AI builder', 'Collaboration tool builder', 'Researcher',
-  'Regenerative practitioner', 'Founder / operator', 'Strategic partner', 'Other',
-];
-const DEFAULT_ROLE = ROLES[0];
+const mailto = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Join Audax OS')}&body=${encodeURIComponent([
+  'My name:',
+  'Where I work or belong, and a link to read:',
+  'What describes me best (organization designer, AI builder, researcher, founder, partner, other):',
+  'The question I am carrying:',
+  'How I would like to contribute:',
+  'Relevant work to look at:',
+].join('\r\n\r\n'))}`;
 const ways = [
   ['01', 'Join a dialogue', 'For people exploring the core question. Closed-room conversations with practitioners across the field.'],
   ['02', 'Contribute to the OS', 'For organization designers, researchers and practitioners shaping spheres, layers and modes.'],
@@ -73,7 +74,7 @@ const areas = [
       <SectionHead
         eyebrow="Five ways"
         title="<em>Different</em> entries to the same field."
-        sub="Pick the one that fits - or write your own in the form below."
+        sub="Pick the one that fits - or tell us your own in an email."
       />
       <div class="join-grid">
         {ways.map(([n, h, p]) => (
@@ -101,72 +102,26 @@ const areas = [
     </div>
   </section>
 
-  {/* APPLICATION FORM */}
+  {/* WRITE TO US */}
   <WashRule image={ART.crest} flip from="parchment" to="paper" />
 
   <section class="section" style="background:var(--surface-paper)">
     <div class="container-narrow">
-      <Eyebrow>The form</Eyebrow>
+      <Eyebrow>Write to us</Eyebrow>
       <h2 class="display" style="font-size:clamp(36px, 4vw, 56px);margin-bottom:16px">
         Tell us <em>what you carry.</em>
       </h2>
       <p class="body-p" style="margin-bottom:48px;max-width:560px">
-        We read every application. Replies usually within a week. There is no scoring rubric, just a conversation.
+        Write to us and tell us what you carry. There is no scoring rubric, just a conversation.
       </p>
-      <form id="join-form" style="background:var(--surface-white);border:1px solid var(--border-1);border-radius:16px;padding:40px">
-        <div class="form-grid">
-          <div class="field">
-            <label>Name</label>
-            <input name="name" placeholder="Your name" />
-          </div>
-          <div class="field">
-            <label>Email</label>
-            <input name="email" type="email" placeholder="you@org.com" />
-          </div>
-          <div class="field">
-            <label>Organization</label>
-            <input name="org" placeholder="Where you work / belong" />
-          </div>
-          <div class="field">
-            <label>Website / LinkedIn</label>
-            <input name="site" placeholder="A link we should read" />
-          </div>
-          <div class="field full">
-            <label>Which best describes you?</label>
-            <div class="field-radios">
-              {ROLES.map((r) => (
-                <label class={r === DEFAULT_ROLE ? 'checked' : undefined}>
-                  <input type="radio" name="role" value={r} checked={r === DEFAULT_ROLE} />
-                  <span>{r}</span>
-                </label>
-              ))}
-            </div>
-          </div>
-          <div class="field full">
-            <label>What question are you carrying?</label>
-            <textarea name="question" rows="3" placeholder="Lorem ipsum dolor sit amet - the question that brought you to this page."></textarea>
-          </div>
-          <div class="field full">
-            <label>How would you like to contribute?</label>
-            <textarea name="contribute" rows="3" placeholder="Dialogue, OS development, implementation, use case, partnership."></textarea>
-          </div>
-          <div class="field full">
-            <label>What relevant work should we look at?</label>
-            <textarea name="work" rows="2" placeholder="Links, papers, prototypes, writing."></textarea>
-          </div>
-          <div class="field full">
-            <label>Anything else?</label>
-            <textarea name="other" rows="2" placeholder="Optional. One thing you'd want us to know."></textarea>
-          </div>
+      <div style="background:var(--surface-white);border:1px solid var(--border-1);border-radius:16px;padding:clamp(24px, 5vw, 40px)">
+        <p class="body-p" style="margin-bottom:16px">Our address is <strong style="font-weight:500;overflow-wrap:anywhere">{CONTACT_EMAIL}</strong>.</p>
+        <p class="body-p" style="margin-bottom:16px">Useful to include: your name, where you work or belong, a link we should read, what describes you best, the question you are carrying, how you would like to contribute, and relevant work we should look at.</p>
+        <p class="body-p">The button opens an email with these points. If it does not open, copy the address into your own mail.</p>
+        <div style="margin-top:32px">
+          <Button size="lg" icon="arrow-right" href={mailto}>Write an email</Button>
         </div>
-        <div style="margin-top:32px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
-          <button type="button" id="join-submit" class="btn btn-primary btn-lg">
-            <span>Join to co-create</span>
-            <Icon name="arrow-right" />
-          </button>
-          <span style="font-size:13px;color:var(--ink-500)">We reply to every application. Usually within a week.</span>
-        </div>
-      </form>
+      </div>
     </div>
   </section>
 
@@ -183,14 +138,4 @@ const areas = [
       </p>
     </div>
   </section>
-
-  {/* Submitted toast: hidden until the form script shows it */}
-  <div id="join-toast" class="join-toast" role="status" style="display:none">
-    <Icon name="check" />
-    <span>Thank you. We'll be in touch.</span>
-  </div>
 </Base>
-
-<script>
-  import '../../scripts/join/form';
-</script>

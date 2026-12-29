@@ -12,7 +12,7 @@
    - a hash present on load is re-landed on as images arrive (the old router's behaviour).
    Comments below are the old file's, kept with the code they describe. */
 import React from 'react';
-import { ART, JOIN_URL, href, Button, Logo, Eyebrow, PullQuote, ArtAside, Icon } from '../components.jsx';
+import { ART, CAMP_JOIN_URL, href, Button, Logo, Eyebrow, PullQuote, ArtAside, Icon } from '../components.jsx';
 import {
   cphReduced, cphObserve, cphRevealNow, cphWrapWords, cphInkPick, cphAddTick, cphClamp, cphProgress,
   cphCascadeArm,
@@ -155,7 +155,7 @@ export const CAMP_RIBBON = [
 ];
 
 /* ─── The front door ─────────────────────────────────────────────────────
-   JOIN_URL (components.jsx) is the camp's sign-up page. It used to be a
+   CAMP_JOIN_URL (components.jsx) is the camp's sign-up page. It used to be a
    Telegram invite, which is why the wording here was once "join the camp
    channel" — every call to action on this page says what it actually
    does. These three strings plus the "How to join" row in CAMP_PRACTICAL
@@ -1406,7 +1406,7 @@ export const CampNav = ({ heroMark = true }) => {
         </span>
       </button>
       <div className="nav-links">
-        <a className="nav-cta" href={JOIN_URL} target="_blank" rel="noopener">
+        <a className="nav-cta" href={CAMP_JOIN_URL} target="_blank" rel="noopener">
           {CAMP_CTA_SHORT}
         </a>
       </div>
@@ -1465,7 +1465,7 @@ export const CampJoinBand = ({ shot, children, note, tearTop, tearGroundTop, tea
       {tear && <CampTear image={tear} edge="bottom" ground={tearGround} />}
       <div className="container cph-join-inner">
         <h2 className="cph-join-line">{children}</h2>
-        <Button size="lg" variant="join" icon="arrow-right" href={JOIN_URL} external>
+        <Button size="lg" variant="join" icon="arrow-right" href={CAMP_JOIN_URL} external>
           {CAMP_CTA}
         </Button>
         {note && <p className="cph-join-note">{note}</p>}
@@ -1544,7 +1544,7 @@ export const CampSignposts = ({ active, onJump }) => {
           ))}
         </div>
         <div className="cph-sp-drawer-foot">
-          <a className="cph-sp-drawer-cta" href={JOIN_URL} target="_blank" rel="noopener">
+          <a className="cph-sp-drawer-cta" href={CAMP_JOIN_URL} target="_blank" rel="noopener">
             {CAMP_CTA}
           </a>
         </div>
@@ -1565,7 +1565,7 @@ export const CampFooter = ({ onJump, sectionsLabel = 'On this page' }) => (
         <div className="footer-brand-text">Camp Audax</div>
         <div className="footer-tagline">Camp Navarro, Northern California · 15–18 October 2026</div>
         <a
-          href={JOIN_URL} target="_blank" rel="noreferrer"
+          href={CAMP_JOIN_URL} target="_blank" rel="noreferrer"
           className="footer-join-btn"
         >{CAMP_CTA}</a>
       </div>
@@ -1736,7 +1736,7 @@ export const CampApply = () => (
       with builders, entrepreneurs, investors, practitioners and wisdom keepers in one forest.
     </p>
     <div className="cph-apply-ctas">
-      <Button size="lg" variant="join" icon="arrow-right" href={JOIN_URL} external>{CAMP_CTA}</Button>
+      <Button size="lg" variant="join" icon="arrow-right" href={CAMP_JOIN_URL} external>{CAMP_CTA}</Button>
     </div>
   </div>
 );
@@ -2154,7 +2154,7 @@ export const PageCamp = ({ initialTeam = null, initialTeamError = false }) => {
             reached from the closing CTA, the FAQ and the footer; a second
             button beside the one action costs more than that page gains. */}
         <div className="hero-ctas" style={{ marginTop: 36 }}>
-          <Button size="lg" variant="join" icon="arrow-right" href={JOIN_URL} external>{CAMP_CTA}</Button>
+          <Button size="lg" variant="join" icon="arrow-right" href={CAMP_JOIN_URL} external>{CAMP_CTA}</Button>
         </div>
       </div>
     </CampHero>
@@ -2919,7 +2919,7 @@ export const PageCamp = ({ initialTeam = null, initialTeamError = false }) => {
           The redwoods are 400 years old. They have watched a few technologies arrive. Let's give them something worth watching.
         </CampReadLine>
         <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
-          <Button size="lg" variant="join" icon="arrow-right" href={JOIN_URL} external>{CAMP_CTA}</Button>
+          <Button size="lg" variant="join" icon="arrow-right" href={CAMP_JOIN_URL} external>{CAMP_CTA}</Button>
           <Button variant="ghost" href={href('sorrel')}>Meet Sorrel</Button>
         </div>
       </div>

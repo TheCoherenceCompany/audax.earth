@@ -21,7 +21,7 @@ content only Victor has, two are ready to run.
 | 5 | Apply block at the foot of §07, after the FAQ | `CampApply`; §07 now runs table → Plate IV → FAQ → candour → apply |
 | 7 | Candour consolidated out of §02 into §07 | `CampCandour`, with a note at the old site in §02 so it does not get moved back |
 
-When a real application form exists: repoint `JOIN_URL`, change the three
+When a real application form exists: repoint `CAMP_JOIN_URL`, change the three
 `CAMP_CTA*` strings and the *How to join* row. Nothing else on the page
 hard-codes the wording.
 

@@ -1,7 +1,7 @@
 ---
 /* Let's Build the OS. Ported from page-build.jsx: same markup, classes and text, with
    deliberate differences:
-   - the sign-up buttons and .aud-cta links are real links to JOIN_URL (new tab);
+   - the sign-up buttons and .aud-cta links are real links to JOIN_URL;
    - every numbered heading but the hero's is <h2 class="q-h1"> (was <h1>);
    - inline style numbers are written with units. */
 import Base from '../../layouts/Base.astro';
@@ -58,7 +58,7 @@ const becomes = [
           We have identified a problem space that is becoming impossible to ignore. We are inviting the people who can help turn the first map into shared practice.
         </p>
         <div class="hero-ctas" style="margin-top:48px">
-          <Button size="lg" variant="join" icon="arrow-right" href={JOIN_URL} external>Join &amp; Build the OS</Button>
+          <Button size="lg" variant="join" icon="arrow-right" href={JOIN_URL}>Join &amp; Build the OS</Button>
         </div>
       </div>
     </div>
@@ -288,7 +288,7 @@ const becomes = [
       <p style="font-size:19px;font-weight:300;line-height:1.55;color:rgba(255,255,255,0.78);max-width:620px;margin:0 auto 40px">
         The agentic age will not wait for perfect theory. We need to build the next OS through practice, dialogue and serious experimentation.
       </p>
-      <Button size="lg" variant="join" icon="arrow-right" href={JOIN_URL} external>Let's build a holistic organization OS for our times</Button>
+      <Button size="lg" variant="join" icon="arrow-right" href={JOIN_URL}>Let's build a holistic organization OS for our times</Button>
     </div>
   </section>
 </Base>

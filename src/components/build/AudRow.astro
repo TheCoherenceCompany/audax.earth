@@ -1,6 +1,6 @@
 ---
 /* One audience deep-dive row ("aud-row"). The sign-up CTA was a <a href="#"> with a
-   window.open handler; it is now a real link to JOIN_URL in a new tab. */
+   window.open handler; it is now a real link to JOIN_URL. */
 import { JOIN_URL } from '../../lib/site';
 interface Props { n: string; name: string; who: string; invite: string; bring: string[]; paddingTop?: string }
 const { n, name, who, invite, bring, paddingTop } = Astro.props;
@@ -19,7 +19,7 @@ const { n, name, who, invite, bring, paddingTop } = Astro.props;
     <div>
       <h6>What you might help shape</h6>
       <ul>{bring.map((x) => <li>{x}</li>)}</ul>
-      <a href={JOIN_URL} target="_blank" rel="noopener" class="aud-cta">Join &amp; Build the OS <span style="font-size:16px">&rarr;</span></a>
+      <a href={JOIN_URL} class="aud-cta">Join &amp; Build the OS <span style="font-size:16px">&rarr;</span></a>
     </div>
   </div>
 </div>

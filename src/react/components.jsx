@@ -5,10 +5,10 @@
    Static pages use the .astro equivalents in src/components/. */
 import React from 'react';
 import { ArrowDown, ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight, ChevronUp, Download } from 'lucide-react';
-import { ART, GROUND, JOIN_URL } from '../lib/site';
+import { ART, CAMP_JOIN_URL, GROUND, JOIN_URL } from '../lib/site';
 import { href } from '../lib/routes';
 
-export { ART, GROUND, JOIN_URL, href };
+export { ART, CAMP_JOIN_URL, GROUND, JOIN_URL, href };
 
 const ICONS = {
   'arrow-down': ArrowDown, 'arrow-right': ArrowRight, 'arrow-up-right': ArrowUpRight, check: Check,

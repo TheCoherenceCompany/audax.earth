@@ -2,7 +2,12 @@
 
 export const SITE_NAME = 'Audax OS';
 export const SITE_URL = 'https://audax.earth';
-export const JOIN_URL = 'https://invite.the-gathering.earth/camp-audax-usa-2026/';
+/** Where every "Join" button of the OS pages goes. Until 2026-12-29 it was the camp's sign-up. */
+export const JOIN_URL = '/join/';
+/** The sign-up of Camp Audax (15-18 October 2026), used by the camp's own pages only. */
+export const CAMP_JOIN_URL = 'https://invite.the-gathering.earth/camp-audax-usa-2026/';
+/** The address the Join page asks people to write to. */
+export const CONTACT_EMAIL = 'emet.living.lab@gmail.com';
 
 /* The sumi-e library (see CLAUDE.md, "Art assets"): WebP only, never
    the source PNGs (those live in art-source/). Paths are root-absolute; files in public/assets/.

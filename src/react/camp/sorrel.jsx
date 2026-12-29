@@ -4,7 +4,7 @@
    (src/scripts/camp/sorrel.ts). Converted mechanically like camp.jsx; by hand: the
    jumps back to the camp page are links (/camp/, /camp/#<id>) instead of hash routing. */
 import React from 'react';
-import { ART, JOIN_URL, href, Button, WashRule } from '../components.jsx';
+import { ART, CAMP_JOIN_URL, href, Button, WashRule } from '../components.jsx';
 import {
   CampNav, CampFooter, CampInk, CampQuote, CampCascade, CampKicker, CampPhoto, SorrelMark,
   campNote, campNoteH6,
@@ -169,7 +169,7 @@ export const PageSorrel = () => {
         {/* not CAMP_CTA: "help raise Sorrel" is the truthful description
             of what signing up gets you on this page in particular. */}
         <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', marginTop: 40 }}>
-          <Button size="lg" variant="join" icon="arrow-right" href={JOIN_URL} external>Help raise Sorrel</Button>
+          <Button size="lg" variant="join" icon="arrow-right" href={CAMP_JOIN_URL} external>Help raise Sorrel</Button>
           <Button variant="secondary" href={href('camp')}>Back to Camp Audax</Button>
         </div>
       </div>

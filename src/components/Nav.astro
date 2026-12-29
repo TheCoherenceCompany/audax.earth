@@ -24,7 +24,7 @@ const current = sections.find((p) => p.key === here) ?? sections[0]!;
       <a class:list={['nav-link', { active: here === p.key }]} href={href(p.key)}
          aria-current={here === p.key ? 'page' : undefined}>{p.label}</a>
     ))}
-    <a class="nav-cta" href={JOIN_URL} target="_blank" rel="noopener">Join &amp; Build the OS</a>
+    <a class="nav-cta" href={JOIN_URL}>Join &amp; Build the OS</a>
   </div>
 </nav>
 
@@ -42,7 +42,7 @@ const current = sections.find((p) => p.key === here) ?? sections[0]!;
     {sections.map((p) => (
       <a class:list={['msheet-it', { active: here === p.key }]} href={href(p.key)}>{p.label}</a>
     ))}
-    <a class="msheet-join" href={JOIN_URL} target="_blank" rel="noopener">Join &amp; Build the OS</a>
+    <a class="msheet-join" href={JOIN_URL}>Join &amp; Build the OS</a>
   </div>
 </div>
 
